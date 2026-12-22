@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-Live%20Demo%20%E2%86%97-008672?style=for-the-badge" alt="在线体验 SciPlot Demo"></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/%E7%A6%BB%E7%BA%BF%E8%BF%90%E8%A1%8C-100%25%20%E6%9C%AC%E5%9C%B0-056455?style=flat" alt="100% 本地离线">
   <img src="https://img.shields.io/badge/Python-3.10%2B-185f55?style=flat" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/%E7%95%8C%E9%9D%A2-%E4%B8%AD%E6%96%87%20%2F%20English-2b6f66?style=flat" alt="中英文双语">
@@ -25,6 +29,7 @@
 </p>
 
 <p align="center">
+  <a href="https://pasta547.github.io/SciPlot/"><strong>在线体验 Demo</strong></a> ·
   <a href="README.md">English</a> ·
   <a href="#快速上手">快速上手</a> ·
   <a href="#完整实战演练搭建-lcz-城市形态与土地系统论文库">真实项目演练</a> ·
@@ -57,14 +62,14 @@
 
 ## 快速上手
 
-### 方式一：直接体验内置 46 图示例库（无需安装环境）
+### 方式一：在线体验 46 图示例库（或本地打开，零安装）
 
-1. 下载或克隆本仓库（如使用 ZIP 发布包，请**完整解压**到一个固定文件夹）。
-2. 双击最外层的 `index.html`，用新版桌面浏览器打开，无需安装 Python 或启动服务。
-3. 示例库收录了 **8 篇开放获取（CC BY 4.0）论文的全部 46 张编号图**，涵盖三维建筑形态、人均建设用地扩张、土地系统情景模拟、洪灾风险与城市密度：
-   - 试试搜索 `Mengmeng Li`、`Peter H. Verburg`、`Jasper van Vliet`、`building height` 或 `热图`。
-   - 点击任意图件缩放、平移、点星标收藏，或在右侧记录配色与构图笔记。
-   - 右上角 **中文 / EN** 可随时切换界面语言。
+- **直接在线体验：** 打开 **[https://pasta547.github.io/SciPlot/](https://pasta547.github.io/SciPlot/)** 即可在浏览器中完整体验全部交互功能，无需下载、安装或登录。
+- **或本地离线打开：** 下载或克隆本仓库（如使用 ZIP 发布包请完整解压），双击最外层的 `index.html` 即可浏览。
+- 示例库收录了 **Mengmeng Li**、**Peter H. Verburg**、**Jasper van Vliet** 及其合作者的 **8 篇开放获取（CC BY 4.0）论文的全部 46 张编号图**，涵盖三维建筑形态、人均建设用地扩张、土地系统情景模拟、洪灾风险与城市密度：
+  - 试试搜索 `Mengmeng Li`、`Peter H. Verburg`、`Jasper van Vliet`、`building height` 或 `热图`。
+  - 点击任意图件缩放、平移、点星标收藏，或在右侧记录配色与构图笔记。
+  - 右上角 **中文 / EN** 可随时切换界面语言。
 
 ### 方式二：临时浏览已有图片文件夹（无需安装环境）
 

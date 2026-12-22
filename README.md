@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20Online%20%E2%86%97-008672?style=for-the-badge" alt="Try SciPlot Online Demo"></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Offline-100%25%20Local-056455?style=flat" alt="100% Local & Offline">
   <img src="https://img.shields.io/badge/Python-3.10%2B-185f55?style=flat" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-2b6f66?style=flat" alt="Bilingual EN / 中文">
@@ -25,6 +29,7 @@
 </p>
 
 <p align="center">
+  <a href="https://pasta547.github.io/SciPlot/"><strong>Live Demo</strong></a> ·
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#end-to-end-walkthrough-lcz--urban-morphology-library">Real-Project Walkthrough</a> ·
@@ -57,14 +62,14 @@ When designing figures for a manuscript, you often remember *"that multi-panel L
 
 ## Quick Start
 
-### Option 1: Explore the built-in 46-figure demo (0 setup)
+### Option 1: Try the live online demo (or open locally, 0 setup)
 
-1. Download or clone this repository (if using a ZIP release, extract the **entire** archive to a permanent folder).
-2. Double-click the top-level `index.html` in a modern desktop browser. No Python, server, or account is required.
-3. Explore **all 46 numbered figures from 8 open-access (CC BY 4.0) papers** covering 3D building morphology, land take per person, land-system projections, flood risk, and urban density:
-   - Try searching `Mengmeng Li`, `Peter H. Verburg`, `Jasper van Vliet`, `building height`, or `heatmap`.
-   - Click any figure to zoom, pan, read its caption, star it, or jot down a layout/color note.
-   - Toggle **中文 / EN** in the top-right corner at any time.
+- **Try online right now:** Open **[https://pasta547.github.io/SciPlot/](https://pasta547.github.io/SciPlot/)** directly in your browser — no download, install, or login required.
+- **Or browse locally:** Download or clone this repository (extract the full ZIP to a permanent folder) and double-click the top-level `index.html`.
+- The demo features **all 46 numbered figures from 8 open-access (CC BY 4.0) papers** by **Mengmeng Li**, **Peter H. Verburg**, **Jasper van Vliet**, and collaborators — covering 3D building morphology, land take per person, land-system projections, flood risk, and urban density:
+  - Try searching `Mengmeng Li`, `Peter H. Verburg`, `Jasper van Vliet`, `building height`, or `heatmap`.
+  - Click any figure to zoom, pan, read its caption, star it, or jot down a layout/color note.
+  - Toggle **中文 / EN** in the top-right corner at any time.
 
 ### Option 2: Browse an existing image folder (0 setup)
 
