@@ -22,7 +22,7 @@
 
 - [ ] **Clean file tree:** Run `git status --short` and `git ls-files` to confirm only source files, bilingual docs, tests, license texts, preview screenshots (`preview-en.png`, `preview-zh.png`), and the 46 credited example PNG/WebP pairs are staged.
 - [ ] **Zero private leaks:** Confirm no local PDFs, `private/`, `catalog.json`, `report.json`, `review/`, personal record backups, secrets, or personal filesystem paths are staged.
-- [ ] **License files intact:** Keep `LICENSE` and all four files inside `LICENSES/`. When creating the empty GitHub repository, do **not** pick a GitHub license template or README template.
+- [ ] **License file intact:** Keep the included MIT `LICENSE`. When creating the empty GitHub repository, do **not** pick a GitHub license template or README template.
 - [ ] **Third-party image review:** Before making the repository public, verify third-party redistribution terms for embedded imagery in **`flood-1`** and **`settlement-3`** (see [CREDITS.md](CREDITS.md#embedded-sources--图中引用来源)). Retain [CREDITS.md](CREDITS.md) alongside `examples/`.
 - [ ] **Tests pass:** Run both test suites from the repository root:
   ```sh

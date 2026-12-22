@@ -297,7 +297,6 @@ def build(source, out, dpi=240, review=False):
     write(out/"report.json", json.dumps(report, ensure_ascii=False, indent=2))
     # Do not replace a working gallery with a partial rebuild after a failure.
     if not failures or not (out/"index.html").exists():
-        shutil.copytree(ROOT/"LICENSES", out/"LICENSES", dirs_exist_ok=True)
         for name in ASSETS:
             shutil.copyfile(ROOT/name, out/name)
         html = (ROOT/"index.html").read_text("utf-8")

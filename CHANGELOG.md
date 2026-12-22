@@ -18,7 +18,7 @@ All notable changes to **SciPlot** are documented in this file.
 - **Documentation & templates:** Reorganized bilingual READMEs, coding agent runbook (`AGENTS.md`), credits index, contribution guide, and GitHub issue/PR templates.
 
 #### Licensing
-- Original SciPlot software and documentation are offered under four independent license choices (pick any one): **MIT**, **Apache-2.0**, **GPL-3.0-only**, or **MITNC-1.0** (see [LICENSE](LICENSE)).
+- Original SciPlot software and documentation are licensed under the **[MIT License](LICENSE)**.
 
 ---
 
@@ -36,4 +36,4 @@ All notable changes to **SciPlot** are documented in this file.
 - **文档与仓库模板：** 重新整理中英文 README、Coding Agent 操作规范（`AGENTS.md`）、出处清单、贡献指南与 GitHub Issue/PR 模板。
 
 #### 许可协议
-- SciPlot 自有软件与原创说明提供 **MIT**、**Apache-2.0**、**GPL-3.0-only**、**MITNC-1.0** 四种独立许可，使用者任选其一（详见 [LICENSE](LICENSE)）。
+- SciPlot 自有软件与原创说明采用 **[MIT License](LICENSE)** 开源。

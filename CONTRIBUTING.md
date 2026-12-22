@@ -70,6 +70,6 @@ Any new public example figures must:
 
 ## Licensing · 贡献许可
 
-Contributions to SciPlot's original source code and documentation are submitted under the [project license](LICENSE) (quad-licensed under MIT, Apache-2.0, GPL-3.0-only, and MITNC-1.0). Third-party materials retain their original terms.
+Contributions to SciPlot's original source code and documentation are submitted under the [MIT License](LICENSE). Third-party materials retain their original terms.
 
-向 SciPlot 提交的自有代码和文档贡献均适用[项目许可声明](LICENSE)；第三方素材沿用各自原许可。
+向 SciPlot 提交的自有代码和文档贡献均适用 [MIT License](LICENSE)；第三方素材沿用各自原许可。

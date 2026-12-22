@@ -18,14 +18,7 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-185f55?style=flat" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-2b6f66?style=flat" alt="Bilingual EN / 中文">
   <img src="https://img.shields.io/badge/Demo-46%20Figures%20%C2%B7%208%20Papers-4b6863?style=flat" alt="46 Figures from 8 Papers">
-</p>
-
-<p align="center">
-  <strong>Licenses (choose any one):</strong>
-  <a href="LICENSES/MIT.txt"><img src="https://img.shields.io/badge/MIT-056455?style=flat" alt="MIT License"></a>
-  <a href="LICENSES/Apache-2.0.txt"><img src="https://img.shields.io/badge/Apache--2.0-185f55?style=flat" alt="Apache-2.0 License"></a>
-  <a href="LICENSES/GPL-3.0-only.txt"><img src="https://img.shields.io/badge/GPL--3.0--only-2b6f66?style=flat" alt="GPL-3.0-only License"></a>
-  <a href="LICENSES/LicenseRef-MITNC-1.0.txt"><img src="https://img.shields.io/badge/MITNC--1.0-596e6b?style=flat" alt="MITNC-1.0 License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-596e6b?style=flat" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -242,7 +235,7 @@ private/
 ├── report.json             # Extraction diagnostics (counts, pending IDs, skipped pages, duplicates, failures)
 ├── figures/<hash>/         # Rendered full-resolution PNG crops & JPEG thumbnails
 ├── review/<hash>/          # Full-page JPEG previews (generated with --review)
-├── LICENSES/               # Copied software license texts
+├── LICENSE                 # Copied MIT license text
 └── *.js, shelf.css, ...    # Copied static frontend assets (including SciPlot.ico & SciPlot.svg)
 ```
 
@@ -326,18 +319,9 @@ SciPlot separates data into three layers so updates never touch your original PD
 
 ## License & Credits
 
-### Quad-Licensed Software (Choose Any One)
+### Software License
 
-Original SciPlot source code and original documentation are offered under **four independent licenses** (`SPDX-License-Identifier: MIT OR Apache-2.0 OR GPL-3.0-only OR LicenseRef-MITNC-1.0` — see [LICENSE](LICENSE)). Select **any one** option and follow its terms:
-
-| License | SPDX ID | License Text | Notes |
-|---|---|---|---|
-| **MIT License** | `MIT` | [LICENSES/MIT.txt](LICENSES/MIT.txt) | Permissive open-source license. |
-| **Apache License 2.0** | `Apache-2.0` | [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) | Permissive license with explicit patent grant. |
-| **GNU GPL v3.0 only** | `GPL-3.0-only` | [LICENSES/GPL-3.0-only.txt](LICENSES/GPL-3.0-only.txt) | Strong copyleft open-source license. |
-| **MIT + NO CLAUDE 1.0** | `LicenseRef-MITNC-1.0` | [LICENSES/LicenseRef-MITNC-1.0.txt](LICENSES/LicenseRef-MITNC-1.0.txt) | MIT terms with Anthropic/Claude exclusion *(applies only if you choose this option)*. |
-
-External dependencies keep their own terms (notably `PyMuPDF`, installed separately under AGPL-3.0 or a commercial license).
+Original SciPlot source code and original documentation are licensed under the **[MIT License](LICENSE)**. External dependencies keep their own terms (notably `PyMuPDF`, installed separately under AGPL-3.0 or a commercial license).
 
 ### Example Figures & Acknowledgements
 

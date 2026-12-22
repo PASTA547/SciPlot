@@ -159,6 +159,5 @@ Before publicly distributing Google Earth imagery, verify the [Google Geo Guidel
 
 - Inspired by [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot).
 - PDF extraction relies on the separately installed [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) package. Review PyMuPDF's AGPL-3.0 or commercial terms if distributing a bundled runtime.
-- The [MITNC template](https://github.com/the-shop/mitnc) is provided as one of the four independent options in [LICENSE](LICENSE).
 
-本项目受到 [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot) 启发；PDF 提取需另行安装 [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html)（打包分发时请另行核对其 AGPL 或商业许可）；[MITNC](https://github.com/the-shop/mitnc) 为 [LICENSE](LICENSE) 中的四种独立可选软件许可之一。
+本项目受到 [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot) 启发；PDF 提取需另行安装 [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html)（打包分发时请另行核对其 AGPL 或商业许可）。

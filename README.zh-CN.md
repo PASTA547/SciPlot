@@ -18,14 +18,7 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-185f55?style=flat" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/%E7%95%8C%E9%9D%A2-%E4%B8%AD%E6%96%87%20%2F%20English-2b6f66?style=flat" alt="中英文双语">
   <img src="https://img.shields.io/badge/%E7%A4%BA%E4%BE%8B%E5%BA%93-8%20%E7%AF%87%E8%AE%BA%E6%96%87%20%C2%B7%2046%20%E5%BC%A0%E5%9B%BE-4b6863?style=flat" alt="8 篇论文 46 张示例图">
-</p>
-
-<p align="center">
-  <strong>四种软件许可（任选其一）：</strong>
-  <a href="LICENSES/MIT.txt"><img src="https://img.shields.io/badge/MIT-056455?style=flat" alt="MIT 许可"></a>
-  <a href="LICENSES/Apache-2.0.txt"><img src="https://img.shields.io/badge/Apache--2.0-185f55?style=flat" alt="Apache-2.0 许可"></a>
-  <a href="LICENSES/GPL-3.0-only.txt"><img src="https://img.shields.io/badge/GPL--3.0--only-2b6f66?style=flat" alt="GPL-3.0-only 许可"></a>
-  <a href="LICENSES/LicenseRef-MITNC-1.0.txt"><img src="https://img.shields.io/badge/MITNC--1.0-596e6b?style=flat" alt="MITNC-1.0 许可"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-596e6b?style=flat" alt="MIT 许可"></a>
 </p>
 
 <p align="center">
@@ -243,7 +236,7 @@ private/
 ├── report.json             # 提取报告：总图数、待核查 ID、无候选页、重复项与报错明细
 ├── figures/<hash>/         # 渲染后的高清 PNG 裁切图与 JPEG 缩略图
 ├── review/<hash>/          # 整页核查预览图（启用 --review 时生成）
-├── LICENSES/               # 自动复制的许可协议目录
+├── LICENSE                 # 自动复制的 MIT 许可协议
 └── *.js, shelf.css, ...    # 自动复制的前端静态资源（含 SciPlot.ico 与 SciPlot.svg）
 ```
 
@@ -327,18 +320,9 @@ SciPlot 将数据清晰拆分为三层，更新或重跑脚本不会破坏原始
 
 ## 许可协议与致谢
 
-### 软件多许可（四种并列提供，任选其一）
+### 软件许可
 
-SciPlot 自有代码与原创说明按 [LICENSE](LICENSE) 并列提供 **四种独立软件许可**（`SPDX-License-Identifier: MIT OR Apache-2.0 OR GPL-3.0-only OR LicenseRef-MITNC-1.0`），使用者**任选其中一种**遵守即可：
-
-| 许可协议 | SPDX 标识 | 协议全文 | 说明 |
-|---|---|---|---|
-| **MIT License** | `MIT` | [LICENSES/MIT.txt](LICENSES/MIT.txt) | 宽松开源许可。 |
-| **Apache License 2.0** | `Apache-2.0` | [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) | 宽松开源许可，含明确专利授权。 |
-| **GNU GPL v3.0 only** | `GPL-3.0-only` | [LICENSES/GPL-3.0-only.txt](LICENSES/GPL-3.0-only.txt) | 强著佐权（Copyleft）开源许可。 |
-| **MIT + NO CLAUDE 1.0** | `LicenseRef-MITNC-1.0` | [LICENSES/LicenseRef-MITNC-1.0.txt](LICENSES/LicenseRef-MITNC-1.0.txt) | MIT 条款 + Anthropic/Claude 排除条款*（仅在选择此项时生效）*。 |
-
-外部依赖保留各自原许可（如另行安装的 `PyMuPDF` 采用 AGPL-3.0 或商业许可，分发打包环境时请单独核对）。
+SciPlot 自有代码与原创说明采用 **[MIT License](LICENSE)** 开源。外部依赖保留各自原许可（如另行安装的 `PyMuPDF` 采用 AGPL-3.0 或商业许可，分发打包环境时请单独核对）。
 
 ### 示例图件版权与致谢
 
