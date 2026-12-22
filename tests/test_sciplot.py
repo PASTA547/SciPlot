@@ -1,3 +1,4 @@
+import base64
 import json
 import shutil
 import sys
@@ -25,6 +26,43 @@ class LibraryTests(unittest.TestCase):
             page.insert_text((42, 313), "Fig. 1. A bar chart <b> & sample")
             doc.set_metadata({"keywords":"heat, city; urban","title":"Example <script> & data"})
             doc.save(self.paper)
+
+    def test_appearance_assets(self):
+        build(self.paper, self.out)
+        html = (self.out/"index.html").read_text("utf-8")
+        self.assertLess(html.index('src="theme.js"'), html.index('<div class="head">'))
+        self.assertIn('href="theme.css"', html)
+        for name in ("theme.js", "theme.css"):
+            self.assertEqual((self.out/name).read_bytes(), (ROOT/name).read_bytes())
+
+    def test_paper_authors(self):
+        build(self.paper, self.out)
+        catalog = self.out/"catalog.json"
+        data = json.loads(catalog.read_text("utf-8"))
+        paper = data["papers"][0]
+        paper.update(first_author="A & B", corresponding_authors=["A & B", "C D"])
+        catalog.write_text(json.dumps(data), "utf-8")
+        build(None, self.out)
+        html = (self.out/"index.html").read_text("utf-8")
+        self.assertIn('data-first-author="A &amp; B" data-corresponding="A &amp; B; C D"', html)
+        del paper["first_author"], paper["corresponding_authors"]
+        catalog.write_text(json.dumps(data), "utf-8")
+        self.assertFalse(build(None, self.out)["failures"])
+
+    def test_offline_palette(self):
+        build(self.paper, self.out)
+        for name in ("palette.js", "palette.css"):
+            self.assertEqual((self.out/name).read_bytes(), (ROOT/name).read_bytes())
+            self.assertIn(name, (self.out/"index.html").read_text("utf-8"))
+        image, = (self.out/"figures").rglob("*.png")
+        sample = image.with_suffix(".png.palette.js")
+        original = sample.read_bytes()
+        pixels = pymupdf.Pixmap(base64.b64decode(original.split(b'"')[1], validate=True))
+        self.assertLessEqual(max(pixels.width, pixels.height), 720)
+        self.assertEqual(pixels.n, 3)
+        sample.unlink()
+        build(None, self.out)
+        self.assertEqual(sample.read_bytes(), original)
 
     def test_doi_links(self):
         self.assertEqual(doi_link(""), "")
@@ -102,6 +140,7 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(len(list((ROOT/"examples").glob("*.png"))), 46)
         for file in (ROOT/"examples").glob("*.png"):
             self.assertTrue(file.with_suffix(".webp").exists())
+            self.assertTrue(file.with_suffix(".png.palette.js").exists())
         self.assertEqual((ROOT/"examples.js").read_text("utf-8").count("10.1016/"), 8)
 
     def test_create_shortcut(self):

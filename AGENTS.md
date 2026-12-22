@@ -67,6 +67,8 @@ Edit the matching paper entry inside `private/catalog.json` (`"format": "SciPlot
 - `pdf` — local path to the unmodified PDF file.
 - `title` — verified paper title from the PDF (never guess or fabricate).
 - `doi` — verified publication DOI string (extracted from PDF metadata or first page; rendered as a clickable `https://doi.org/...` link under the paper header; leave `""` if unavailable).
+- `first_author` — name as printed first on the byline. Verify against the paper, using its main article for supplements. Leave unresolved names blank. / 按论文署名顺序填写第一位作者姓名，补充材料核对主文。
+- `corresponding_authors` — list of names confirmed by a correspondence statement or symbol in the PDF. Include all designated contacts, including the first author if applicable. Do not infer from last position. Leave `[]` if unspecified. The viewer deduplicates names. / 仅填写论文明确指定的通讯作者姓名，未注明时留空，界面会去重。
 - `keywords` — array of verified keywords (prefer author keywords from the first page; `topics.js` uses `title` + `keywords` for local topic matching).
 - `pages` — read-only reference array with `{"page": 1, "size": [width, height], ...}` in PDF points.
 - `figures` — array of figure objects.

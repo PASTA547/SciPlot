@@ -96,15 +96,38 @@
       reset(){selected.clear();search.value="";root.open=false;draw();}
     };
   }
-  function favorites(host,active,onChange) {
-    const b=button("","shelf-only");
-
-    host.append(b);
-    let count=0;
-    function paint(){b.title=tr("仅显示已收藏的图片","Show only favorites");b.setAttribute("aria-pressed",String(active));b.textContent=(active?"★ ":"☆ ")+tr("只看收藏 · ","Favorites · ")+count;}
-    b.onclick=()=>{active=!active;paint();onChange();};
+  function favorites(host,onChange) {
+    const root=el("details","shelf-picker pal-menu"),head=el("summary","shelf-summary");
+    const list=el("div","shelf-panel"),modes=["all","figures","palettes"];
+    let mode="all",counts=[0,0,0];
+    const options=modes.map(m=>{
+      const entry=button("","");
+      entry.onclick=()=>{mode=m;root.open=false;paint();head.focus({preventScroll:true});onChange();};
+      list.append(entry);
+      return entry;
+    });
+    root.append(head,list);host.append(root);
+    function paint(){
+      const names=[tr("全部图片","All figures"),tr("图片","Figures"),tr("色系","Palettes")];
+      const i=modes.indexOf(mode);
+      head.textContent=i?"★ "+tr("收藏 · ","Saved · ")+names[i]+" "+counts[i]:"☆ "+tr("收藏","Favorites")+" · "+(counts[1]+counts[2]);
+      root.classList.toggle("has-choice",!!i);
+      options.forEach((entry,k)=>{
+        entry.textContent=names[k]+(k?" · "+counts[k]:"");
+        entry.setAttribute("aria-pressed",String(i===k));
+      });
+    }
+    root.ontoggle=()=>{
+      if(!root.open)return;
+      list.style.left="0px";
+      const box=list.getBoundingClientRect();
+      list.style.left=Math.min(0,document.documentElement.clientWidth-box.right-10)+"px";
+    };
+    root.onkeydown=e=>{if(e.key==="Escape"){root.open=false;head.focus();}};
+    document.addEventListener("click",e=>{if(!root.contains(e.target))root.open=false;});
     paint();
-    return {active:()=>active, reset(){active=false;paint();}, setCount(n){count=n;paint();}};
+    return {mode:()=>mode,reset(){mode="all";root.open=false;paint();},
+      setCounts(items){counts=[0,items.filter(it=>it.favorite).length,items.reduce((n,it)=>n+it.palettes.length,0)];paint();}};
   }
   function edit(item,suggestions,save) {
     if(document.querySelector("dialog.shelf-edit"))return;
@@ -179,7 +202,7 @@
     paint(); row.append(editButton,star);row.syncStar=paint;
     return row;
   }
-  function open(items,first,{load,save,suggest}) {
+  function open(items,first,{load,save,suggest,preset}) {
     if(document.querySelector(".shelf-view"))return;
     const view=el("dialog","shelf-view");
     view.setAttribute("aria-label",tr("图件预览","Figure preview"));
@@ -189,7 +212,7 @@
     for(const [b,t] of [[prev,tr("上一张","Previous")],[next,tr("下一张","Next")],[zoomIn,tr("放大","Zoom in")],[zoomOut,tr("缩小","Zoom out")],[fit,tr("适应窗口","Fit to window")],[close,tr("关闭预览","Close preview")]]){
       b.setAttribute("aria-label",t);b.title=t;
     }
-    bar.append(prev,pos,next,zoomOut,fit,zoomIn,close);
+    bar.append(prev,pos,next,zoomOut,fit,zoomIn,SciTheme.fullscreenButton(tr),close);
     const stage=el("div","shelf-stage"),img=el("img",""),side=el("aside","shelf-side");
     const title=el("h2",""),paper=el("div","shelf-caption"),tools=el("div",""),tags=el("div","shelf-current");
     const note=el("textarea",""),status=el("span","shelf-caption"),write=button(tr("保存备注","Save notes"),"shelf-done");
@@ -205,6 +228,8 @@
       b.append(el("span","shelf-chevron"));
     }
     img.draggable=false;stage.append(img,left,right);
+    const palette=SciPalette.panel(stage,img,save);
+    tags.after(palette.root);
     view.append(bar,stage,side);document.body.append(view);view.showModal();
     let idx=items.indexOf(first),item,scale=1,dx=0,dy=0,start,busy=false,editing=false,ready=false,timer,writing;
     function zoom(f,x=0,y=0){
@@ -279,7 +304,7 @@
         if(target===null){view.close();return;}
         if(!items[target])return;
         idx=target;item=items[idx];ready=false;
-        img.alt=item.title;img.src=item.src;zoom(1);
+        img.alt=item.title;img.src=item.src;zoom(1);palette.load(item,item===first?preset:null);
         pos.textContent=(idx+1)+" / "+items.length;
         side.scrollTop=0;title.textContent=item.title;paper.textContent=item.paper||"";
         tools.replaceChildren();paintTags();status.textContent="";note.value="";
@@ -301,10 +326,10 @@
     }
     prev.onclick=()=>move(idx-1);next.onclick=()=>move(idx+1);
     close.onclick=()=>move(null);
-    view.oncancel=e=>{e.preventDefault();close.click();};
+    view.oncancel=e=>{e.preventDefault();if(!palette.cancel())close.click();};
     view.onclick=e=>{if(e.target===view)close.click();};
     view.onkeydown=e=>{
-      if(e.target===note||e.ctrlKey||e.metaKey||e.altKey)return;
+      if(e.target.matches("textarea,input,select")||e.ctrlKey||e.metaKey||e.altKey)return;
       const action={ArrowLeft:prev,ArrowRight:next,"+":zoomIn,"=":zoomIn,"-":zoomOut,"0":fit}[e.key];
       if(action instanceof HTMLButtonElement){e.preventDefault();action.click();}
     };

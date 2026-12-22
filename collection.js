@@ -46,7 +46,9 @@
       meta.append(title);
       if(demo){
         const info=items[0].paper;
-        const credit=node("small",info.authors+" · "+info.journal+" · ");
+        section.dataset.firstAuthor=info.firstAuthor;
+        section.dataset.corresponding=info.corresponding;
+        const credit=node("small",info.journal+" · ");
         const link=node("a",info.doi),license=node("a","CC BY 4.0 ↗");
         link.className="paper-doi";
         link.href="https://doi.org/"+info.doi;

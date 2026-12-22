@@ -1,6 +1,8 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPlot · 论文图件灵感库</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/x-icon" href="SciPlot.ico">
+<meta name="theme-color" content="#f4f6f5"><meta name="color-scheme" content="light dark">
+<script src="theme.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#183537;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
 main,nav>div,.head{width:93%;max-width:1660px;margin:auto}a{color:inherit;text-decoration:none}a:hover{color:#008672;text-decoration:underline}
@@ -25,7 +27,7 @@ article .shelf-actions{padding:10px 0 0;margin-top:10px}footer{overflow-wrap:any
 section:has(.grid[hidden]){border-bottom:1px solid #dce3e0;margin-bottom:18px}
 @media(max-width:640px){.paper-toggle{font-size:12px;gap:5px;padding:6px 3px}header>div{overflow-wrap:anywhere}}
 .head{align-items:center}.head h1{display:flex;align-items:center;gap:11px;font-size:30px;letter-spacing:-1px;color:#202938;font-weight:650}.head h1 img{width:44px;height:44px;cursor:default}.head h1 span{font-size:16px;font-weight:500;color:#52616b;letter-spacing:0;border-left:1px solid #cad4d8;padding-left:14px;margin-left:4px}
-</style><link rel="stylesheet" href="shelf.css">
+</style><link rel="stylesheet" href="shelf.css"><link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="theme.css">
 
 <div class="head">
   <h1><img src="SciPlot.svg" alt="">SciPlot<span id="subtitle"></span></h1>
@@ -45,9 +47,10 @@ section:has(.grid[hidden]){border-bottom:1px solid #dce3e0;margin-bottom:18px}
   <select id="paperFilter"><option value=""></option><!--papers--></select>
   <button id="reset"></button>
 </div></nav>
-<main><div id="empty" hidden></div><div id="library"><!--body--></div></main>
+<main><div id="paletteGrid" class="grid" hidden></div><div id="empty" hidden></div><div id="library"><!--body--></div></main>
 <datalist id="shelf-types"></datalist>
 <script src="language.js"></script>
+<script src="palette.js"></script>
 <script src="shelf.js"></script>
 <script src="examples.js"></script>
 <script src="collection.js"></script>

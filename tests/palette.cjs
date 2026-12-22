@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict");
+const {extract,valid}=require("../palette.js");
+const red=[224,32,32,255],green=[24,172,56,255],white=[255,255,255,255],black=[0,0,0,255];
+const sample=rows=>({width:rows[0].length,height:rows.length,data:Uint8ClampedArray.from(rows.flat(2))});
+const chart=sample([[white,white,white,black,green,green,red,red,[0,0,255,0]]]);
+assert.deepEqual(extract(chart,6),["#18AC38","#E02020"]);
+assert.equal(extract(chart,2,true)[0],"#FFFFFF");
+assert.deepEqual(extract(chart,6,false,[.67,0,1,1]),["#E02020"]);
+assert.deepEqual(extract(sample([[black,white]]),6),["#000000","#FFFFFF"]);
+assert.deepEqual(extract(sample([[[1,2,3,0]]]),6),[]);
+const legend=sample(Array.from({length:5},()=>[green,green,green,green,[139,214,155,255]]));
+assert.deepEqual(extract(legend,6),["#18AC38"]);
+assert.ok(valid([["#FF1133"],["#000000","#123456"]]));
+for(const bad of [false,[[]],[["red"]],[["#FFF111;"]],["#FFFFFF"],[Array(13).fill("#FFFFFF")]])assert.ok(!valid(bad));
+console.log("Palette extraction, selection, grayscale, edge handling and record validation passed.");

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import math
@@ -19,7 +20,7 @@ import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ("topics.js", "SciPlot.ico", "SciPlot.svg", "collection.js", "offline.js",
-          "language.js", "shelf.css", "shelf.js", "LICENSE")
+          "language.js", "shelf.css", "shelf.js", "palette.js", "palette.css", "theme.js", "theme.css", "LICENSE")
 CAPTION = re.compile(
     r"^((?:(?:Extended Data|Supplementary)\s+)?(?:Fig(?:ure)?\.?|F\s*I\s*G\s*U\s*R\s*E|图|圖)"
     r"\s*[A-Z]?\s*\.?\s*\d+(?:[.-]\d+)*[a-z]?)(?=[\s.:。：|｜,，—–-]|[\u4e00-\u9fff]|$)", re.I)
@@ -39,6 +40,33 @@ def write(path, text):
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(path)
+
+
+def palette_sample(image):
+    """Bundle a small lossless RGB sample for browsers that isolate file:// images."""
+    dest = image.with_suffix(".png.palette.js")
+    if dest.is_file() and dest.stat().st_mtime_ns >= image.stat().st_mtime_ns:
+        return
+    pix = pdf.Pixmap(str(image))
+    if pix.colorspace and pix.colorspace.n != 3:
+        pix = pdf.Pixmap(pdf.csRGB, pix)
+    if pix.alpha:
+        pix = pdf.Pixmap(pix, 0)
+    # Nearest-neighbour sampling keeps discrete map and legend colors intact.
+    step = max(1, math.ceil(max(pix.width, pix.height) / 720))
+    if step > 1:
+        x, y = min(pix.width-1, step//2), min(pix.height-1, step//2)
+        w = len(range(x, pix.width, step))
+        h = len(range(y, pix.height, step))
+        raw = pix.samples
+        rgb = bytearray(w*h*3)
+        for j, row in enumerate(range(y, pix.height, step)):
+            start, end = row*pix.stride + 3*x, (row+1)*pix.stride
+            for channel in range(3):
+                rgb[j*w*3+channel:(j+1)*w*3:3] = raw[start+channel:end:3*step]
+        pix = pdf.Pixmap(pdf.csRGB, w, h, bytes(rgb), False)
+    encoded = base64.b64encode(pix.tobytes("png")).decode("ascii")
+    write(dest, f'document.currentScript.dataset.png="{encoded}";\n')
 
 
 def digest(path):
@@ -173,7 +201,7 @@ def scan(path, sha):
         keywords = paper_keywords(doc)
         doi = paper_doi(doc)
         title = (doc.metadata.get("title") or "").strip() or path.stem
-    return dict(sha256=sha, pdf=str(path), title=title, doi=doi, keywords=keywords, pages=pages, figures=figures)
+    return dict(sha256=sha, pdf=str(path), title=title, doi=doi, first_author="", corresponding_authors=[], keywords=keywords, pages=pages, figures=figures)
 
 
 def render(paper, out, dpi, review):
@@ -218,6 +246,7 @@ def render(paper, out, dpi, review):
                 pix.save(image)
                 scale = min(dpi/72, 540/max(rect.width, rect.height))
                 page.get_pixmap(clip=rect, matrix=pdf.Matrix(scale, scale), annots=False).save(thumb)
+            palette_sample(image)
             label = escape(row["label"])
             caption = escape(row["caption"])
             short = escape(CAPTION.sub("", row["caption"]).lstrip(" .:：|｜–—")[:115]) or label
@@ -274,6 +303,10 @@ def build(source, out, dpi=240, review=False):
     for i, paper in enumerate(data["papers"], 1):
         pid = f"P{i:02}"
         try:
+            first = paper.get("first_author", "")
+            contacts = paper.get("corresponding_authors", [])
+            if not isinstance(first, str) or not isinstance(contacts, list) or not all(isinstance(n, str) for n in contacts):
+                raise ValueError("Invalid author fields / 作者信息格式错误")
             cards = render(paper, out, dpi, review)
         except Exception as error:
             failures.append([paper["pdf"], str(error)])
@@ -288,8 +321,10 @@ def build(source, out, dpi=240, review=False):
         title, url = escape(paper["title"]), Path(paper["pdf"]).resolve().as_uri()
         keywords = paper.get("keywords", [])
         keywords = escape(keywords if isinstance(keywords, str) else ", ".join(keywords))
+        first = escape(first.strip())
+        corresponding = escape("; ".join(contacts))
         options.append(f'<option value="{pid}">{pid} · {title}</option>')
-        body.append(f'''<section id="{pid}" data-paper-key="pdf:{paper['sha256']}" data-keywords="{keywords}"><header><b>{pid}</b>
+        body.append(f'''<section id="{pid}" data-paper-key="pdf:{paper['sha256']}" data-keywords="{keywords}" data-first-author="{first}" data-corresponding="{corresponding}"><header><b>{pid}</b>
 <div><h2><a target="_blank" rel="noopener" href="{url}">{title}</a></h2>{doi_link(paper.get("doi"))}</div><span></span></header>
 <div class="grid">{cards}</div></section>''')
         total += count

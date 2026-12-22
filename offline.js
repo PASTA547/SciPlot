@@ -10,7 +10,7 @@
   catch{alert(tr("无法读取个人记录，请检查浏览器存储权限。","Cannot read records. Check browser storage permissions."));}
   const chart=FigureShelf.picker($("controls"),"图型",[],"many",()=>filter(true));
   const tags=FigureShelf.picker($("controls"),"标签",[],"many",()=>filter(true));
-  const stars=FigureShelf.favorites($("controls"),false,()=>filter(true));
+  const stars=FigureShelf.favorites($("controls"),()=>filter(true));
   const topicKey=()=>"@topics:"+($("library").hasAttribute("data-demo")?"demo":
     sections[0]?.section.dataset.paperKey?.startsWith("folder:")?sections[0].section.dataset.paperKey.split("/")[0]:"pdf");
   const topics=PaperTopics.create($("topicControls"),()=>sections,
@@ -26,7 +26,7 @@
     tags.populate(all.map(labels));
     const choices=new Set([...types,...all.map(it=>it.style)].map(term));
     $("shelf-types").replaceChildren(...[...choices].map(t=>new Option(t,t)));
-    stars.setCount(all.filter(it=>it.favorite).length);
+    stars.setCounts(all);
     filter(false);
   }
   function persist(next){
@@ -39,12 +39,26 @@
     Object.assign(it,patch);draw(it);
     if(patch.tags)update();
     else{
-      stars.setCount(all.filter(it=>it.favorite).length);
-      if(stars.active()||$("query").value)filter(false);
+      stars.setCounts(all);
+      if(stars.mode()!=="all"||$("query").value)filter(false);
     }
   }
   function applyRecords(){
     for(const it of all)Object.assign(it,records[it.id]);
+  }
+  function showAuthors(section){
+    const first=section.dataset.firstAuthor?.trim();
+    const contacts=[...new Set((section.dataset.corresponding||"").split(";").map(s=>s.trim()).filter(Boolean))];
+    if(!first&&!contacts.length)return;
+    const header=section.querySelector("header h2").parentElement;
+    let line=header.querySelector("small");
+    if(!line){line=document.createElement("small");header.append(line);}
+    let group=line.querySelector(".paper-authors");
+    if(!group){
+      group=document.createElement("span");group.className="paper-authors";
+      line.prepend(group,line.textContent.trim()?" · ":"");
+    }
+    group.textContent=[...new Set([first,...contacts].filter(Boolean))].join(", ");
   }
   function loadLibrary(){
     all=[];sections=[];
@@ -65,7 +79,7 @@
       for(const a of section.querySelectorAll("article")){
         const id=a.dataset.id,link=a.querySelector("a"),pdf=a.querySelector(".row a");
         const it={id,a,pid:section.id,style:a.dataset.style,src:link.href,link:pdf?.href||a.dataset.source,
-          footer:a.querySelector("footer"),tags:JSON.parse(a.dataset.tags),note:"",favorite:false};
+          footer:a.querySelector("footer"),tags:JSON.parse(a.dataset.tags),note:"",favorite:false,palettes:[]};
         const details=a.querySelector("details");
         const caption=details?[...details.childNodes].slice(1).map(n=>n.textContent.trim()).filter(Boolean).join("\n"):"";
         const page=pdf?.href.match(/#page=(\d+)/)?.[1];
@@ -86,7 +100,7 @@
         link.onclick=e=>{
           if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
           e.preventDefault();
-          FigureShelf.open(visible,it,{load:async()=>({}),save,suggest});
+          openFigure(it);
         };
       }
       sections.push({section,items,grid,expand,count});
@@ -95,9 +109,11 @@
     topics.load(records[topicKey()]);
     localize();
   }
+  const paintTheme=SciTheme.mount($("tools"),tr);
   function localize(){
+    paintTheme();
     const title=tr("论文图件灵感库","Figure library");
-    document.title="SciPlot · "+title;
+    SciTheme.setTitle("SciPlot · "+title);
     $("subtitle").textContent=title;
     if($("buildGuide"))$("buildGuide").textContent=tr("从 PDF 建库","Build from PDFs");
     $("openFolder").textContent=tr("打开图片文件夹","Open image folder");
@@ -111,13 +127,20 @@
     $("paperFilter").setAttribute("aria-label",tr("文献","Paper"));
     $("paperFilter").options[0].textContent=tr("全部文献","All papers");
     $("reset").textContent=tr("重置","Reset");
-    $("empty").textContent=tr("没有匹配图片，试试重置筛选。","No matching figures. Try resetting the filters.");
-    for(const {section,expand,grid} of sections){section.localize?.();expand(!grid.hidden);}
+
+    for(const {section,expand,grid} of sections){section.localize?.();showAuthors(section);expand(!grid.hidden);}
     all.forEach(it=>it.localize());
     topics.refresh();
     update();
   }
+  function openFigure(it,preset){
+    FigureShelf.open(visible,it,{load:async()=>({}),save,suggest,preset});
+  }
   function filter(jump){
+    const palettes=stars.mode()==="palettes",cards=[];
+    $("library").hidden=palettes;
+    $("paletteGrid").hidden=!palettes;
+    $("query").placeholder=palettes?tr("搜索来源、标签或色值","Search sources, tags or colors"):tr("搜索题名、图注、标签或备注","Search titles, captions, tags or notes");
     const query=$("query").value.toLowerCase().trim().split(/\s+/),pid=$("paperFilter").value;
     let m=0,total=0;visible=[];
     for(const {section,items,grid,count,topics:ids,searchTerms} of sections){
@@ -126,15 +149,29 @@
       for(const it of items){
         const vocab=[it.style,...it.tags];
         const text=it.base+" "+searchTerms+" "+[...vocab,...vocab.map(english),it.note].join(" ").toLowerCase();
-        it.a.hidden=!!(!include||(pid&&it.pid!==pid)||(stars.active()&&!it.favorite)||!chart.matches([it.style])||
-          !tags.matches(it.tags)||!query.every(x=>text.includes(x)));
+        const eligible=include&&(!pid||it.pid===pid)&&chart.matches([it.style])&&tags.matches(it.tags);
+        if(palettes){
+          if(!eligible)continue;
+          const sets=it.palettes.filter(set=>query.every(x=>text.includes(x)||set.join(" ").toLowerCase().includes(x)));
+          if(sets.length)visible.push(it);
+          for(const colors of sets)cards.push(SciPalette.card(it,colors,save,openFigure));
+          continue;
+        }
+        it.a.hidden=!eligible||(stars.mode()==="figures"&&!it.favorite)||!query.every(x=>text.includes(x));
         if(!it.a.hidden){n++;total++;if(!grid.hidden)visible.push(it);}
       }
+      if(palettes)continue;
       section.hidden=!n;
       count.textContent=tr(n+" 张",n+(n===1?" figure":" figures"));
       if(n)m++;
     }
     $("count").textContent=tr(total+" 张图　/　"+m+" 份文献",total+(total===1?" figure":" figures")+" / "+m+(m===1?" paper":" papers"));
+    $("paletteGrid").replaceChildren(...cards);
+    if(palettes){
+      total=cards.length;
+      $("count").textContent=tr(total+" 套色系　/　"+visible.length+" 张图",total+(total===1?" palette":" palettes")+" / "+visible.length+(visible.length===1?" figure":" figures"));
+    }
+    $("empty").textContent=palettes?tr("没有匹配的色系。重置筛选后，点开图片并选择「收藏色系」。","No matching palettes. Reset filters, open a figure and choose Save in Palette."):tr("没有匹配图片，试试重置筛选。","No matching figures. Try resetting the filters.");
     $("empty").hidden=total!==0;
     if(jump)window.scrollTo(0,0);
   }
@@ -174,7 +211,8 @@
       for(const it of all){
         if(!Object.hasOwn(data.records,it.id))continue;
         const r=data.records[it.id];
-        if(!r||typeof r!=="object"||Array.isArray(r)||Object.keys(r).some(k=>!["note","favorite","tags","style"].includes(k))||
+        if(!r||typeof r!=="object"||Array.isArray(r)||Object.keys(r).some(k=>!["note","favorite","tags","style","palettes"].includes(k))||
+          ("palettes"in r&&!SciPalette.valid(r.palettes))||
           ("tags"in r&&(!Array.isArray(r.tags)||r.tags.some(t=>typeof t!=="string")))||
           ("style"in r&&typeof r.style!=="string")||("note"in r&&typeof r.note!=="string")||
           ("favorite"in r&&typeof r.favorite!=="boolean"))throw Error(tr("个人记录格式错误","Invalid record"));

@@ -4,7 +4,7 @@
     key:"built",
     keywords:["Building height", "Urban form", "SAR", "Urban heterogeneity", "Land use intensity"],
     title:"Global maps of 3D built-up patterns for urban morphological analysis",
-    authors:"Mengmeng Li, Yuan Wang, Job F. Rosier, Peter H. Verburg, Jasper van Vliet",
+    firstAuthor:"Mengmeng Li", corresponding:"Jasper van Vliet",
     journal:"Int. J. Appl. Earth Obs. Geoinf. · 2022",
     doi:"10.1016/j.jag.2022.103048"
   };
@@ -12,14 +12,14 @@
     key:"land",
     keywords:["Urban expansion", "Population dynamics", "Urban density", "Land-use intensity", "Human settlements"],
     title:"Global trends and local variations in land take per person",
-    authors:"Mengmeng Li, Peter H. Verburg, Jasper van Vliet",
+    firstAuthor:"Mengmeng Li", corresponding:"Mengmeng Li",
     journal:"Landscape and Urban Planning · 2022",
     doi:"10.1016/j.landurbplan.2021.104308"
   };
   const structure={
     keywords:["Urban form", "Land use intensity", "Building height", "Urban density", "SAR"],
     "title": "Continental-scale mapping and analysis of 3D building structure",
-    "authors": "Mengmeng Li, Elco Koks, Hannes Taubenböck, Jasper van Vliet",
+    firstAuthor:"Mengmeng Li", corresponding:"Mengmeng Li",
     "journal": "Remote Sensing of Environment · 2020",
     "doi": "10.1016/j.rse.2020.111859",
     "key": "structure"
@@ -27,7 +27,7 @@
   const settlement={
     keywords:["Population decline", "Population density", "Urbanization", "Land use model", "Land use policy"],
     "title": "Settlement changes after peak population: Land system projections for China until 2050",
-    "authors": "Yuan Wang, Jasper van Vliet, Niels Debonne, Lijie Pu, Peter H. Verburg",
+    firstAuthor:"Yuan Wang", corresponding:"Yuan Wang; Jasper van Vliet",
     "journal": "Landscape and Urban Planning · 2021",
     "doi": "10.1016/j.landurbplan.2021.104045",
     "key": "settlement"
@@ -35,7 +35,7 @@
   const europe={
     keywords:["Land systems", "Land use modeling", "Biodiversity", "Nature futures framework", "Scenarios", "Sustainability"],
     "title": "Using the Nature Futures Framework as a lens for developing plural land use scenarios for Europe for 2050",
-    "authors": "Yue Dou, Cecilia Zagaria, Louise O’Connor, Wilfried Thuiller, Peter H. Verburg",
+    firstAuthor:"Yue Dou", corresponding:"Yue Dou",
     "journal": "Global Environmental Change · 2023",
     "doi": "10.1016/j.gloenvcha.2023.102766",
     "key": "europe"
@@ -43,7 +43,7 @@
   const flood={
     keywords:["Flood risk analysis", "Land use change", "Land use model", "Adaptation", "Urban development"],
     "title": "Modeling urban development and its exposure to river flood risk in Southeast Asia",
-    "authors": "Lars Tierolf, Hans de Moel, Jasper van Vliet",
+    firstAuthor:"Lars Tierolf", corresponding:"Lars Tierolf",
     "journal": "Computers, Environment and Urban Systems · 2021",
     "doi": "10.1016/j.compenvurbsys.2021.101620",
     "key": "flood"
@@ -51,7 +51,7 @@
   const income={
     keywords:["Built-up land", "Scenarios", "SSPs", "Sustainable urban development", "Land use change"],
     "title": "Diverging trajectories of built-up land dynamics for country groups by income until 2100",
-    "authors": "Hang Yang, Lu Niu, Jasper van Vliet",
+    firstAuthor:"Hang Yang", corresponding:"Hang Yang",
     "journal": "Habitat International · 2026",
     "doi": "10.1016/j.habitatint.2025.103677",
     "key": "income"
@@ -59,7 +59,7 @@
   const density={
     keywords:["Urbanisation", "Urban density", "Sustainability", "Land take"],
     "title": "Explaining urban density trends; a global assessment of the factors that steer changes in urban population density",
-    "authors": "Thijmen van der Wielen, Eric Koomen, Jasper van Vliet",
+    firstAuthor:"Thijmen van der Wielen", corresponding:"Eric Koomen",
     "journal": "Land Use Policy · 2027",
     "doi": "10.1016/j.landusepol.2026.108302",
     "key": "density"

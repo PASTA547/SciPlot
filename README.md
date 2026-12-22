@@ -152,7 +152,7 @@ Then run a catalog-only rebuild (`python sciplot.py --review`) without passing a
 
 1. **One-click launch:** Double-click the **`SciPlot`** shortcut created automatically on your Desktop (`SciPlot.lnk` with `SciPlot.ico` on Windows, `SciPlot.command` on macOS, `SciPlot.desktop` on Linux). It opens `private/index.html` in your **system default browser** so your personal notes and favorites always live in the same browser profile.
 2. **Organize by research theme:** Open **Manage topics → ＋ New topic** and add custom rules such as **`LCZ & Urban Heat`** with phrases `local climate zone, LCZ, urban heat, 局地气候` (built-in topics like *Urban form*, *Land use*, *Scenarios*, and *Remote sensing* already classify matching papers automatically).
-3. **Find figure inspiration in seconds:** Combine `Topic: Urban form` + `Chart type: Map panels` + `Tag: Comparison` + `☆ Favorites` to compare multi-city 3D urban maps side by side.
+3. **Find figure inspiration in seconds:** Combine `Topic: Urban form` + `Chart type: Map panels` + `Tag: Comparison` + `Favorites → Figures` to compare multi-city 3D urban maps side by side.
 4. **Zoom, annotate, and jump to source:** Click a figure to zoom up to 10× on a colorbar or legend, write a layout/palette note in the sidebar (auto-saved), and click **`PDF p. 11 ↗`** to open the original PDF directly on that page.
 
 ---
@@ -259,7 +259,13 @@ Combine any controls in the sticky toolbar:
 - **All chart types / All tags / All topics** — Dropdown pickers with live in-menu search, item counts, and a **Single / Multiple** toggle.
   - *Within* one multi-select picker, **any** selected option matches (`OR`).
   - *Across* different filters, **all** active conditions must match (`AND`).
-- **Favorites** — One-click toggle showing only starred figures with live count.
+- **Full screen** uses the four-corner icon at the right of the filter bar or next to Close in the preview. Click it again or press Esc to exit. Browser chrome outside the page depends on the browser.
+- **Authors** appear before the journal, first byline name followed by verified corresponding authors. Names are searchable and shown once. During PDF review, the agent fills in `first_author` (string) and `corresponding_authors` (list of names) in `catalog.json`.
+- **Appearance** sits next to the language buttons. Choose **System** (monitor, default), **Light** (sun), or **Dark** (moon). System follows changes immediately. Your browser remembers the preference separately from exported records. Figure and palette colors stay unchanged.
+- **Favorites → Figures / Palettes** shows saved figures and palettes separately. Select **All figures** to leave this view and keep other filters.
+- **Palette** appears in the preview sidebar. Choose a limit of 2–12 colors (default 6). Neutral colors are skipped unless you check **Grays** or the image is grayscale. Use **Select area** to drag over a legend or panel. Press Esc to cancel selection or **Full image** to reset.
+- **Copy and save** in HEX or RGB. Click a swatch to copy a single value or choose **Copy all**. Click **Save** to keep a palette independently of the figure star. You can save several palettes per figure. In **Favorites → Palettes**, search by HEX, click a thumbnail to view the source, or click the star to remove a palette. **Export records** includes saved palettes.
+- **Offline sampling** may return fewer colors than requested and miss fine lines or tiny legends. Keep the `*.png.palette.js` sample files beside their images. To upgrade an existing generated library, run `python sciplot.py -o private` with the updated code and your existing output path.
 - **All papers & collapsible sections** — Narrow to a single paper, or click `▼` beside a paper's count to collapse its figures (collapsed papers are skipped during lightbox navigation).
 - **Reset** — Clears all active filters and re-expands all papers while keeping your topic rules and annotations intact.
 
@@ -299,7 +305,7 @@ SciPlot separates data into three layers so updates never touch your original PD
 |---|---|---|
 | **1. Source PDFs** | Your original paper folders | Unmodified PDF files linked from the gallery. |
 | **2. Library folder** | `private/` (or `-o` path) | Generated `index.html`, crops (`figures/`), previews (`review/`), `catalog.json`, `report.json`, and copied static assets. |
-| **3. Personal records** | Browser `localStorage` | Favorites, edited chart types & tags, personal notes, custom topic rules, edited paper keywords, and manual topic overrides. |
+| **3. Personal records** | Browser `localStorage` | Favorite figures and palettes, edited chart types & tags, personal notes, custom topic rules, edited paper keywords, and manual topic overrides. |
 
 > [!IMPORTANT]
 > Browser `localStorage` is tied to your browser profile and the HTML file path. Private/incognito windows, clearing browser storage, switching browsers, or moving `private/index.html` can disconnect or lose personal records. **Export records regularly.**
