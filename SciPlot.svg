@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="SciPlot">
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="#FFFFFF" stroke="#DDE3EA" stroke-width="1"/>
+  <g fill="none" stroke-width="18">
+    <path stroke="#4285F4" d="M93 36 C87 25 76 21 63 21 C54 21 46 23 40 28"/>
+    <path stroke="#EA4335" d="M41 27.2 C35 31.3 32 36.4 32 42 C32 55 43 60 64.5 64.1"/>
+    <path stroke="#FBBC05" d="M63.5 63.9 C85 68 96 73 96 86 C96 92 93 97 87 101"/>
+    <path stroke="#34A853" d="M88 100.3 C82 105 74 107 65 107 C51 107 40 103 34 92"/>
+  </g>
+  <circle cx="93" cy="36" r="14" fill="#4285F4"/>
+  <circle cx="34" cy="92" r="14" fill="#34A853"/>
+  <circle cx="93" cy="36" r="5.5" fill="white"/>
+  <circle cx="34" cy="92" r="5.5" fill="white"/>
+</svg>

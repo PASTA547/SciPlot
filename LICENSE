@@ -1,0 +1,21 @@
+SciPlot
+Copyright (c) 2026 SciPlot contributors
+
+SPDX-License-Identifier: MIT OR Apache-2.0 OR GPL-3.0-only OR LicenseRef-MITNC-1.0
+
+For the original SciPlot software and accompanying original documentation,
+you may choose any ONE of the following licenses. Each is an independent
+alternative. The terms of the license you select apply to your use.
+
+  MIT                          LICENSES/MIT.txt
+  Apache License 2.0           LICENSES/Apache-2.0.txt
+  GNU GPL version 3 only       LICENSES/GPL-3.0-only.txt
+  MIT + NO CLAUDE 1.0          LICENSES/LicenseRef-MITNC-1.0.txt
+
+The exclusions in MITNC-1.0 apply only to the MITNC option. They do not
+limit the permissions separately offered under the other three options.
+Third-party materials and dependencies are excluded from this offer.
+
+SciPlot 自有软件和配套原创文档提供上述四种独立许可，使用者任选一种，
+遵守所选许可的条款。MITNC-1.0 中的排除条款仅适用于该选项。其他三种
+许可的授权不受该条款限制。第三方材料和依赖项不在本授权范围内。
