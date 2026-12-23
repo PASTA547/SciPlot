@@ -2,6 +2,40 @@
 
 All notable changes to **SciPlot** are documented in this file.
 
+## v0.3.0
+
+### English
+
+#### Added
+- **Offline color palette extraction & saved palettes (`palette.js` / `palette.css`):** Extract 2–12 dominant colors from any figure in the preview sidebar, drag **Select area** over a legend or panel, toggle neutral grays, copy values in HEX or RGB, save multiple palettes per figure into **Favorites → Palettes** (searchable by HEX), and include them in **Export records**. `sciplot.py` automatically pre-generates `*.png.palette.js` samples for offline `file://` libraries.
+- **Multi-tab in-app PDF reader (`pdf-tabs.js`):** Open multiple source PDFs in built-in tabs directly from paper titles, figure cards, or the preview sidebar without losing your gallery position; switch back via **Gallery**, close tabs individually, or open externally with `↗`.
+- **Hide / Unhide papers:** Collapse less-relevant papers across visits and exclude them from normal search/filters while keeping their starred figures and palettes available under **Favorites** (persisted in record backups).
+- **Appearance switcher & full screen (`theme.js` / `theme.css`):** Switch between **System**, **Light**, and **Dark** themes (without altering figure or palette colors) and toggle full-screen mode in both the gallery and preview lightbox.
+- **Author & journal metadata:** Added `first_author`, `corresponding_authors`, and `journal` fields in `catalog.json` and the viewer (deduplicated and searchable).
+- **Live online demo:** Enabled GitHub Pages at [https://pasta547.github.io/SciPlot/](https://pasta547.github.io/SciPlot/) showcasing all 46 open-access demo figures.
+
+#### Changed
+- **Simplified licensing:** Unified software and original documentation under a single **[MIT License](LICENSE)** (removed legacy multi-license `LICENSES/` directory).
+- **Streamlined READMEs:** Rewrote bilingual READMEs focusing on SciPlot's offline personal library positioning and 2-step Coding Agent setup (local folders, Zotero / EndNote MCP, and manual CLI).
+
+---
+
+### 简体中文
+
+#### 新增功能
+- **离线取色、框选取色与色系收藏（`palette.js` / `palette.css`）：** 预览侧栏自动提取 2–12 个主色，支持 **框选取色**、黑白灰开关、HEX/RGB 一键复制以及同图多套色系收藏（**收藏 → 色系** 支持按 HEX 检索并随个人记录导出备份）；`sciplot.py` 建库时自动生成 `*.png.palette.js` 离线样本以兼容 `file://` 打开。
+- **多标签页阅读原 PDF（`pdf-tabs.js`）：** 点击论文标题、图卡或预览侧栏的 PDF 页码即可在页内多标签打开原文，点 **图库** 随时回到当前图件，支持单独关闭标签或外部打开（`↗`）。
+- **隐藏 / 取消隐藏文献：** 将暂不需要的文献默认折叠并在普通检索与筛选中跳过，已收藏的图片与色系仍可在 **收藏** 中查看，隐藏状态随个人记录 JSON 备份。
+- **深浅外观切换与全屏浏览（`theme.js` / `theme.css`）：** 支持 **跟随系统 / 浅色 / 深色** 外观（不改变图件与色系本身色彩），并在筛选栏和灯箱预览提供全屏切换。
+- **作者与期刊元信息：** `catalog.json` 与页面新增 `first_author`（第一作者）、`corresponding_authors`（通讯作者）和 `journal`（期刊名），自动去重并支持搜索。
+- **在线体验 Demo：** 已启用 GitHub Pages（[https://pasta547.github.io/SciPlot/](https://pasta547.github.io/SciPlot/)），打开网页即可体验全部 46 张内置示例图。
+
+#### 调整与精简
+- **单一 MIT 许可：** 统一为标准 **[MIT License](LICENSE)**，移除旧版多许可 `LICENSES/` 目录。
+- **精简重写中英文 README：** 聚焦「离线个人图库」核心定位，提供两步复制即用的 Agent 部署与资料导入提示词（支持本地目录及 Zotero / EndNote MCP）。
+
+---
+
 ## v0.2.0
 
 ### English
