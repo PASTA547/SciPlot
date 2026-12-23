@@ -18,7 +18,10 @@ Thank you for your interest in improving **SciPlot**! SciPlot is intentionally l
 | `collection.js` | Renderer for the built-in demo (`examples.js`) and the temporary **Open image folder** mode. |
 | `language.js` | Bilingual `中文 / EN` switcher and canonical controlled vocabulary table. |
 | `examples.js` & `examples/` | Metadata, in-app Agent prompt dialog, and 46 credited CC BY 4.0 example figures + WebP thumbnails. |
-| `tests/` | Automated Python extractor tests (`test_sciplot.py`) and Node.js topic/example/credits tests (`topics.cjs`). |
+| `palette.js` & `palette.css` | Offline color palette extraction, area selection, HEX/RGB copy, and saved palette collection. |
+| `theme.js` & `theme.css` | System/Light/Dark appearance switcher and full-screen controls. |
+| `pdf-tabs.js` | Multi-tab in-app PDF reader keeping the gallery and figure dialog alive underneath. |
+| `tests/` | Automated Python extractor tests (`test_sciplot.py`) and Node.js tests (`topics.cjs`, `palette.cjs`). |
 
 ---
 
@@ -42,8 +45,9 @@ SciPlot has two lightweight, zero-extra-framework test suites. Run both from the
 # 1. Python PDF extractor & HTML builder tests (inside your .venv with PyMuPDF installed)
 python -m unittest discover -s tests -v
 
-# 2. Node.js topic matching, example metadata & CREDITS.md integrity tests (Node 18+)
+# 2. Node.js topic matching, example metadata, CREDITS.md & palette tests (Node 18+)
 node tests/topics.cjs
+node tests/palette.cjs
 ```
 
 ### Manual Verification Checklist · 手动检查清单

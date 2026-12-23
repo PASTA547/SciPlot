@@ -22,7 +22,7 @@ This file defines the end-to-end workflow for coding agents building or updating
 ## Step 1: Intake & Run Initial Extraction / 准备与初提
 
 1. Confirm the user's source path (single `.pdf` or folder) and record how many `.pdf` files are present.
-2. Use **Python 3.10+** in the project virtual environment (`.venv`). Install `requirements.txt` (`PyMuPDF>=1.24.4,<2`) only if missing. See [README.md](README.md#manual-pdf-extraction-cli) / [README.zh-CN.md](README.zh-CN.md#手动命令行提取与桌面快捷方式) for Windows PowerShell and POSIX setup commands.
+2. Use **Python 3.10+** in the project virtual environment (`.venv`). Install `requirements.txt` (`PyMuPDF>=1.24.4,<2`) only if missing. See [README.md](README.md#manual-cli) / [README.zh-CN.md](README.zh-CN.md#手动命令行) for Windows PowerShell and POSIX setup commands.
 3. Use the same output directory for updates (default: `private`). By default, running `sciplot.py` from the CLI also creates a desktop shortcut (`SciPlot`) with the SciPlot icon opening `private/index.html` in the system default browser (pass `--shortcut-name "<name>"` for a custom name, or `--no-shortcut` only if the user asks to skip it). Run initial extraction with `--review`:
 
 ```sh
