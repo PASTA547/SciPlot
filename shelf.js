@@ -212,6 +212,7 @@
     for(const [b,t] of [[prev,tr("上一张","Previous")],[next,tr("下一张","Next")],[zoomIn,tr("放大","Zoom in")],[zoomOut,tr("缩小","Zoom out")],[fit,tr("适应窗口","Fit to window")],[close,tr("关闭预览","Close preview")]]){
       b.setAttribute("aria-label",t);b.title=t;
     }
+    fit.autofocus=true; // Navigation buttons are disabled while switching sources.
     bar.append(prev,pos,next,zoomOut,fit,zoomIn,SciTheme.fullscreenButton(tr),close);
     const stage=el("div","shelf-stage"),img=el("img",""),side=el("aside","shelf-side");
     const title=el("h2",""),paper=el("div","shelf-caption"),tools=el("div",""),tags=el("div","shelf-current");
@@ -230,7 +231,7 @@
     img.draggable=false;stage.append(img,left,right);
     const palette=SciPalette.panel(stage,img,save);
     tags.after(palette.root);
-    view.append(bar,stage,side);document.body.append(view);view.showModal();
+    view.append(bar,stage,side);document.body.append(view);view.showModal();window.SciPDF?.sync();
     let idx=items.indexOf(first),item,scale=1,dx=0,dy=0,start,busy=false,editing=false,ready=false,timer,writing;
     function zoom(f,x=0,y=0){
       const n=Math.max(1,Math.min(10,f)), ratio=n/scale;
@@ -269,6 +270,17 @@
     right.onclick=e=>{if(!e.detail||!dragged)next.click();};
     stage.onwheel=e=>{e.preventDefault();at(e,scale*(e.deltaY<0?1.25:.8));};
     zoomIn.onclick=()=>zoom(scale*1.4);zoomOut.onclick=()=>zoom(scale/1.4);fit.onclick=()=>zoom(1);
+    function paintPaper(){
+      paper.textContent=item.paper||"";
+      if(!item.journal)return;
+      const [name,...status]=item.journal.split(" · ");
+      if(item.paper)paper.append(" · ");
+      paper.append(el("span","shelf-journal",name));
+      if(status.length){
+        const note=status[0]==="Preprint"?tr("预印本","Preprint"):status.join(" · ");
+        paper.append(tr("（"+note+"）"," ("+note+")"));
+      }
+    }
     function paintTags(){
       tags.replaceChildren(...item.tags.filter(isLabel).map(t=>el("span","shelf-badge",term(t))));
       tags.hidden=!tags.childElementCount;
@@ -306,14 +318,15 @@
         idx=target;item=items[idx];ready=false;
         img.alt=item.title;img.src=item.src;zoom(1);palette.load(item,item===first?preset:null);
         pos.textContent=(idx+1)+" / "+items.length;
-        side.scrollTop=0;title.textContent=item.title;paper.textContent=item.paper||"";
+        side.scrollTop=0;title.textContent=item.title;paintPaper();
         tools.replaceChildren();paintTags();status.textContent="";note.value="";
         info.hidden=true;link.hidden=true;
         const data=await load(item);
         Object.assign(item,data);
         ready=true;note.value=item.note||"";title.textContent=item.title;
-        paper.textContent=item.paper||"";caption.textContent=item.caption||"";
+        paintPaper();caption.textContent=item.caption||"";
         info.hidden=!item.caption;link.hidden=!item.link;
+        link.dataset.pid=item.pid||"";link.dataset.paper=item.paper||"";
         link.href=item.link||"";link.textContent=item.linkText||tr("完整详情 ↗","Full details ↗");
         paintTags();
         tools.append(actions(item,suggest,async patch=>{
@@ -329,18 +342,16 @@
     view.oncancel=e=>{e.preventDefault();if(!palette.cancel())close.click();};
     view.onclick=e=>{if(e.target===view)close.click();};
     view.onkeydown=e=>{
-      if(e.target.matches("textarea,input,select")||e.ctrlKey||e.metaKey||e.altKey)return;
+      if(e.target.closest(".pdf-tabs")||e.target.matches("textarea,input,select")||e.ctrlKey||e.metaKey||e.altKey)return;
       const action={ArrowLeft:prev,ArrowRight:next,"+":zoomIn,"=":zoomIn,"-":zoomOut,"0":fit}[e.key];
       if(action instanceof HTMLButtonElement){e.preventDefault();action.click();}
     };
-    link.onclick=async e=>{
-      e.preventDefault();
-      const url=link.href;
-      try{await commit();location.assign(url);}catch{}
-    };
+    link.target="_blank";
+    link.rel="noopener noreferrer";
     const flush=()=>commit().catch(()=>{});
+    link.onclick=flush;
     window.addEventListener("pagehide",flush);
-    view.onclose=()=>{window.removeEventListener("pagehide",flush);clearTimeout(timer);view.remove();};
+    view.onclose=()=>{window.removeEventListener("pagehide",flush);clearTimeout(timer);view.remove();window.SciPDF?.sync();};
     move(idx);
   }
   window.FigureShelf={picker,favorites,actions,open,isLabel};

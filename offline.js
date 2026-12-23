@@ -10,20 +10,40 @@
   catch{alert(tr("无法读取个人记录，请检查浏览器存储权限。","Cannot read records. Check browser storage permissions."));}
   const chart=FigureShelf.picker($("controls"),"图型",[],"many",()=>filter(true));
   const tags=FigureShelf.picker($("controls"),"标签",[],"many",()=>filter(true));
-  const stars=FigureShelf.favorites($("controls"),()=>filter(true));
+  const stars=FigureShelf.favorites($("controls"),()=>{
+    for(const s of sections)if(s.isHidden)s.expand(stars.mode()==="figures");
+    refreshScope();filter(true);
+  });
   const topicKey=()=>"@topics:"+($("library").hasAttribute("data-demo")?"demo":
     sections[0]?.section.dataset.paperKey?.startsWith("folder:")?sections[0].section.dataset.paperKey.split("/")[0]:"pdf");
+  const inScope=s=>!s.isHidden||stars.mode()!=="all";
   const topics=PaperTopics.create($("topicControls"),()=>sections,
-    value=>persist({...readRecords(),[topicKey()]:value}),filter);
+    value=>persist({...readRecords(),[topicKey()]:value}),filter,inScope);
   const labels=it=>it.tags.filter(t=>FigureShelf.isLabel(t)&&t!=="LCZ论文库");
   const suggest=()=>all.flatMap(it=>it.tags);
   function draw(it){
     it.footer.textContent=[...new Set([it.style,...labels(it)].map(term))].join(" · ");
     it.actions.syncStar();
   }
+  // Hidden papers stay in the library and in backups. Favorites have their own scope.
+  function refreshScope(){
+    const available=[];
+    for(const s of sections){
+      const skip=!inScope(s);
+      if(s.option){
+        if(skip&&s.option.selected)$("paperFilter").value="";
+        s.option.hidden=s.option.disabled=skip;
+      }
+      if(!skip)available.push(s);
+      s.paintHide();
+    }
+    const items=available.flatMap(s=>s.items);
+    chart.populate(items.map(it=>[it.style]));
+    tags.populate(items.map(labels));
+    topics.populate();
+  }
   function update(){
-    chart.populate(all.map(it=>[it.style]));
-    tags.populate(all.map(labels));
+    refreshScope();
     const choices=new Set([...types,...all.map(it=>it.style)].map(term));
     $("shelf-types").replaceChildren(...[...choices].map(t=>new Option(t,t)));
     stars.setCounts(all);
@@ -45,6 +65,24 @@
   }
   function applyRecords(){
     for(const it of all)Object.assign(it,records[it.id]);
+    for(const s of sections){
+      const hidden=records[s.visibilityKey]===true;
+      if(hidden!==s.isHidden){
+        s.isHidden=hidden;
+        s.expand(!hidden||stars.mode()==="figures");
+      }
+    }
+  }
+  function setHidden(paper,hidden){
+    try{
+      const next=readRecords();
+      if(hidden)next[paper.visibilityKey]=true;
+      else delete next[paper.visibilityKey];
+      persist(next);
+    }catch(err){alert(err.message);return;}
+    paper.isHidden=hidden;
+    paper.expand(!hidden||stars.mode()==="figures");
+    refreshScope();filter(false);
   }
   function showAuthors(section){
     const first=section.dataset.firstAuthor?.trim();
@@ -62,6 +100,7 @@
   }
   function loadLibrary(){
     all=[];sections=[];
+    const options=new Map(Array.from($("paperFilter").options,o=>[o.value,o]));
     for(const section of $("library").querySelectorAll("section")){
       const items=[],grid=section.querySelector(".grid"),count=section.querySelector("header span");
       const toggle=document.createElement("button"),triangle=document.createElement("i");
@@ -69,7 +108,20 @@
       toggle.className="paper-toggle";toggle.type="button";
       toggle.setAttribute("aria-controls",grid.id);
       triangle.setAttribute("aria-hidden","true");triangle.textContent="▼";
-      count.replaceWith(toggle);toggle.append(count,triangle);
+      const controls=document.createElement("div"),hide=document.createElement("button");
+      controls.className="paper-controls";
+      hide.type="button";hide.className="paper-hide";
+      const paper={section,items,grid,expand,count,paintHide,option:options.get(section.id),
+        visibilityKey:"@hidden:"+section.dataset.paperKey,isHidden:false};
+      function paintHide(){
+        hide.textContent=paper.isHidden?tr("取消隐藏","Unhide"):tr("隐藏","Hide");
+        hide.setAttribute("aria-label",hide.textContent+" "+section.id);
+        hide.title=paper.isHidden?tr("恢复默认展示和检索","Restore to browsing and search"):
+          tr("默认折叠并从普通搜索和筛选中跳过，收藏仍可查看","Collapse and skip in search and filters. Favorites stay available.");
+        hide.setAttribute("aria-pressed",String(paper.isHidden));
+      }
+      hide.onclick=()=>setHidden(paper,!paper.isHidden);
+      count.replaceWith(controls);controls.append(hide,toggle);toggle.append(count,triangle);
       function expand(open){
         grid.hidden=!open;toggle.setAttribute("aria-expanded",String(open));
         toggle.title=tr((open?"收起":"展开")+section.id+" 的图件",(open?"Collapse ":"Expand ")+section.id);
@@ -87,6 +139,7 @@
         it.localize=()=>{
           a.localize?.();
           it.paper=section.querySelector("h2").textContent;
+          it.journal=section.dataset.journal||"";
           it.title=[it.pid,a.querySelector("strong").textContent,a.querySelector("summary,.example-title")?.textContent].filter(Boolean).join(" · ");
           it.caption=caption || a.querySelector("summary,.example-title")?.textContent || "";
           link.title=(tr("查看原图 ","View figure ")+dims).trim();
@@ -103,7 +156,7 @@
           openFigure(it);
         };
       }
-      sections.push({section,items,grid,expand,count});
+      sections.push(paper);
     }
     applyRecords();
     topics.load(records[topicKey()]);
@@ -112,6 +165,7 @@
   const paintTheme=SciTheme.mount($("tools"),tr);
   function localize(){
     paintTheme();
+    window.SciPDF?.sync();
     const title=tr("论文图件灵感库","Figure library");
     SciTheme.setTitle("SciPlot · "+title);
     $("subtitle").textContent=title;
@@ -143,7 +197,13 @@
     $("query").placeholder=palettes?tr("搜索来源、标签或色值","Search sources, tags or colors"):tr("搜索题名、图注、标签或备注","Search titles, captions, tags or notes");
     const query=$("query").value.toLowerCase().trim().split(/\s+/),pid=$("paperFilter").value;
     let m=0,total=0;visible=[];
-    for(const {section,items,grid,count,topics:ids,searchTerms} of sections){
+    const filtered=!!(query[0]||pid||chart.values().length||tags.values().length||topics.active());
+    for(const paper of sections){
+      const {section,items,grid,count,topics:ids,searchTerms}=paper;
+      if(filtered&&!inScope(paper)){
+        section.hidden=true;
+        continue;
+      }
       const include=topics.matches(ids);
       let n=0;
       for(const it of items){
@@ -177,8 +237,8 @@
   }
   $("query").oninput=$("paperFilter").onchange=()=>filter(true);
   function reset(){
-    sections.forEach(s=>s.expand(true));
-    $("query").value=$("paperFilter").value="";stars.reset();chart.reset();tags.reset();topics.reset();
+    sections.forEach(s=>s.expand(!s.isHidden));
+    $("query").value=$("paperFilter").value="";stars.reset();chart.reset();tags.reset();topics.reset();refreshScope();
     filter(true);
   }
   $("reset").onclick=reset;
@@ -195,8 +255,9 @@
     try{
       const latest=readRecords();
       const current=Object.fromEntries(all.filter(it=>Object.hasOwn(latest,it.id)).map(it=>[it.id,latest[it.id]]));
+      const hiddenPapers=Object.fromEntries(sections.map(s=>[s.section.dataset.paperKey,latest[s.visibilityKey]===true]));
       const a=document.createElement("a");a.download="SciPlot-records-"+new Date().toISOString().slice(0,10)+".json";
-      a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,records:current,topics:topics.exportState()},null,2)],{type:"application/json"}));
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,records:current,hiddenPapers,topics:topics.exportState()},null,2)],{type:"application/json"}));
       a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     }catch(err){alert(err.message);}
   };
@@ -218,10 +279,24 @@
           ("favorite"in r&&typeof r.favorite!=="boolean"))throw Error(tr("个人记录格式错误","Invalid record"));
         next[it.id]={...next[it.id],...r};changed++;
       }
+      let visibilityChanges=0;
+      if(Object.hasOwn(data,"hiddenPapers")){
+        const map=data.hiddenPapers;
+        if(!map||typeof map!=="object"||Array.isArray(map)||Object.values(map).some(v=>typeof v!=="boolean"))
+          throw Error(tr("文献隐藏记录格式错误","Invalid paper visibility records"));
+        for(const s of sections){
+          const id=s.section.dataset.paperKey;
+          if(!Object.hasOwn(map,id)||map[id]===(next[s.visibilityKey]===true))continue;
+          if(map[id])next[s.visibilityKey]=true;
+          else delete next[s.visibilityKey];
+          visibilityChanges++;
+        }
+      }
       const hasTopics=Object.hasOwn(data,"topics");
       if(hasTopics)next[topicKey()]=PaperTopics.validate(data.topics);
-      if(!changed&&!hasTopics)throw Error(tr("未找到匹配的记录，请先打开对应图库。","No matches. Open the corresponding library first."));
-      const prompt=changed?tr("导入 "+changed+" 张图的记录？同名字段会被覆盖。","Import records for "+changed+" figure(s)? Matching fields will be overwritten."):tr("仅导入主题设置？","Import topic settings only?");
+      if(!changed&&!hasTopics&&!visibilityChanges)throw Error(tr("未找到匹配的记录，请先打开对应图库。","No matches. Open the corresponding library first."));
+      let prompt=changed?tr("导入 "+changed+" 张图的记录？同名字段会被覆盖。","Import records for "+changed+" figure(s)? Matching fields will be overwritten."):tr("导入个人设置？","Import personal settings?");
+      if(visibilityChanges)prompt+=tr("将更新 "+visibilityChanges+" 篇文献的隐藏状态。"," This changes visibility for "+visibilityChanges+" paper(s).");
       if(!confirm(prompt+(hasTopics?tr("当前图库的主题设置将被替换。"," This replaces the library’s topic settings."):"")))return;
       persist(next);applyRecords();topics.load(next[topicKey()]);localize();
     }catch(err){alert(err.message);}

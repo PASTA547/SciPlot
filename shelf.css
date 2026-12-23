@@ -23,6 +23,8 @@
 .shelf-edit::backdrop {background:#111b256e}
 .shelf-edit h2 {margin:0 0 5px;font-size:20px}
 .shelf-caption,.shelf-empty {color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+.shelf-journal {color:#000;font-weight:600}
+[data-theme=dark] .shelf-journal {color:var(--text)}
 .shelf-current {margin:18px 0;max-height:35vh;overflow:auto}
 .shelf-tag {display:inline-flex;max-width:100%;border:1px solid var(--line2);border-radius:6px;align-items:center;background:var(--card)}
 .shelf-tag button {color:var(--text);border:none;background:transparent;padding:5px 8px;overflow-wrap:anywhere}
@@ -172,3 +174,49 @@ html:has(.shelf-view[open]) {overflow:hidden;scrollbar-gutter:stable}
 #library section,#library .paper-doi{scroll-margin-top:90px}
 @media(max-width:1150px){#library section,#library .paper-doi{scroll-margin-top:150px}}
 @media(max-width:650px){#library section,#library .paper-doi{scroll-margin-top:220px}}
+
+/* Paper actions stay aligned at the right edge even with a long title. */
+.paper-controls{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;margin-left:auto}
+.paper-controls .paper-toggle{margin:0}
+.paper-hide{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;background:transparent;
+  color:var(--dim);border:1px solid transparent;line-height:1.4;font-size:13px;white-space:nowrap}
+.paper-hide::before{content:"";width:15px;height:15px;background-color:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l18 18M10 5a11 11 0 0 1 12 7c-.6 1.3-1.6 2.6-2.6 3.6M6 6.5A14 14 0 0 0 2 12s3.4 7 10 7c2 0 3.7-.5 5.1-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.paper-hide[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.paper-hide[aria-pressed=true]::before{display:none}
+.paper-hide:is(:hover,:focus-visible){border-color:var(--line2);color:var(--accent);background:var(--bg)}
+@media(max-width:640px){.paper-hide{padding:4px 3px;font-size:12px}}
+
+/* The tab strip follows the active surface: gallery, preview or reader. */
+html:has(.pdf-reader[open]) {overflow:hidden;scrollbar-gutter:auto}
+.pdf-reader {position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--text);overflow:hidden}
+.pdf-reader[open] {display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.pdf-reader::backdrop {background:var(--bg)}
+.pdf-page {width:100%;height:100%;border:0}
+.pdf-tabs,.pdf-tabs * {box-sizing:border-box}
+.pdf-tabs {display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0;padding:5px 10px;background:var(--bg);color:var(--text);border-bottom:1px solid var(--line);font:13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif}
+nav>.pdf-tabs {background:transparent;margin-bottom:10px;padding:0 0 9px}
+.shelf-view[open]:has(>.pdf-tabs) {grid-template-rows:auto auto minmax(0,1fr)}
+.shelf-view>.pdf-tabs {grid-column:1/-1}
+.pdf-strip {display:flex;gap:5px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:thin}
+.pdf-tab,.pdf-tabs .pdf-home,.pdf-tabs .pdf-external:not([hidden]) {display:flex;align-items:center;gap:6px;flex:none;height:34px;border-radius:7px}
+.pdf-tab {flex:0 1 300px;min-width:min(190px,100%);padding-right:4px;border:1px solid var(--line)}
+.pdf-tabs button,.pdf-tabs .pdf-external {font:inherit;cursor:pointer;padding:0;border:0;color:var(--dim);background:transparent;white-space:nowrap}
+.pdf-tabs .pdf-home {padding:0 10px;color:var(--text);font-weight:600}
+.pdf-logo {width:18px;height:18px;cursor:inherit}
+.pdf-tabs .pdf-external:not([hidden]) {justify-content:center;width:32px;font-size:18px;text-decoration:none}
+.pdf-tabs .pdf-select {display:flex;gap:8px;align-items:center;min-width:0;flex:1;height:100%;padding-left:10px;color:inherit}
+.pdf-id {font-weight:650;color:var(--accent)}
+.pdf-title {overflow:hidden;text-overflow:ellipsis}
+.pdf-number {margin-left:auto;color:var(--dim);font-size:12px}
+.pdf-tabs .pdf-close {flex:none;width:25px;height:25px;border-radius:5px;font-size:18px;line-height:1}
+.pdf-tabs .pdf-home[aria-pressed=true],.pdf-tab:has([aria-pressed=true]),.pdf-tabs .pdf-home:hover,.pdf-tab:hover,.pdf-tabs .pdf-external:hover {background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.pdf-tab:has([aria-pressed=true]) {box-shadow:inset 0 -2px var(--accent)}
+.pdf-tabs .pdf-close:hover,.shelf-view .pdf-tabs .pdf-close:hover {background:var(--line);color:var(--text)}
+.pdf-tabs button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+@media(max-width:760px) {
+ .shelf-view[open]:has(>.pdf-tabs) {grid-template-rows:auto auto minmax(0,1fr) 38dvh}
+ .pdf-tabs {gap:4px;padding:4px}
+ .pdf-tabs .pdf-home {padding:0 6px}
+ .pdf-number {display:none}
+}

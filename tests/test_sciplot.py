@@ -40,12 +40,13 @@ class LibraryTests(unittest.TestCase):
         catalog = self.out/"catalog.json"
         data = json.loads(catalog.read_text("utf-8"))
         paper = data["papers"][0]
-        paper.update(first_author="A & B", corresponding_authors=["A & B", "C D"])
+        paper.update(journal="Cities & Land", first_author="A & B", corresponding_authors=["A & B", "C D"])
         catalog.write_text(json.dumps(data), "utf-8")
         build(None, self.out)
         html = (self.out/"index.html").read_text("utf-8")
+        self.assertIn('data-journal="Cities &amp; Land"', html)
         self.assertIn('data-first-author="A &amp; B" data-corresponding="A &amp; B; C D"', html)
-        del paper["first_author"], paper["corresponding_authors"]
+        del paper["first_author"], paper["corresponding_authors"], paper["journal"]
         catalog.write_text(json.dumps(data), "utf-8")
         self.assertFalse(build(None, self.out)["failures"])
 
@@ -100,6 +101,10 @@ class LibraryTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;", html)
         self.assertIn("%23", html)
         self.assertNotIn("examples.js", html)
+        self.assertIn("frame-src 'self' file:", html)
+        self.assertIn('<script src="pdf-tabs.js"></script>', html)
+        self.assertEqual((self.out/"pdf-tabs.js").read_bytes(), (ROOT/"pdf-tabs.js").read_bytes())
+        self.assertIn(".pdf#page=1", html)
         self.assertIn("柱状图", html)
         self.assertIn('data-keywords="heat, city, urban"', html)
         self.assertIn('data-paper-key="pdf:', html)

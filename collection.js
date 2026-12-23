@@ -46,6 +46,7 @@
       meta.append(title);
       if(demo){
         const info=items[0].paper;
+        section.dataset.journal=info.journal.replace(/ · [0-9]{4}$/, "");
         section.dataset.firstAuthor=info.firstAuthor;
         section.dataset.corresponding=info.corresponding;
         const credit=node("small",info.journal+" · ");

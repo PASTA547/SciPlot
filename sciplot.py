@@ -20,7 +20,7 @@ import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ("topics.js", "SciPlot.ico", "SciPlot.svg", "collection.js", "offline.js",
-          "language.js", "shelf.css", "shelf.js", "palette.js", "palette.css", "theme.js", "theme.css", "LICENSE")
+          "language.js", "shelf.css", "shelf.js", "pdf-tabs.js", "palette.js", "palette.css", "theme.js", "theme.css", "LICENSE")
 CAPTION = re.compile(
     r"^((?:(?:Extended Data|Supplementary)\s+)?(?:Fig(?:ure)?\.?|F\s*I\s*G\s*U\s*R\s*E|图|圖)"
     r"\s*[A-Z]?\s*\.?\s*\d+(?:[.-]\d+)*[a-z]?)(?=[\s.:。：|｜,，—–-]|[\u4e00-\u9fff]|$)", re.I)
@@ -201,7 +201,7 @@ def scan(path, sha):
         keywords = paper_keywords(doc)
         doi = paper_doi(doc)
         title = (doc.metadata.get("title") or "").strip() or path.stem
-    return dict(sha256=sha, pdf=str(path), title=title, doi=doi, first_author="", corresponding_authors=[], keywords=keywords, pages=pages, figures=figures)
+    return dict(sha256=sha, pdf=str(path), title=title, doi=doi, journal="", first_author="", corresponding_authors=[], keywords=keywords, pages=pages, figures=figures)
 
 
 def render(paper, out, dpi, review):
@@ -303,6 +303,9 @@ def build(source, out, dpi=240, review=False):
     for i, paper in enumerate(data["papers"], 1):
         pid = f"P{i:02}"
         try:
+            journal = paper.get("journal") or ""
+            if not isinstance(journal, str):
+                raise ValueError("Invalid journal / 期刊名格式错误")
             first = paper.get("first_author", "")
             contacts = paper.get("corresponding_authors", [])
             if not isinstance(first, str) or not isinstance(contacts, list) or not all(isinstance(n, str) for n in contacts):
@@ -324,7 +327,7 @@ def build(source, out, dpi=240, review=False):
         first = escape(first.strip())
         corresponding = escape("; ".join(contacts))
         options.append(f'<option value="{pid}">{pid} · {title}</option>')
-        body.append(f'''<section id="{pid}" data-paper-key="pdf:{paper['sha256']}" data-keywords="{keywords}" data-first-author="{first}" data-corresponding="{corresponding}"><header><b>{pid}</b>
+        body.append(f'''<section id="{pid}" data-paper-key="pdf:{paper['sha256']}" data-keywords="{keywords}" data-journal="{escape(journal.strip())}" data-first-author="{first}" data-corresponding="{corresponding}"><header><b>{pid}</b>
 <div><h2><a target="_blank" rel="noopener" href="{url}">{title}</a></h2>{doi_link(paper.get("doi"))}</div><span></span></header>
 <div class="grid">{cards}</div></section>''')
         total += count

@@ -50,6 +50,7 @@ When designing figures for a manuscript, you often remember *"that multi-panel L
 - **Multi-dimensional search & topic classification** — Combine full-text search, chart types, visual tags, 9 built-in bilingual paper topic presets (plus custom rules and per-paper manual overrides), paper filters, and favorites.
 - **Bilingual UI & controlled vocabulary** — Toggle **中文 / EN** anytime. Built-in chart types and tags translate automatically and match in both languages while keeping paper titles, captions, and your personal notes untouched.
 - **Jump straight back to the source** — Every paper header displays its extracted **DOI link** (`10.xxxx/... ↗`) alongside the local PDF title, and every figure card links directly to its source PDF page (`PDF p. N ↗`).
+- **Read multiple PDFs in tabs** — Click a linked paper title or a PDF page number on a card or in the preview. Click **Gallery** to return to your figure without closing the papers. Use **×** to close one tab or **↗** to open the original separately. Tabs last until you reload or quit.
 
 ---
 
@@ -267,7 +268,8 @@ Combine any controls in the sticky toolbar:
 - **Copy and save** in HEX or RGB. Click a swatch to copy a single value or choose **Copy all**. Click **Save** to keep a palette independently of the figure star. You can save several palettes per figure. In **Favorites → Palettes**, search by HEX, click a thumbnail to view the source, or click the star to remove a palette. **Export records** includes saved palettes.
 - **Offline sampling** may return fewer colors than requested and miss fine lines or tiny legends. Keep the `*.png.palette.js` sample files beside their images. To upgrade an existing generated library, run `python sciplot.py -o private` with the updated code and your existing output path.
 - **All papers & collapsible sections** — Narrow to a single paper, or click `▼` beside a paper's count to collapse its figures (collapsed papers are skipped during lightbox navigation).
-- **Reset** — Clears all active filters and re-expands all papers while keeping your topic rules and annotations intact.
+- **Hide** above the figure count keeps the paper heading in place and collapses its figures on every visit. Ordinary searches and filters skip the paper. Saved figures and palettes remain accessible through **Favorites**. Use the triangle to peek or **Unhide** to restore normal browsing and search. Record backups include this setting. Older backups leave it unchanged.
+- **Reset** clears filters and expands papers except those you hid. It preserves your topic rules and annotations.
 
 ### Organizing Papers by Topic
 

@@ -55,7 +55,7 @@
     input.value=value;input.placeholder=placeholder;el.append(input);
     return {el,input};
   }
-  function create(host,getSections,save,filter){
+  function create(host,getSections,save,filter,inScope=()=>true){
     let state=defaults();
     const label=r=>tr(r.name,r.en||r.name);
     const display=id=>id==="none"?tr("未分类","Unclassified"):label(state.rules.find(r=>r.id===id)||{name:id});
@@ -92,7 +92,10 @@
         edit.title=tr(manual?"手动分类":"自动分类",manual?"Manual topics":"Automatic topics")+" · "+keywords;
         row.append(edit);
       }
-      picker.populate(getSections().map(s=>s.topics),true);
+      populate(true);
+    }
+    function populate(prune=false){
+      picker.populate(getSections().filter(inScope).map(s=>s.topics),prune);
     }
     function openEditor(section){
       const draft=structuredClone(state);
@@ -191,6 +194,8 @@
     }
     return {
       reset:picker.reset, matches:picker.matches, refresh,
+      active:()=>picker.values().length>0,
+      populate,
       load(value){state=value?validate(value):defaults();},
       exportState(){
         const keys=new Set(getSections().map(s=>info(s).key));
