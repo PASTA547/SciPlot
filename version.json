@@ -1,19 +1,19 @@
 {
-  "version": "0.4.0",
-  "date": "2026-12-25",
-  "url": "https://github.com/PASTA547/SciPlot/releases/tag/v0.4.0",
+  "version": "1.0.0",
+  "date": "2026-12-26",
+  "url": "https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0",
   "notes": {
     "zh": [
-      "全新科研风 UI：谷歌四色顶线（下滑自动隐藏）、中灰画布、精简顶栏与深浅双色体系",
-      "新增作者与期刊合集：点击论文下方署名或期刊名一键浏览相关文献，支持一键返回原列表",
-      "新增图注与论文标题中文翻译开关：默认关闭，支持中英对照预览与本地批量离线翻译",
-      "新增自动检测更新：联网时在顶栏提示新版本与主要更新亮点，断网完全静默无打扰"
+      "正式发布 SciPlot Desktop v1.0 Windows 桌面端（独立安装包，开箱即用，无需配置 Python 或 Node）",
+      "支持 Zotero 分类目录同步与 EndNote .Data 目录导入、左侧固定分类树与多种排序模式、全文重复论文智能合并",
+      "内置多页连续 PDF 阅读器（支持单页/双页/多列缩放）、交互式校正图框与另存独立子图",
+      "内置离线中英文 OCR 与本地英译中模型，同步切换为与 Zotero 一致的 GNU AGPL-3.0 开源协议"
     ],
     "en": [
-      "Refreshed UI: 4-color top bar (scrolls away cleanly), neutral light & dark surfaces, and streamlined header",
-      "Author & journal collections: click any author or journal under a paper title to filter related papers and jump back anytime",
-      "Optional Chinese translations: toggle bilingual paper titles and Chinese figure captions with optional local bulk translation",
-      "Automatic update checker: quiet top-bar update pill with release highlights when online, completely silent offline"
+      "Launched SciPlot Desktop v1.0 for Windows (standalone installer with zero Python or Node setup required)",
+      "Added Zotero collection sync, EndNote .Data import, docked collection tree & sorting, and content-verified duplicate merging",
+      "Added built-in multi-page PDF reader (single/two-page/multi-column zoom) plus interactive crop adjustment and child subpanel saving",
+      "Bundled offline EN/ZH OCR and local English-to-Chinese translation; relicensed under GNU AGPL-3.0 (same as Zotero)"
     ]
   }
 }

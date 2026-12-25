@@ -85,12 +85,12 @@ def digest(path):
         return h.hexdigest()
 
 
-def candidates(page):
+def candidates(page, textpage=None):
     """Caption-first proposals, in displayed page coordinates (PDF points)."""
     width, height = page.rect.width, page.rect.height
     matrix = page.rotation_matrix
     blocks = []
-    raw = page.get_text("dict", flags=pdf.TEXTFLAGS_DICT & ~pdf.TEXT_PRESERVE_IMAGES)
+    raw = page.get_text("dict", textpage=textpage, flags=pdf.TEXTFLAGS_DICT & ~pdf.TEXT_PRESERVE_IMAGES)
     for block in raw["blocks"]:
         lines = block.get("lines")
         if not lines:

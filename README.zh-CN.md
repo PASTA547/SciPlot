@@ -5,152 +5,145 @@
 <h1 align="center">SciPlot</h1>
 
 <p align="center">
-  <strong>把你本地收集的论文与含图资料，变成完全属于自己的离线个人图库。</strong><br>
-  通过轻量的本地代码与 JSON 索引从资料中提取图片（默认 PDF），配合 Coding Agent 核对建库，生成一个零服务器、断网也能秒开的个人图件灵感库。
+  <strong>把你本地收集的论文 PDF，变成完全属于自己的 100% 离线个人图库。</strong><br>
+  正式发布 <strong>SciPlot Desktop v1.0 Windows 桌面端</strong>——独立安装包开箱即用，支持 Zotero / EndNote 分类同步、内置多页 PDF 阅读器、交互式图框校正、离线 OCR 与本地英译中；同时保留零服务器静态网页 / CLI 版。
 </p>
 
 <p align="center">
-  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-Live%20Demo%20%E2%86%97-1a73e8?style=for-the-badge" alt="在线体验 SciPlot Demo"></a>
+  <a href="https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%A1%8C%E9%9D%A2%E7%89%88-v1.0%20(Windows)-1a73e8?style=for-the-badge" alt="下载 SciPlot Desktop v1.0 Windows 安装包"></a>
+  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-Live%20Demo%20%E2%86%97-188038?style=for-the-badge" alt="在线体验 SciPlot Demo"></a>
   <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=202124&label=Star%20%E6%94%B6%E8%97%8F" alt="在 GitHub 点 Star 收藏 SciPlot"></a>
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.0-1a73e8?style=flat" alt="版本 v1.0">
   <img src="https://img.shields.io/badge/%E7%A6%BB%E7%BA%BF%E8%BF%90%E8%A1%8C-100%25%20%E6%9C%AC%E5%9C%B0-188038?style=flat" alt="100% 本地离线">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-1a73e8?style=flat" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/%E7%95%8C%E9%9D%A2-%E4%B8%AD%E6%96%87%20%2F%20English-5f6368?style=flat" alt="中英文双语">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5f6368?style=flat" alt="MIT 许可"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GNU%20AGPL--3.0-5f6368?style=flat" alt="GNU AGPL-3.0 协议"></a>
 </p>
 
 <p align="center">
-  <a href="https://pasta547.github.io/SciPlot/"><strong>在线体验 Demo</strong></a> ·
-  <a href="README.md">English</a> ·
-  <a href="#核心特点">核心特点</a> ·
-  <a href="#实现方式">实现方式</a> ·
-  <a href="#两步上手复制提示词让-agent-部署并建库">Agent 两步上手</a> ·
-  <a href="#手动命令行">手动命令行</a> ·
-  <a href="#欢迎提-issue-与点-star-收藏">Issue 与 Star</a>
+  <a href="README.md"><strong>English</strong></a> ·
+  <a href="#核心功能">核心功能</a> ·
+  <a href="#快速上手sciplot-desktop-v10windows-桌面端">桌面端上手</a> ·
+  <a href="#跨平台静态网页--cli--coding-agent-工作流">网页 / Agent 版</a> ·
+  <a href="#从源码构建">源码构建</a> ·
+  <a href="#欢迎提-issue-与点-star-收藏">Issue 与 Star</a> ·
+  <a href="#开源协议与致谢">开源协议</a>
 </p>
 
-![SciPlot 中文界面，展示来自论文的地图与统计图](preview-zh.png)
+![SciPlot Desktop v1.0 中文界面，展示左侧 Zotero 文献分类树、精简顶栏与论文图件卡片](preview-zh.png)
 
-> 点这里直接在线体验内置 46 图示例库：**[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)**（无需下载安装）。如果这个项目对你有帮助，欢迎顺手点个 **Star ⭐ 收藏**方便以后随时找到，也非常欢迎提 **Issue** 交流反馈！
-
----
-
-## 核心特点
-
-科研写论文、做汇报时，经常想参考自己以前读过资料里的某张地图、统计图或配色方案，但回去翻文件夹非常打断思路。
-
-**SciPlot 的核心定位，就是一个纯粹、私密的离线个人图库：**
-
-- **100% 本地离线、完全私密** — 纯静态 HTML/CSS/JS 页面，内置严格安全策略（`default-src 'none'`，联网时仅匿名读取静态 `version.json` 检查更新，不上传任何本地资料）。无需服务器、无需数据库、无需账号，所有资料与笔记都留在你的电脑里。
-- **开箱即用的个人参考架** — 建库完成后自动在桌面创建快捷方式，离线即可快速检索、打标、收藏、取色、记笔记并回看原文；界面里的细节功能（如标签筛选、主题归类、深浅外观、隐藏文献、多标签看原文等）直观自然，打开就能上手。
-- **从资料中提取图片（默认 PDF）** — 原生直接支持各类 PDF 资料（论文、补充材料、学位论文、专著、报告等）；如果手头有 Word、PPT 等其他含图文档，也可以直接交给 Agent 先在本地转换再入库，或直接用浏览器打开已有图片文件夹。
-- **作者与期刊合集** — 点击论文标题下的姓名或期刊名，查看相关文献。点「返回原列表」恢复之前的筛选。
-- **可选中文翻译** — 默认关闭。开启后显示中英双语论文标题和中文图卡，在大图预览中对照图名与图注。
-- **自动检测更新** — 联网时匿名检查静态版本信息，有新版本时在顶栏显示轻量提示并简要列出本次更新内容，断网完全静默。
+> 前往 **[GitHub Releases（v1.0）](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0)** 直接下载 Windows 安装包，或打开 **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)** 无需安装在线体验 46 图示例库。如果项目对你有帮助，欢迎顺手点个 **Star ⭐ 收藏**，也非常欢迎提 **Issue** 反馈交流！
 
 ---
 
-## 实现方式
+## 核心功能
 
-SciPlot 采用非常清晰透明的 **本地代码 + JSON 索引** 机制：
+写论文、做汇报或设计配图时，常常记得以前读过的某篇论文里有一张很棒的地图排版、多子图结构或配色方案，但回头翻文献文件夹非常打断思路。
 
-1. **代码初提（`sciplot.py`）** — 通过轻量本地 Python 脚本（仅依赖 `PyMuPDF`）扫描你的资料（默认 PDF），按 SHA-256 自动去重、定位图件区域，并将结构化信息写入可读写的 `catalog.json`。
-2. **JSON 核对与微调（配合 Agent 或手动）** — Coding Agent 对照生成的整页预览图检查 `catalog.json`（规范见 [AGENTS.md](AGENTS.md)），修正漏图、裁切边界与元信息后重新生成。
-3. **离线静态浏览（`private/index.html`）** — 输出完全自包含的离线网页并自动生成桌面快捷方式。收藏、色系、标签与备注存于本机浏览器，随时可点击 **导出个人记录** 备份为一份 JSON。
+**SciPlot 把你电脑上的论文 PDF 变成随手可查、完全私密的离线个人图库：**
+
+- **100% 本地离线、数据完全私密** — 无需上传云端、无需注册账号、无需搭建数据库。论文原文、提取图件、配色收藏、标签与笔记全部保存在你选定的本地目录中。
+- **开箱即用的 Windows 桌面端（`v1.0`）** — 双击 `SciPlot-Desktop-Setup-x64.exe` 即可安装使用，自动创建桌面与开始菜单快捷方式，无需折腾 Python、Node.js 或命令行环境。
+- **直接对接 Zotero 与 EndNote** — 支持选择 Zotero `storage/` 目录并通过临时只读快照读取 `zotero.sqlite` 多级分类（关闭 Zotero 也可同步），或使用 Zotero 本机连接；同样支持 EndNote `.Data` / `.Data/PDF` 目录。绝不修改原文献或文献管理器数据库。
+- **为大图库打磨的浏览与整理体验** — 左侧固定分类树（支持层级折叠与实时过滤）、6 种排序方式（按 P 序号、发表年份、标题/拼音升降序）、3 档卡片密度（紧凑 / 标准 / 大图）、`Ctrl+K` / `/` 快捷检索、自定义主题、作者与期刊合集、收藏夹、隐藏文献以及基于正文核对的重复论文归并。
+- **内置多页连续 PDF 阅读器与交互式校正** — 页内多标签打开原文 PDF，支持连续滚动及单页 / 双页 / 缩放多列阅读；可直接在原文页拖动 **校正整图**（保留原图编号与所有收藏笔记）、**另存子图**、手动补图，并支持一键离线取色（HEX/RGB 与框选取色）。
+- **内置离线 OCR 与本地英译中** — 安装包自带 Tesseract 中英文 OCR 数据（自动识别扫描版 PDF）与 Argos / OPUS-MT 本地英译中模型（默认关闭，开启「中文翻译」后自动在本地补全中英双语标题与图注）。
+- **静默更新提醒** — 默认在后台匿名检查静态发布信息（不上传任何本机文件与路径），发现新版本时在顶栏轻提示；如需完全断网使用，可在设置中一键关闭。
+
+![SciPlot Desktop v1.0 内置双页 PDF 阅读器界面，展示双页并排阅读与图件补图/校正工具栏](preview-reader.png)
 
 ---
 
-## 两步上手：复制提示词让 Agent 部署并建库
+## 快速上手：SciPlot Desktop v1.0（Windows 桌面端）
 
-不需要自己手动配置环境。打开任意具备本地文件和终端权限的 Coding Agent（如 **Claude Code**、**Codex CLI**、**Cursor**、**Windsurf**、**Antigravity** 或本地开源 Agent），依次复制两段提示词即可。
+1. **安装程序：** 前往 **[v1.0 发布页](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0)** 下载 `SciPlot-Desktop-Setup-x64.exe`，使用当前 Windows 账户运行即可完成安装（无需管理员权限，自动创建桌面与开始菜单快捷方式）。
+2. **选择图库目录：** 首次打开时任选一个空文件夹作为图库目录。软件支持维护多个独立图库，每个图库各自记忆 Zotero / EndNote 来源和联网补全设置。
+3. **导入或同步论文：**
+   - 直接把 PDF 拖进窗口，或点击 **导入 PDF**（可选复制到库内或仅保留原路径引用）。
+   - 或在 **设置** 中绑定 **Zotero**（`storage/` 只读快照或本机连接）或 **EndNote**（`.Data` / `.Data/PDF`），点击 **同步** 即可自动提图并同步目录分类。
+4. **从旧版静态图库无损迁移：** 在桌面版新建空图库，进入 **设置 → 迁移旧图库** 导入既有图件、裁切框与译文（无需重复提图），再通过 **设置 → 导入个人记录** 恢复旧版收藏、标签、备注与主题。
 
-### 第一步：复制提示词，让 Agent 在本地部署项目
+完整桌面端操作说明（分类同步、重复文献归并、图框校正、子图拆分、OCR、离线翻译与备份升级）请阅读 **[DESKTOP.zh-CN.md](DESKTOP.zh-CN.md)**（[English Guide](DESKTOP.md)）。
 
-把 `D:/Tools/SciPlot`（macOS / Linux 可改为 `~/Tools/SciPlot`）替换成你想存放项目的目录：
+---
+
+## 跨平台静态网页 / CLI / Coding Agent 工作流
+
+如果你使用 **macOS / Linux**，或更偏好纯静态单页 + JSON 索引的轻量模式，SciPlot 同样完整保留了 **Python CLI（`sciplot.py`）+ 零服务器静态网页（`index.html`）** 工作流。
+
+### 方式一：复制两段提示词交给 Coding Agent
+
+在具备本地文件与终端权限的 Coding Agent（Claude Code、Codex CLI、Cursor、Windsurf、Antigravity 等）中依次粘贴：
+
+**第一步：本地部署**
 
 ```text
-请帮我把 https://github.com/PASTA547/SciPlot.git 克隆到 "D:/Tools/SciPlot"（如果本地已经下载好，就直接使用该目录）。检查 Python 3.10+ 环境，创建 .venv 虚拟环境并安装 requirements.txt，运行 `python -m unittest discover -s tests -v` 确认部署正常。然后阅读 AGENTS.md，完成后告诉我已就绪，并询问我的资料存放在哪里。
+请帮我把 https://github.com/PASTA547/SciPlot.git 克隆到 "D:/Tools/SciPlot"（如果本地已有该目录则直接使用）。检查 Python 3.10+ 环境，创建 .venv 虚拟环境并安装 requirements.txt，运行 `python -m unittest discover -s tests -v` 确认部署正常。然后阅读 AGENTS.md，完成后告诉我已就绪，并询问我的资料存放在哪里。
 ```
 
-### 第二步：告诉 Agent 你的资料在哪（本地文件夹，或通过 MCP 对接 Zotero / EndNote）
-
-#### 方式 A：导入本地文件夹中的资料（默认 PDF，也支持其他含图文档）
+**第二步：导入本地文件夹或 Zotero / EndNote 文献**
 
 ```text
-请按照本地 SciPlot 目录中的 AGENTS.md，把 "D:/Research/Papers" 及子文件夹中的资料整理/增量更新到我的私人 SciPlot 图库（保持默认 private 目录并创建桌面快捷方式）。如果里面包含 Word（.docx）、PPT（.pptx）等其他含图文档，请先在本地转为 PDF 再提取，绝不改动原文件。运行 sciplot.py --review，对照 report.json 和整页预览修正 catalog.json 中的裁切与元信息后重新生成，完成后汇报统计以及 private/index.html 和桌面快捷方式路径。不要上传或公开我的资料。
-```
-
-#### 方式 B：通过 MCP 或本地目录，直接导入 Zotero / EndNote 里的现有文献
-
-如果你的 Agent 已接入 **Zotero MCP** 或 **EndNote MCP**，或者可直接访问本机 Zotero 的 `storage/` / EndNote 的 `.Data/PDF/` 目录，可以直接把现有文献库里的文档加进来：
-
-```text
-请按照本地 SciPlot 目录中的 AGENTS.md，通过我已连接的 Zotero（或 EndNote）MCP 服务——或直接读取本机 Zotero storage / EndNote `.Data/PDF` 目录——找出「我的研究文献」分类/分组下的本地 PDF 附件路径，保持原文件不变动。使用 `sciplot.py --review` 将它们导入我的私人 SciPlot 图库（输出到 private 并保留默认桌面快捷方式），对照整页预览核查并完善 catalog.json 后重新生成，完成后汇报统计以及 private/index.html 和桌面快捷方式路径。不要上传或公开我的资料。
+请按照本地 SciPlot 目录中的 AGENTS.md，把 "D:/Research/Papers" 中的 PDF（或我本机 Zotero storage / EndNote `.Data/PDF` 目录 / 已连接的 MCP 文献库）整理/增量更新到我的私人 SciPlot 图库（保持默认 private 输出并创建桌面快捷方式，绝不改动原文件）。运行 sciplot.py --review，对照 report.json 和整页预览修正 catalog.json 中的裁切与元信息后重新生成，完成后汇报统计以及 private/index.html 路径。不要上传或公开我的资料。
 ```
 
 > [!CAUTION]
-> **保密资料提醒：** 云端 Coding Agent 可能会将其读取的文本或预览图发送至模型服务商。处理涉密或未发表材料时，请使用完全本地运行的 Agent，或改用下方手动命令离线运行。
+> **保密资料提醒：** 云端 Coding Agent 可能会将其读取的文本或页面预览发送给模型服务商。处理未发表或涉密材料时，请直接使用完全离线的 **SciPlot Desktop**、本地 Agent 或下方手动 CLI。
 
----
-
-## 手动命令行
-
-也可以不借助 Agent，直接用 **Python 3.10+** 与 `PyMuPDF` 离线运行：
-
-```powershell
-# Windows（PowerShell）
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe sciplot.py "D:/Research/Papers" --review
-```
+### 方式二：手动命令行（Windows / macOS / Linux）
 
 ```sh
-# macOS / Linux
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python sciplot.py "$HOME/Research/Papers" --review
+.venv/bin/python sciplot.py "/path/to/papers" --review
 ```
 
-- 默认生成独立离线图库 `private/index.html` 并自动创建桌面快捷方式（可用 `-o <目录>` 指定输出路径、`--shortcut-name <名称>` 自定义快捷方式名、`--no-shortcut` 跳过）。
-- 修改 `catalog.json` 或升级 SciPlot 代码后，不传输入路径直接执行 `python sciplot.py -o private` 即可重建。
-- 换电脑或清理浏览器前，请将 **导出个人记录** JSON、`private/` 目录与原始资料一并备份；切勿将 `private/` 或 `catalog.json` 上传到公开仓库。
+默认输出独立静态网页 `private/index.html` 并生成桌面快捷方式（可用 `-o <目录>` 指定位置、`--no-shortcut` 跳过快捷方式）。详见 [AGENTS.md](AGENTS.md)。
 
 ---
 
-### 作者、期刊和可选的中文翻译
+## 从源码构建
 
-点击论文标题下方的作者姓名或期刊名，查看对应合集。这里仅显示第一作者和通讯作者。若论文的 `authors` 字段记录了其他合作者，查看某位作者的合集时，也会包含其合著论文。相同姓名按同一作者处理。合集跳过已隐藏的文献。点击「返回原列表」可恢复原先的检索和筛选条件。
+在 Windows 上自行开发或打包桌面端，需要 64 位 **Python 3.11+**、**Node.js 22+** 和 **NSIS 3**：
 
-中文界面右上角的「中文翻译」开关默认关闭，同时控制论文题名、图名和图注。开启后，中文题名在上，英文题名在下。点任意一行都能打开同一份 PDF。图卡显示中文图名，点图名展开中文图注，点图片打开中英对照预览。切到 EN 后只显示英文题名和图件原文。切回中文时会恢复上次的开关状态。选择保存在本机浏览器中。缺少对应语言的题名或图注时显示原文。
-
-在 `catalog.json` 中，论文记录的 `title` 保留原题，`title_zh` 可填写中文译名。中文论文可用 `title_en` 填写原文提供的英文题名。图件记录的 `title_zh` 和 `caption_zh` 分别是中文图名和图注。编辑后重建图库。也可选择本地批量翻译。将 [Argos 英译中模型](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 作为 ZIP 解压，在项目虚拟环境中运行以下命令。把模型路径换成同时含有 `sentencepiece.model` 和 `model/` 的目录。
-
-```sh
-python -m pip install ctranslate2 sentencepiece
-python translate_captions.py private --model "D:/Models/translate-en_zh-1_9"
-python sciplot.py -o private --no-shortcut
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r packaging/requirements.txt
+npm ci
+npm start          # 启动桌面端开发窗口
+npm run build      # 构建本地 Python 引擎并打包 Windows NSIS 安装包
 ```
 
-本地模型将论文题名和图件译文分别保存在图库目录的 `titles-zh.json` 和 `captions-zh.json` 中。新增文献后重复后两条命令，只处理缺失或原文已变化的译文。手动填写的译文优先。机译可能误读专业名词和数值，引用时请对照原文。
+提交 PR 前可运行测试套件：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -q
+node --test desktop/test*.cjs
+node tests/topics.cjs
+node tests/palette.cjs
+node tests/updates.cjs
+```
+
+离线 OCR / 翻译模型准备、独立配置 Electron 端到端测试与发版步骤详见 **[DESKTOP-DEVELOPMENT.md](DESKTOP-DEVELOPMENT.md)** 和 **[CONTRIBUTING.md](CONTRIBUTING.md)**。
 
 ---
 
 ## 欢迎提 Issue 与点 Star 收藏
 
-- **点个 Star ⭐ 收藏：** 如果 SciPlot 帮到了你的科研作图或日常资料整理，欢迎在 **[GitHub 右上角点一颗 Star ⭐](https://github.com/PASTA547/SciPlot)** 收藏起来，也是对项目持续打磨的最大支持！
-- **欢迎提 Issue：** 遇到问题、特殊版面提取需求，或者有任何好点子，欢迎随时 **[提交 Issue](https://github.com/PASTA547/SciPlot/issues/new/choose)**（反馈时请使用脱敏或公开样例，隐去本机路径）。
-- **参与贡献：** 项目结构与测试命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- **点个 Star ⭐ 收藏：** 如果 SciPlot 让你的科研读图与灵感整理更顺手，欢迎在 **[GitHub 右上角点一颗 Star ⭐](https://github.com/PASTA547/SciPlot)** 收藏，这也是对项目持续更新的最大鼓励！
+- **欢迎提 Issue：** 遇到问题、复杂版面提图需求或改进建议，欢迎随时 **[提交 Issue](https://github.com/PASTA547/SciPlot/issues/new/choose)**（反馈时请使用脱敏样例并隐去本机路径）。
 
 ---
 
-## 许可协议与致谢
+## 开源协议与致谢
 
-- **代码与原创文档：** 采用 **[MIT License](LICENSE)** 开源（另行安装的依赖 `PyMuPDF` 沿用其 AGPL-3.0 / 商业许可）。
+- **软件代码与原创文档：** 采用 **[GNU Affero General Public License v3.0（AGPL-3.0）](LICENSE)** 开源——与 **[Zotero](https://www.zotero.org/)** 保持一致的开源协议，并与安装包内置的 `PyMuPDF` 引擎完全兼容。
+- **内置第三方组件：** Electron（MIT）、PDF.js（Apache-2.0）、PyMuPDF（AGPL-3.0）、Tesseract `tessdata_fast`（Apache-2.0）、Argos Translate / OPUS-MT 英中模型（CC BY 4.0）、CTranslate2（MIT）、SentencePiece（Apache-2.0）、Pillow（MIT-CMU），完整声明见 [CREDITS.md](CREDITS.md) 与 [packaging/models.md](packaging/models.md)。
 - **示例图件：** 内置 8 篇论文共 46 张编号图来自 Mengmeng Li、Peter H. Verburg、Jasper van Vliet 及其合作者的 CC BY 4.0 论文，图片版权归原作者所有，再使用前请核对 [CREDITS.md](CREDITS.md)。
 - **灵感来源：** 受到 [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot) 启发。
 
 ---
 
-[在线 Demo](https://pasta547.github.io/SciPlot/) · [English](README.md) · [Agent 规范](AGENTS.md) · [参与贡献](CONTRIBUTING.md) · [示例图出处](CREDITS.md) · [版本记录](CHANGELOG.md)
+[下载 v1.0](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0) · [在线 Demo](https://pasta547.github.io/SciPlot/) · [English](README.md) · [桌面端手册](DESKTOP.zh-CN.md) · [开发指南](DESKTOP-DEVELOPMENT.md) · [Agent 规范](AGENTS.md) · [参与贡献](CONTRIBUTING.md) · [图件出处](CREDITS.md) · [版本记录](CHANGELOG.md)

@@ -14,14 +14,21 @@
   const tint=document.querySelector('meta[name="theme-color"]');
   const scheme=document.querySelector('meta[name="color-scheme"]');
   let caption="";
+  let ready=false;
   function apply(){
+    if(ready){
+      document.documentElement.classList.add("theme-switching");
+      requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove("theme-switching")));
+    }
     document.documentElement.dataset.theme=mode==="system"?(system.matches?"dark":"light"):mode;
     const dark=document.documentElement.dataset.theme==="dark";
+    window.desktop?.call("theme",mode);
     tint.content=dark?"#131417":"#f8f9fa";
     scheme.content=dark?"dark":"light";
     if(caption)document.title=caption;
   }
   apply();
+  ready=true;
   system.addEventListener("change",apply);
 
   function syncFullscreen(){

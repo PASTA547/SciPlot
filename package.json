@@ -1,0 +1,15 @@
+{
+  "name": "sciplot-desktop",
+  "productName": "SciPlot Desktop",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test desktop/test*.cjs",
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1"
+  },
+  "dependencies": {"pdfjs-dist": "4.8.69"},
+  "devDependencies": {"electron": "43.3.0", "rcedit": "5.0.2", "prettier": "3.6.2"}
+}

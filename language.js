@@ -13,6 +13,7 @@
   const tr = (zh, en) => lang === "en" ? en : zh;
   // Only translate controlled vocabulary. Persist stable values in both locales.
   const terms = new Map(Object.entries({
+    "全球":"Global","大洲":"Continent","国家":"Country","小尺度":"Local",
     "饼图与环形图":"Pie & donut charts","补充材料":"Supplementary material","不平等":"Inequality",
     "城市扩张":"Urban expansion","城市热环境":"Urban heat","城市形态":"Urban form","地图":"Map",
     "地图与统计组合":"Maps & charts","对照表":"Comparison table","多幅地图":"Map panels","洪水":"Flooding",

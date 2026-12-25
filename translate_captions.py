@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from functools import lru_cache
 
 
 def caption_body(caption):
@@ -31,11 +32,18 @@ def tidy(output):
     return output.strip()
 
 
-def translate(captions, model, threads=4, *, titles=False):
+@lru_cache(maxsize=1)
+def _translator(model, threads):
     import ctranslate2
     import sentencepiece
     processor = sentencepiece.SentencePieceProcessor(model_file=str(model / "sentencepiece.model"))
     engine = ctranslate2.Translator(str(model / "model"), device="cpu", compute_type="int8", intra_threads=threads)
+
+    return processor, engine
+
+
+def translate(captions, model, threads=4, *, titles=False):
+    processor, engine = _translator(model, threads)
 
     def chunks(s):
         if len(processor.encode(s)) < 135:

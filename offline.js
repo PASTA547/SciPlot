@@ -3,7 +3,7 @@
   const {tr,term,english,mount}=SciLanguage;
   const $=id=>document.getElementById(id);
   const key=$("library").dataset.recordKey || "sciplot.records.v1";
-  const readRecords=()=>JSON.parse(localStorage.getItem(key)||"{}");
+  const readRecords=()=>window.DesktopUI?structuredClone(DesktopUI.records):JSON.parse(localStorage.getItem(key)||"{}");
   const types=["流程图","柱状图","趋势曲线","散点图","热图","地图","多幅地图","箱线图","组合图","示意图","其他"];
   let records={}, all=[], sections=[], visible=[];
   try{records=readRecords();}
@@ -16,7 +16,9 @@
   });
   const topicKey=()=>"@topics:"+($("library").hasAttribute("data-demo")?"demo":
     sections[0]?.section.dataset.paperKey?.startsWith("folder:")?sections[0].section.dataset.paperKey.split("/")[0]:"pdf");
-  const inScope=s=>!s.isHidden||stars.mode()!=="all";
+  const inFolder=s=>!window.DesktopFolders||DesktopFolders.contains(s.section.id);
+  const inScope=s=>inFolder(s)&&(!s.isHidden||stars.mode()!=="all");
+  const favoriteItems=()=>window.DesktopFolders?all.filter(it=>DesktopFolders.contains(it.pid)):all;
   const topics=PaperTopics.create($("topicControls"),()=>sections,
     value=>persist({...readRecords(),[topicKey()]:value}),filter,inScope);
   const labels=it=>it.tags.filter(t=>FigureShelf.isLabel(t)&&t!=="LCZ论文库");
@@ -46,10 +48,11 @@
     refreshScope();
     const choices=new Set([...types,...all.map(it=>it.style)].map(term));
     $("shelf-types").replaceChildren(...[...choices].map(t=>new Option(t,t)));
-    stars.setCounts(all);
+    stars.setCounts(favoriteItems());
     filter(false);
   }
   function persist(next){
+    if(window.DesktopUI){DesktopUI.persist(next);records=next;return;}
     try{localStorage.setItem(key,JSON.stringify(next));records=next;}
     catch{throw Error(tr("保存失败，请检查浏览器存储权限或剩余空间。","Save failed. Check browser storage permissions and free space."));}
   }
@@ -59,7 +62,7 @@
     Object.assign(it,patch);draw(it);
     if(patch.tags)update();
     else{
-      stars.setCounts(all);
+      stars.setCounts(favoriteItems());
       if(stars.mode()!=="all"||$("query").value)filter(false);
     }
   }
@@ -137,23 +140,25 @@
   }
   function browse(type,label,source){
     if(!previous)previous={
-      source,scroll:window.scrollY,offset:source.getBoundingClientRect().top,
+      source,scroll:window.scrollY,offset:source.getBoundingClientRect().top,folder:window.DesktopFolders?.current(),
       query:$("query").value,paper:$("paperFilter").value,favorites:stars.mode(),
       chart:chart.snapshot(),tags:tags.snapshot(),topics:topics.snapshot(),
       folded:new Set(sections.filter(s=>s.grid.hidden))
     };
     collection={type,label,key:identity(type,label)};
-    clearFilters();
+    window.DesktopFolders?.select("",false);
+    clearFilters();stars.setCounts(favoriteItems());
     filter(true);
     back.focus({preventScroll:true});
   }
   back.onclick=()=>{
     const saved=previous;
     collection=previous=null;
+    window.DesktopFolders?.select(saved.folder,false);
     $("query").value=saved.query;$("paperFilter").value=saved.paper;
     stars.reset(saved.favorites);chart.restore(saved.chart);tags.restore(saved.tags);topics.restore(saved.topics);
     for(const s of sections)s.expand(!saved.folded.has(s)&&(!s.isHidden||stars.mode()==="figures"));
-    refreshScope();filter(false);
+    refreshScope();stars.setCounts(favoriteItems());filter(false);
     if(saved.source.getClientRects().length){
       saved.source.focus({preventScroll:true});
       window.scrollBy(0,saved.source.getBoundingClientRect().top-saved.offset);
@@ -263,7 +268,7 @@
           link.title=(tr("查看原图 ","View figure ")+dims).trim();
           if(a.dataset.source)it.linkText=tr("查看论文 ↗","View paper ↗");
           if(pdf&&page)it.linkText=pdf.textContent=tr("PDF 第 "+page+" 页 ↗","PDF p. "+page+" ↗");
-          it.base=[it.paper,it.paperZh,section.querySelector("header small")?.textContent,it.title,it.caption,it.originalTitle,it.originalCaption,a.dataset.source||""].join(" ").toLowerCase();
+          it.base=[it.paper,it.paperZh,section.querySelector("header small")?.textContent,it.title,it.caption,it.originalTitle,it.originalCaption,a.dataset.source||"",section.dataset.terms||""].join(" ").toLowerCase();
           draw(it);
         };
         it.actions=FigureShelf.actions(it,suggest,patch=>save(it,patch));
@@ -280,10 +285,24 @@
     topics.load(records[topicKey()]);
     localize();
   }
+  // Keep the existing figure elements, edits and collapsed sections when changing order.
+  function reorderPapers(){
+    if(!window.DesktopFolders)return;
+    const ranks=DesktopFolders.ranks();
+    const rank=p=>ranks.get(p.section.id);
+    if(sections.every((p,i)=>!i||rank(sections[i-1])<=rank(p)))return;
+    sections.sort((a,b)=>rank(a)-rank(b));
+    all=sections.flatMap(p=>p.items);
+    const filter=$("paperFilter"),selected=filter.value;
+    $("library").append(...sections.map(p=>p.section));
+    filter.append(...sections.map(p=>p.option).filter(Boolean));
+    filter.value=selected;
+  }
   const paintTheme=SciTheme.mount($("tools"),tr);
   function localize(){
     paintTheme();
     window.SciPDF?.sync();
+    window.DesktopUI?.localize();
     const title=tr("论文图件灵感库","Figure library");
     SciTheme.setTitle("SciPlot · "+title);
     $("subtitle").textContent=title;
@@ -299,7 +318,7 @@
     $("reset").textContent=tr("重置","Reset");
 
     const toggle=$("translateText");
-    toggle.disabled=!$("library").querySelector("[data-title-zh],[data-title-en],[data-caption-zh]");
+    toggle.disabled=!window.DesktopUI?.canTranslate()&&!$("library").querySelector("[data-title-zh],[data-title-en],[data-caption-zh]");
     toggle.title=toggle.disabled?"当前图库还没有可用译文":"同时显示论文中文标题、中文图名和图注，预览时可对照原文";
     for(const paper of sections){
       const {section,expand,grid}=paper;
@@ -307,6 +326,7 @@
       for(const b of section.querySelectorAll(".byline-link")){
         b.title=(b.dataset.kind==="author"?tr("查看作者合集","View papers by"):tr("查看期刊合集","View papers in"))+" · "+b.textContent;
       }}
+    reorderPapers();
     all.forEach(it=>it.localize());
     topics.refresh();
     update();
@@ -319,12 +339,13 @@
     $("library").hidden=palettes;
     $("paletteGrid").hidden=!palettes;
     $("query").placeholder=palettes?tr("搜索来源、标签或色值","Search sources, tags or colors"):tr("搜索题名、图注、标签或备注","Search titles, captions, tags or notes");
+    if(window.DesktopUI&&!palettes)$("query").placeholder=tr("搜索论文、摘要、图注、标签或备注","Search papers, abstracts, captions, tags or notes");
     const query=$("query").value.toLowerCase().trim().split(/\s+/),pid=$("paperFilter").value;
     let m=0,total=0;visible=[];
-    const filtered=!!(collection||query[0]||pid||chart.values().length||tags.values().length||topics.active());
+    const filtered=!!(window.DesktopFolders?.current()||collection||query[0]||pid||chart.values().length||tags.values().length||topics.active());
     for(const paper of sections){
       const {section,items,grid,count,topics:ids,searchTerms}=paper;
-      if(!matchesByline(paper)||(filtered&&!inScope(paper))){
+      if(!inFolder(paper)||!matchesByline(paper)||(filtered&&!inScope(paper))){
         section.hidden=true;
         continue;
       }
@@ -356,7 +377,7 @@
       $("count").textContent=tr(total+" 套色系　/　"+visible.length+" 张图",total+(total===1?" palette":" palettes")+" / "+visible.length+(visible.length===1?" figure":" figures"));
     }
     $("empty").textContent=palettes?tr("没有匹配的色系。重置筛选后，点开图片并选择「收藏色系」。","No matching palettes. Reset filters, open a figure and choose Save in Palette."):tr("没有匹配图片，试试重置筛选。","No matching figures. Try resetting the filters.");
-    $("empty").hidden=total!==0;
+    $("empty").hidden=total!==0||!!window.DesktopUI&&!$("welcome").hidden;
     showCollection();
     if(jump)window.scrollTo(0,0);
   }
@@ -367,6 +388,8 @@
   }
   function reset(){
     collection=previous=null;
+    window.DesktopFolders?.select("",false);
+    stars.setCounts(favoriteItems());
     clearFilters();filter(true);
   }
   $("reset").onclick=reset;
@@ -384,6 +407,7 @@
       const current=Object.fromEntries(all.filter(it=>Object.hasOwn(latest,it.id)).map(it=>[it.id,latest[it.id]]));
       const hiddenPapers=Object.fromEntries(sections.map(s=>[s.section.dataset.paperKey,latest[s.visibilityKey]===true]));
       const a=document.createElement("a");a.download="SciPlot-records-"+new Date().toISOString().slice(0,10)+".json";
+      if(window.DesktopUI)return DesktopUI.exportData({version:1,records:current,hiddenPapers,topics:topics.exportState()});
       a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,records:current,hiddenPapers,topics:topics.exportState()},null,2)],{type:"application/json"}));
       a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     }catch(err){alert(err.message);}
@@ -393,7 +417,8 @@
     const file=e.target.files[0];if(!file)return;
     e.target.value="";
     try{
-      const data=JSON.parse(await file.text()),next={...readRecords()};let changed=0;
+      const input=JSON.parse((await file.text()).replace(/^\uFEFF/,""));
+      const data=window.DesktopUI?await DesktopUI.remap(input):input,next={...readRecords()};let changed=0;
       if(data?.version!==1||!data.records||typeof data.records!=="object"||Array.isArray(data.records))
         throw Error(tr("文件格式不匹配","Invalid backup format"));
       for(const it of all){
@@ -426,7 +451,30 @@
       if(visibilityChanges)prompt+=tr("将更新 "+visibilityChanges+" 篇文献的隐藏状态。"," This changes visibility for "+visibilityChanges+" paper(s).");
       if(!confirm(prompt+(hasTopics?tr("当前图库的主题设置将被替换。"," This replaces the library’s topic settings."):"")))return;
       persist(next);applyRecords();topics.load(next[topicKey()]);localize();
+      window.DesktopUI?.restored(changed);
     }catch(err){alert(err.message);}
+  };
+  if(window.DesktopUI)window.gallery={
+    reorder(){reorderPapers();filter(true);},
+    folder(){
+      collection=previous=null;
+      $("paperFilter").value="";
+      refreshScope();stars.setCounts(favoriteItems());filter(true);
+    },
+    refresh(){
+      const keep=$("paperFilter").value,scroll=window.scrollY;
+      const collapsed=new Set(sections.filter(s=>s.grid.hidden).map(s=>s.section.id));
+      const state=[chart.snapshot(),tags.snapshot(),topics.snapshot(),stars.mode()];
+      const last=collection,old=previous;
+      DesktopUI.populate();records=readRecords();loadLibrary();
+      if([...$("paperFilter").options].some(o=>o.value===keep))$("paperFilter").value=keep;
+      stars.reset(state[3]);refreshScope();chart.restore(state[0]);tags.restore(state[1]);topics.restore(state[2]);
+      for(const s of sections)s.expand(!collapsed.has(s.section.id)&&(!s.isHidden||stars.mode()==='figures'));
+      collection=last;previous=old;
+      filter(false);window.scrollTo(0,scroll);
+    },
+    jump(pid){reset();$('paperFilter').value=pid;sections.find(p=>p.section.id===pid)?.expand(true);filter(true)},
+    view(id){const it=all.find(i=>i.id===id);if(!it)return; if(!visible.includes(it))this.jump(it.pid);openFigure(it)}
   };
   mount($("tools"),localize);
   if(!$("library").querySelector("section")&&!$("library").hasAttribute("data-record-key"))

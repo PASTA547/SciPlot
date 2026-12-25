@@ -10,11 +10,11 @@
 
 - **Repository name:** `SciPlot`
 - **About (English):**
-  `Turn local research PDFs into a personal, offline scientific figure library with a CLI or coding agent. Bilingual EN/ZH.`
+  `100% offline scientific figure library for Windows Desktop (Zotero/EndNote sync, PDF reader, crop editor, OCR & EN→ZH translation) + zero-server Web/CLI edition. AGPL-3.0.`
 - **About (中文参考):**
-  `让本地脚本或 Coding Agent 从论文 PDF 提取图件，生成可检索、可分类、可收藏批注的个人离线科研绘图灵感库。支持中英文。`
+  `100% 离线个人科研论文图件库：提供 Windows 桌面端（Zotero/EndNote 同步、多页 PDF 阅读、交互校正、离线 OCR 与英译中）及静态网页/CLI 版。AGPL-3.0 开源。`
 - **Topics:**
-  `scientific-visualization` `pdf-extraction` `research-tools` `figure-gallery` `offline` `ai-agents` `bilingual` `pymupdf`
+  `scientific-visualization` `pdf-extraction` `research-tools` `figure-gallery` `offline` `zotero` `electron` `pymupdf` `bilingual`
 
 ---
 
@@ -22,7 +22,7 @@
 
 - [ ] **Clean file tree:** Run `git status --short` and `git ls-files` to confirm only source files, bilingual docs, tests, license texts, preview screenshots (`preview-en.png`, `preview-zh.png`), and the 46 credited example PNG/WebP pairs are staged.
 - [ ] **Zero private leaks:** Confirm no local PDFs, `private/`, `catalog.json`, `report.json`, `review/`, personal record backups, secrets, or personal filesystem paths are staged.
-- [ ] **License file intact:** Keep the included MIT `LICENSE`. When creating the empty GitHub repository, do **not** pick a GitHub license template or README template.
+- [ ] **License file intact:** Keep the included **[GNU AGPL-3.0](LICENSE)** license (matching Zotero & PyMuPDF) and bundled third-party notices (`CREDITS.md`, `packaging/models.md`).
 - [ ] **Third-party image review:** Before making the repository public, verify third-party redistribution terms for embedded imagery in **`flood-1`** and **`settlement-3`** (see [CREDITS.md](CREDITS.md#embedded-sources--图中引用来源)). Retain [CREDITS.md](CREDITS.md) alongside `examples/`.
 - [ ] **Tests pass:** Run both test suites from the repository root:
   ```sh

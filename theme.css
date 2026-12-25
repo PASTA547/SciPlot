@@ -20,6 +20,7 @@
 .sci-appearance button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
 :root{color-scheme:light}
+html.theme-switching,html.theme-switching *{transition:none!important}
 :root[data-theme=dark]{
   color-scheme:dark;
   --page:#131417;--bg:#1e2025;--card:#282b32;--card-hover:#32363f;--stage:#17191e;

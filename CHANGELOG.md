@@ -2,6 +2,42 @@
 
 All notable changes to **SciPlot** are documented in this file.
 
+## v1.0.0
+
+### English
+
+#### Added
+- **SciPlot Desktop v1.0 for Windows (`SciPlot-Desktop-Setup-x64.exe`):** Standalone Electron + bundled Python desktop application with zero Python, Node, or database server setup required, plus automatic desktop and Start menu shortcuts.
+- **Zotero & EndNote sync (`desktop_collections.py`, `desktop/folders.js`):** Read Zotero collections directly from a disposable read-only snapshot of `zotero.sqlite` (even while Zotero is closed) or via Zotero Local API, and import EndNote `.Data` / `.Data/PDF` folders with one-click **Sync**. Original files remain untouched.
+- **Docked collection sidebar, sorting & duplicate grouping (`desktop_duplicates.py`, `desktop/organize.cjs`):** Browse nested Zotero collections, Unfiled items, and other sources in a docked full-height sidebar with live collection filtering (for large libraries), 6 sort modes (paper number, publication year, title A–Z/pinyin in ascending/descending order), and content-verified duplicate paper merging across different hashes or cover-page variants.
+- **Built-in multi-page PDF reader & interactive figure editor (`desktop/pages.js`, `desktop/reader.js`):** Open multiple source PDFs in tabs with continuous scrolling, single-page / two-page / multi-column zoom, and independent reading positions; interactively **Adjust crop** (preserving figure IDs and personal records), **Save panel** as an independent child figure, add missing figures, restore removed figures, edit metadata, or permanently remove a paper from the library.
+- **Built-in offline OCR & English-to-Chinese translation:** Bundled Tesseract `tessdata_fast` (`eng` + `chi_sim`) automatically extracts text/figures from scanned pages, and the bundled Argos/OPUS-MT `en-zh` model fills missing Chinese paper titles, figure titles, and captions locally on demand (off by default).
+- **Library migration & per-library settings (`desktop/config.cjs`, `desktop/records.cjs`):** Migrate existing static/CLI SciPlot galleries without re-extracting images, import personal JSON record backups with unmatched-item reporting, and manage multiple independent libraries with per-library source and Crossref lookup preferences.
+- **Desktop automatic update checker (`desktop/updates.cjs`):** Quietly checks the static GitHub Pages desktop feed (`desktop-version.json`) with fallback to GitHub Releases, surfacing release highlights, **Remind me later**, **Skip this version**, and browser download links without uploading any local data.
+
+#### Changed
+- **Refreshed Google Research / Workspace desktop UI (`desktop/desktop.css`, `desktop/ui.js`):** Streamlined 54px top bar with borderless icon actions, tonal filter bar with 3-mode card grid density switcher (`Compact` / `Standard` / `Large`), `Ctrl+K` / `/` search shortcuts, edge-to-edge figure cards, collapsible long abstracts in Paper Details, and flash-free Light/Dark theme switching.
+- **Relicensed to GNU AGPL-3.0 (same as Zotero):** Updated SciPlot's open-source license from MIT to **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** to align with Zotero and the bundled PyMuPDF engine (earlier `v0.2.0`–`v0.4.0` releases remain under their historical MIT terms).
+
+---
+
+### 简体中文
+
+#### 新增功能
+- **正式推出 SciPlot Desktop v1.0 Windows 桌面版（`SciPlot-Desktop-Setup-x64.exe`）：** 独立桌面安装包（内置 Electron 与本地 Python 引擎），无需安装配置 Python、Node 或数据库，安装即生成桌面与开始菜单快捷方式。
+- **Zotero 与 EndNote 文献库同步（`desktop_collections.py`、`desktop/folders.js`）：** 支持直接选择 Zotero `storage` 目录并通过临时只读快照读取 `zotero.sqlite` 分类结构（关闭 Zotero 也可同步），或通过 Zotero 本机连接同步；同时支持 EndNote `.Data` / `.Data/PDF` 目录导入与一键 **同步**，绝不修改原文献文件。
+- **左侧固定分类栏、多维排序与智能去重合并（`desktop_duplicates.py`、`desktop/organize.cjs`）：** 左侧固定分类树支持多级 Zotero 目录、「未分类」与「其他来源」筛选及目录实时过滤；顶部提供 6 种排序方式（按 P 序号、发表年份、标题/拼音升降序）；跨哈希/含封面页的不同版本经正文、页码与图号核对后自动归并展示。
+- **内置多页连续 PDF 阅读器与交互式图框校正（`desktop/pages.js`、`desktop/reader.js`）：** 支持多标签连续滚动阅读、单页/双页/缩放自动多列排布与独立阅读位置记忆；可在原文页直接拖动 **校正整图**（保留原图编号与收藏笔记）、**另存子图**、手动补图、恢复已删图件、编辑题录或 **从图库移除文献**。
+- **开箱即用的离线 OCR 与本地英译中：** 安装包内置 Tesseract 中英文 OCR 数据（自动处理扫描版 PDF）与 Argos / OPUS-MT 离线英译中模型（默认关闭，开启「中文翻译」后自动在本地补全缺失标题与图注译文）。
+- **旧版图库无损迁移与多库独立配置（`desktop/config.cjs`、`desktop/records.cjs`）：** 支持从旧版静态/CLI 图库直接迁移既有图片、裁切框与译文，并导入个人记录 JSON 备份；多图库各自独立记忆来源连接与 Crossref 补全开关。
+- **桌面端静默更新检测（`desktop/updates.cjs`）：** 优先读取 GitHub Pages 静态桌面更新清单（`desktop-version.json`），异常时回退至 GitHub Releases，支持查看亮点、稍后提醒、跳过此版本与浏览器下载，全程不上传任何本机文件。
+
+#### 界面与协议更新
+- **全新桌面端学术风 UI（`desktop/desktop.css`、`desktop/ui.js`）：** 精简 54px 顶栏与无边框图标按钮、柔和质感筛选条、三档卡片密度切换（紧凑 / 标准 / 大图）、`Ctrl+K` / `/` 快捷检索、满幅图件展示卡、详情页长摘要折叠以及无闪烁浅色/深色主题切换。
+- **开源协议更新为 GNU AGPL-3.0（与 Zotero 相同）：** 自 `v1.0.0` 起将开源协议由 MIT 升级为 **[GNU Affero General Public License v3.0（AGPL-3.0）](LICENSE)**，与 Zotero 及内置 PyMuPDF 引擎保持一致（早期 `v0.2.0`–`v0.4.0` 仍适用其历史版本 MIT 条款）。
+
+---
+
 ## v0.4.0
 
 ### English

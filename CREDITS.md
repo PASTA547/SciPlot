@@ -155,9 +155,16 @@ Before publicly distributing Google Earth imagery, verify the [Google Geo Guidel
 
 ---
 
-## Software & Inspiration · 软件与灵感来源
+## Software & Third-Party Components · 软件与第三方组件声明
 
-- Inspired by [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot).
-- PDF extraction relies on the separately installed [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) package. Review PyMuPDF's AGPL-3.0 or commercial terms if distributing a bundled runtime.
-
-本项目受到 [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot) 启发；PDF 提取需另行安装 [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html)（打包分发时请另行核对其 AGPL 或商业许可）。
+- **SciPlot License / 本项目开源协议:** Licensed under the **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** — the same copyleft license used by [Zotero](https://www.zotero.org/) and compatible with bundled PyMuPDF.
+- **Inspiration / 灵感来源:** Inspired by [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot).
+- **Bundled Desktop Components / 桌面端内置第三方组件（详见安装包 `resources/licenses/` 与 [packaging/models.md](packaging/models.md)）：**
+  - [Electron](https://www.electronjs.org/) — MIT License
+  - [PDF.js](https://mozilla.github.io/pdf.js/) — Apache License 2.0
+  - [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) — GNU AGPL-3.0 / Artifex Commercial License
+  - [Tesseract `tessdata_fast`](https://github.com/tesseract-ocr/tessdata_fast) (`eng`, `chi_sim`) — Apache License 2.0
+  - [Argos Translate](https://github.com/argosopentech/argos-translate) / [OPUS-MT](https://github.com/Helsinki-NLP/Opus-MT) (`translate-en_zh-1_9`, Jörg Tiedemann & Santhosh Thottingal, 2020) — CC BY 4.0
+  - [CTranslate2](https://github.com/OpenNMT/CTranslate2) — MIT License
+  - [SentencePiece](https://github.com/google/sentencepiece) — Apache License 2.0
+  - [Pillow](https://python-pillow.org/) — MIT-CMU License

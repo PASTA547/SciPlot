@@ -5,152 +5,145 @@
 <h1 align="center">SciPlot</h1>
 
 <p align="center">
-  <strong>A private, 100% offline personal figure library built from your own papers and documents.</strong><br>
-  Extract figures from local materials (PDF by default) via a lightweight script and JSON catalog, review them with your coding agent, and browse everything in a single zero-server static page.
+  <strong>A private, 100% offline personal figure library built from your own research papers.</strong><br>
+  Now shipping <strong>SciPlot Desktop v1.0 for Windows</strong> — standalone installer with Zotero &amp; EndNote sync, built-in multi-page PDF reader, interactive crop editor, offline OCR, and local EN→ZH translation — alongside the zero-server Web/CLI edition.
 </p>
 
 <p align="center">
-  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20Online%20%E2%86%97-1a73e8?style=for-the-badge" alt="Try SciPlot Online Demo"></a>
+  <a href="https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Desktop%20v1.0%20(Windows)-1a73e8?style=for-the-badge" alt="Download SciPlot Desktop v1.0 for Windows"></a>
+  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20Online%20%E2%86%97-188038?style=for-the-badge" alt="Try SciPlot Online Demo"></a>
   <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=202124&label=Star%20on%20GitHub" alt="Star SciPlot on GitHub"></a>
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Release-v1.0-1a73e8?style=flat" alt="Version v1.0">
   <img src="https://img.shields.io/badge/Offline-100%25%20Local-188038?style=flat" alt="100% Local & Offline">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-1a73e8?style=flat" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-5f6368?style=flat" alt="Bilingual EN / 中文">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5f6368?style=flat" alt="MIT License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GNU%20AGPL--3.0-5f6368?style=flat" alt="GNU AGPL-3.0 License"></a>
 </p>
 
 <p align="center">
-  <a href="https://pasta547.github.io/SciPlot/"><strong>Live Demo</strong></a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="#why-sciplot">Why SciPlot</a> ·
-  <a href="#how-it-works">How It Works</a> ·
-  <a href="#quick-start-2-prompts-with-an-agent">Agent Setup</a> ·
-  <a href="#manual-cli">Manual CLI</a> ·
-  <a href="#issues--star">Issues & Star</a>
+  <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
+  <a href="#why-sciplot">Features</a> ·
+  <a href="#quick-start-sciplot-desktop-v10-windows">Desktop Quick Start</a> ·
+  <a href="#cross-platform-webcli--coding-agent-edition">Web/CLI &amp; Agent</a> ·
+  <a href="#building-from-source">Build</a> ·
+  <a href="#issues--star">Issues &amp; Star</a> ·
+  <a href="#license--credits">License</a>
 </p>
 
-![SciPlot English interface showing maps and statistical figures from peer-reviewed papers](preview-en.png)
+![SciPlot Desktop v1.0 English interface showing docked Zotero collections, streamlined Google-inspired toolbar, and figure cards from open-access papers](preview-en.png)
 
-> Try the live 46-figure demo right now at **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)** (no setup required). If you find SciPlot useful, please **Star ⭐ this repo** so you can easily find it later, and feel free to open an **Issue** anytime!
+> Download **SciPlot Desktop v1.0** from [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0), or explore the 46-figure interactive demo online at **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)**. If SciPlot helps your research, please **Star ⭐ this repo** so you can easily find it again, and feel free to open an **Issue** anytime!
 
 ---
 
 ## Why SciPlot
 
-When preparing figures for a paper, you often remember a great map layout, chart structure, or color palette from a document you already downloaded — but digging back through local PDFs breaks your flow.
+When preparing figures for a manuscript or presentation, you often remember a great map layout, multi-panel structure, or color palette from a paper you already downloaded — but digging back through local PDFs breaks your flow.
 
-**SciPlot is built to be a private, offline personal figure library:**
+**SciPlot turns your local PDFs into a fast, private, offline figure reference library:**
 
-- **100% offline & private** — Pure static HTML/CSS/JS with a strict security policy (`default-src 'none'`; only static `version.json` update checks are allowed when online, sending zero local data). No server, no database, no account, and no cloud upload. Your files and notes stay on your computer.
-- **Fast personal reference shelf** — Browse, filter, tag, star, annotate, sample color palettes, and jump straight back to source pages in your browser — with a desktop shortcut created automatically on build.
-- **Flexible inputs (PDF by default)** — Extract figures directly from local PDFs (papers, supplementary materials, theses, books, reports), let your Agent convert other figure-rich documents (such as Word or PowerPoint) first, or open any existing local image folder directly in the browser.
-- **Author and journal collections** — Click a name or journal under a paper title. Back to results restores the previous filters.
-- **Optional Chinese translations** — Off by default. Show bilingual paper headings, Chinese figure cards and both languages in the preview.
-- **Quiet update notifications** — When online, checks the static `version.json` anonymously and shows a top-bar pill with release highlights whenever a newer version is available (completely silent offline).
+- **100% offline & local-first** — No cloud upload, no account, and no remote database. Your PDFs, extracted figures, palettes, tags, and notes stay strictly in your chosen local folder.
+- **Standalone Windows Desktop app (`v1.0`)** — Double-click `SciPlot-Desktop-Setup-x64.exe` and start immediately; no Python, Node.js, or command line setup needed.
+- **Zotero & EndNote sync** — Connect your Zotero `storage/` folder (reads collections safely via a disposable read-only snapshot of `zotero.sqlite`, even when Zotero is closed) or Zotero Local API, or connect an EndNote `.Data` / `.Data/PDF` directory. Original files and reference databases are never modified.
+- **Fast organization for large libraries** — Docked collection tree with live filtering, 6 sort orders (paper number, publication year, title/pinyin), 3 card grid densities (`Compact` / `Standard` / `Large`), full-text search (`Ctrl+K` / `/`), custom topics, author & journal collections, favorites, hidden papers, and content-verified duplicate merging.
+- **Built-in multi-page PDF reader & interactive figure editing** — Open multiple PDFs in tabs with continuous scroll and single-page / two-page / multi-column zoom. Interactively **Adjust crop** (preserving figure IDs and notes), **Save panel** as an independent child figure, add missing figures, or extract color palettes (HEX/RGB & area selection).
+- **Bundled offline OCR & EN→ZH translation** — Built-in Tesseract `tessdata_fast` (`eng` + `chi_sim`) automatically processes scanned PDFs; built-in Argos / OPUS-MT `en-zh` translates paper titles, figure titles, and captions locally on demand (off by default).
+- **Quiet update checks** — Optionally checks static release metadata anonymously (sending zero local data) and notifies you in the top bar when a newer release is available; can be switched off anytime for strict air-gapped use.
 
----
-
-## How It Works
-
-SciPlot uses a simple, transparent **code + JSON** workflow:
-
-1. **Extract with code (`sciplot.py`)** — A lightweight local Python script (`PyMuPDF`) scans your materials (PDF by default), deduplicates files by SHA-256, proposes figure crops, and records everything in a readable `catalog.json`.
-2. **Refine via JSON (with your Agent or manually)** — Your coding agent checks rendered page previews against `catalog.json` (following [AGENTS.md](AGENTS.md)) to fix missed figures, crop boundaries, and metadata, then rebuilds.
-3. **Browse offline (`private/index.html`)** — Outputs a self-contained static gallery and creates a desktop shortcut opening in your default browser. Personal favorites, notes, palettes, and settings stay in browser storage and can be backed up as a single JSON file via **Export records**.
+![SciPlot Desktop v1.0 built-in two-page PDF reader showing side-by-side pages and figure editing toolbar](preview-reader.png)
 
 ---
 
-## Quick Start: 2 Prompts with an Agent
+## Quick Start: SciPlot Desktop v1.0 (Windows)
 
-Open any Coding Agent with local file & terminal access (such as **Claude Code**, **Codex CLI**, **Cursor**, **Windsurf**, **Antigravity**, or a local agent) and paste these two prompts.
+1. **Install:** Download `SciPlot-Desktop-Setup-x64.exe` from the **[v1.0 Release page](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0)** and run it as your normal Windows user (creates desktop and Start menu shortcuts automatically).
+2. **Choose a library folder:** Pick an empty writable folder on your computer. You can maintain multiple independent libraries — each library remembers its own Zotero/EndNote sources and Crossref lookup setting.
+3. **Import or sync papers:**
+   - Drag and drop PDFs onto the window or click **Import PDFs** (keep a managed copy or reference originals in place).
+   - Or open **Settings** to connect **Zotero** (`storage/` snapshot or Local API) or **EndNote** (`.Data` / `.Data/PDF`) and click **Sync**.
+4. **Migrating from an older Web/CLI library?** Open **Settings → Migrate old library** in an empty Desktop library to import existing crops, images, and translations without re-extracting, then restore favorites and notes via **Settings → Import records**.
 
-### 1. Deploy SciPlot locally
+For the full desktop handbook (collections, duplicate grouping, crop/panel editing, OCR, translation, backup, and updates), see **[DESKTOP.md](DESKTOP.md)** ([中文使用手册](DESKTOP.zh-CN.md)).
 
-Replace `D:/Tools/SciPlot` (or `~/Tools/SciPlot`) with your preferred directory:
+---
+
+## Cross-Platform Web/CLI & Coding Agent Edition
+
+Using **macOS / Linux**, or prefer a zero-server single-file static HTML + JSON workflow driven by a Coding Agent? SciPlot continues to ship the lightweight **Python CLI (`sciplot.py`) + static browser gallery (`index.html`)**.
+
+### Option A: 2 Prompts with a Coding Agent
+
+Paste these two prompts into any Coding Agent with local file & terminal access (Claude Code, Codex CLI, Cursor, Windsurf, Antigravity, etc.):
+
+**1. Deploy locally:**
 
 ```text
 Clone https://github.com/PASTA547/SciPlot.git into "D:/Tools/SciPlot" (or use my existing SciPlot folder). Check Python 3.10+, create a .venv virtual environment, install requirements.txt, and run `python -m unittest discover -s tests -v` to verify the setup. Read AGENTS.md, then tell me deployment is ready and ask where my documents are located.
 ```
 
-### 2. Import your documents (Local Folder, Zotero, or EndNote)
-
-#### From a local folder (PDF by default; other figure-rich documents supported)
+**2. Build or update your private library (local folder, Zotero, or EndNote):**
 
 ```text
-Following AGENTS.md in my local SciPlot folder, build (or update) my private SciPlot library from the materials in "D:/Research/Papers" (keep the default `private` output and desktop shortcut). For non-PDF documents containing figures (such as .docx or .pptx), convert them locally to PDF first without modifying the originals. Run sciplot.py --review, inspect report.json and page previews, fix any crop or metadata issues in catalog.json, rebuild, and report the summary along with private/index.html and the desktop shortcut path. Do not upload or publish my files.
-```
-
-#### Directly from Zotero or EndNote (via MCP or local library folder)
-
-If your Agent is connected to a **Zotero MCP** or **EndNote MCP** server — or has access to your local Zotero `storage/` / EndNote `.Data/PDF/` folder — you can import existing collections directly:
-
-```text
-Following AGENTS.md in my local SciPlot folder, use my connected Zotero (or EndNote) MCP server — or my local Zotero storage / EndNote `.Data/PDF` folder — to locate the local PDF attachments in the collection/group "My Research". Keep all original files untouched. Import them into my private SciPlot library (`private`, with the default desktop shortcut) via `sciplot.py --review`, visually verify crops and metadata in catalog.json, rebuild, and report the summary along with private/index.html and the desktop shortcut path. Do not upload or publish my files.
+Following AGENTS.md in my local SciPlot folder, build (or update) my private SciPlot library from the PDFs in "D:/Research/Papers" (or from my local Zotero storage / EndNote `.Data/PDF` folder / connected MCP server), keeping all originals untouched and using the default `private` output with a desktop shortcut. Run sciplot.py --review, inspect report.json and page previews, fix any crop or metadata issues in catalog.json, rebuild, and report the summary along with private/index.html. Do not upload or publish my files.
 ```
 
 > [!CAUTION]
-> **Confidential material:** Cloud-hosted agents may send the text or previews they read to their model provider. For sensitive or unpublished documents, use a fully local agent or run the manual CLI below.
+> **Confidential material:** Cloud-hosted agents may send text or page previews they read to their model provider. For sensitive or unpublished manuscripts, use **SciPlot Desktop**, a fully local agent, or the manual CLI below.
 
----
-
-## Manual CLI
-
-You can also run the extractor directly offline with **Python 3.10+** and `PyMuPDF`:
-
-```powershell
-# Windows (PowerShell)
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe sciplot.py "D:/Research/Papers" --review
-```
+### Option B: Manual CLI (Windows / macOS / Linux)
 
 ```sh
-# macOS / Linux
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python sciplot.py "$HOME/Research/Papers" --review
+.venv/bin/python sciplot.py "/path/to/papers" --review
 ```
 
-- Outputs your standalone gallery to `private/index.html` and creates a desktop shortcut automatically (use `-o <dir>` for another folder, `--shortcut-name <name>` to rename, `--no-shortcut` to skip).
-- Re-run without an input path (`python sciplot.py -o private`) to rebuild after editing `catalog.json` or upgrading SciPlot.
-- To back up personal annotations across browsers or computers, keep **Export records** JSON + `private/` + your original documents together. Never publish `private/` or `catalog.json`.
+Outputs a standalone offline gallery to `private/index.html` with a desktop shortcut (`-o <dir>` for custom output, `--no-shortcut` to skip). Full agent and CLI details live in [AGENTS.md](AGENTS.md).
 
 ---
 
-### Author and journal collections and optional Chinese translations
+## Building from Source
 
-Click a name or journal under a paper title to open its collection. Only first and corresponding authors appear in the byline. The collection also includes coauthored papers when their `authors` lists contain the name. Matching uses names, so different people with the same name can appear together. Hidden papers are skipped. **Back to results** restores your previous search and filters.
+Requires 64-bit **Python 3.11+**, **Node.js 22+**, and **NSIS 3** (for packaging the Windows installer):
 
-In the Chinese interface, the **中文翻译** switch beside the language selector starts off. Turn it on to put the Chinese paper title above the English title. Either line opens the same PDF. Cards show Chinese figure titles and captions. Open an image to compare the translation with the original. English mode shows the English paper title and original figure text. Returning to Chinese restores the switch setting saved in this browser. Missing translations fall back to the source.
-
-In `catalog.json`, keep the original paper `title` and optionally supply `title_zh` or the published English title `title_en`. For individual figures, fill in `title_zh` and `caption_zh`. Rebuild to apply changes. To translate locally in bulk, unzip the [Argos English-to-Chinese model](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) and run the following in the project virtual environment. Replace the model path with the directory containing both `sentencepiece.model` and `model/`.
-
-```sh
-python -m pip install ctranslate2 sentencepiece
-python translate_captions.py private --model "D:/Models/translate-en_zh-1_9"
-python sciplot.py -o private --no-shortcut
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r packaging/requirements.txt
+npm ci
+npm start          # Launch SciPlot Desktop in development mode
+npm run build      # Build standalone PyInstaller engine + Windows NSIS installer
 ```
 
-The model runs locally. Paper titles are cached in `titles-zh.json` and figure translations in `captions-zh.json` inside your gallery. After adding papers, repeat the last two commands to process new or changed captions. Manual entries take precedence. Check terminology and numerical values against the source before citing them.
+Run the test suites before opening a pull request:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -q
+node --test desktop/test*.cjs
+node tests/topics.cjs
+node tests/palette.cjs
+node tests/updates.cjs
+```
+
+See **[DESKTOP-DEVELOPMENT.md](DESKTOP-DEVELOPMENT.md)** and **[CONTRIBUTING.md](CONTRIBUTING.md)** for offline model setup, isolated Electron E2E tests, and release checklists.
 
 ---
 
 ## Issues & Star
 
-- **Star ⭐ to bookmark:** If SciPlot makes organizing figures and inspiration easier, please give it a **[Star on GitHub](https://github.com/PASTA547/SciPlot)** so you can find it anytime and support future updates!
-- **Open an Issue:** Bugs, tricky PDF layouts, or ideas to make the workflow even smoother? **[Open an Issue](https://github.com/PASTA547/SciPlot/issues/new/choose)** (use non-sensitive examples and redact private paths).
-- **Contribute:** See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture and test commands.
+- **Star ⭐ to bookmark:** If SciPlot makes organizing figures and visual inspiration easier, please give it a **[Star on GitHub](https://github.com/PASTA547/SciPlot)** so you can find it anytime and support ongoing development!
+- **Open an Issue:** Found a bug, tricky PDF layout, or feature idea? **[Open an Issue](https://github.com/PASTA547/SciPlot/issues/new/choose)** (please use non-sensitive examples and redact private paths).
 
 ---
 
 ## License & Credits
 
-- **Code & original docs:** **[MIT License](LICENSE)** (external dependency `PyMuPDF` keeps its own AGPL-3.0 / commercial terms).
-- **Demo figures:** 46 figures from 8 CC BY 4.0 papers by Mengmeng Li, Peter H. Verburg, Jasper van Vliet, and collaborators. Image copyright belongs to the original authors — see [CREDITS.md](CREDITS.md) before reuse.
+- **Software & original documentation:** Licensed under the **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** — the same open-source license used by **[Zotero](https://www.zotero.org/)**, ensuring full copyleft compatibility with the bundled `PyMuPDF` PDF engine.
+- **Bundled third-party components:** Electron (MIT), PDF.js (Apache-2.0), PyMuPDF (AGPL-3.0), Tesseract `tessdata_fast` (Apache-2.0), Argos Translate / OPUS-MT `en-zh` (CC BY 4.0), CTranslate2 (MIT), SentencePiece (Apache-2.0), and Pillow (MIT-CMU). See [CREDITS.md](CREDITS.md) and [packaging/models.md](packaging/models.md) for full notices.
+- **Demo figures:** 46 figures from 8 CC BY 4.0 peer-reviewed papers by Mengmeng Li, Peter H. Verburg, Jasper van Vliet, and collaborators. Image copyright remains with the original authors — check [CREDITS.md](CREDITS.md) before reuse.
 - **Inspiration:** Inspired by [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot).
 
 ---
 
-[Live Demo](https://pasta547.github.io/SciPlot/) · [简体中文](README.zh-CN.md) · [Agent Guide](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Figure Credits](CREDITS.md) · [Changelog](CHANGELOG.md)
+[Download v1.0](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0) · [Live Demo](https://pasta547.github.io/SciPlot/) · [简体中文](README.zh-CN.md) · [Desktop Guide](DESKTOP.md) · [Dev Guide](DESKTOP-DEVELOPMENT.md) · [Agent Guide](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Changelog](CHANGELOG.md)

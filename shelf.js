@@ -215,7 +215,9 @@
       b.setAttribute("aria-label",t);b.title=t;
     }
     fit.autofocus=true; // Navigation buttons are disabled while switching sources.
-    bar.append(prev,pos,next,zoomOut,fit,zoomIn,SciTheme.fullscreenButton(tr),close);
+    bar.append(prev,pos,next,zoomOut,fit,zoomIn);
+    if(!window.DesktopUI)bar.append(SciTheme.fullscreenButton(tr));
+    bar.append(close);
     const stage=el("div","shelf-stage"),img=el("img",""),side=el("aside","shelf-side");
     const title=el("h2",""),paper=el("div","shelf-caption"),tools=el("div",""),tags=el("div","shelf-current");
     const note=el("textarea",""),status=el("span","shelf-caption"),write=button(tr("保存备注","Save notes"),"shelf-done");
@@ -345,6 +347,7 @@
         paintPaper();paintCaption();
         info.hidden=!item.caption;link.hidden=!item.link;
         link.dataset.pid=item.pid||"";link.dataset.paper=item.paper||"";
+        window.DesktopUI?.bindFigure(view,item,link,commit);
         link.href=item.link||"";link.textContent=item.linkText||tr("完整详情 ↗","Full details ↗");
         paintTags();
         tools.append(actions(item,suggest,async patch=>{

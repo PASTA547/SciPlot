@@ -12,6 +12,14 @@
 *.PDF
 *.json
 !/version.json
+!/desktop-version.json
+!/package.json
+!/package-lock.json
+/node_modules/
+/.build/
+/*.spec
+/.pytest_cache/
+/release/
 *.csv
 *.db*
 *.sqlite*
@@ -32,6 +40,7 @@ Thumbs.db
 *.jpeg
 !/preview-zh.png
 !/preview-en.png
+!/preview-reader.png
 !/examples/built-1.png
 !/examples/built-1.webp
 !/examples/built-2.png
