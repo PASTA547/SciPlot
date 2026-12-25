@@ -13,6 +13,8 @@ if(!$NSIS) {
   if(!$NSIS){$NSIS = (Get-ChildItem "$env:LOCALAPPDATA/electron-builder/Cache/nsis" -Filter 'makensis.exe' -Recurse | Select-Object -First 1).FullName}
 }
 if(!$NSIS){throw 'Install NSIS 3 or pass -NSIS with a path to makensis.exe'}
+& node -e "require('electron')"
+if($LASTEXITCODE -ne 0){throw 'Electron runtime preparation failed'}
 & $py packaging/stage.py
 if($LASTEXITCODE -ne 0){throw 'Staging failed'}
 & $NSIS /V2 /INPUTCHARSET UTF8 "$PSScriptRoot/desktop.nsi"

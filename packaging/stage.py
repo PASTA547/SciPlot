@@ -1,16 +1,22 @@
-"""Assemble an allowlisted Windows build. No catalog, development tree or personal data."""
+"""Assemble an allowlisted native build. No catalog, development tree or personal data."""
 import json
 import re
 import shutil
 import subprocess
 from pathlib import Path
 from importlib import metadata
+from PIL import Image
+from models import FILES, prepare
+from native import host, runtime_layout, package_native
+
+prepare()
+key = host()
 
 ROOT=Path(__file__).resolve().parents[1]
 dist=ROOT/"dist"
-stage=dist/"win-x64"
+stage=dist/("win-x64" if key == "win32-x64" else key)
 dist.mkdir(exist_ok=True)
-if dist.is_symlink() or stage.resolve()!=ROOT/"dist"/"win-x64":
+if dist.is_symlink() or stage.resolve()!=ROOT/"dist"/stage.name:
     raise RuntimeError("Unexpected output path")
 if stage.exists():
     if not (stage/".sciplot-build").is_file():
@@ -19,23 +25,20 @@ if stage.exists():
 stage.mkdir()
 (stage/".sciplot-build").write_text("SciPlot Desktop")
 npm=ROOT/"node_modules"
-shutil.copytree(npm/"electron"/"dist",stage,dirs_exist_ok=True,ignore=shutil.ignore_patterns("default_app.asar"))
-exe=stage/"SciPlot Desktop.exe"
-(stage/"electron.exe").rename(exe)
-package=json.loads((ROOT/"package.json").read_text())
+package=json.loads((ROOT/"package.json").read_text("utf-8"))
 ver=package["version"]
-assert re.fullmatch(r"\d+\.\d+\.\d+",ver)
-subprocess.run([npm/"rcedit/bin/rcedit-x64.exe",exe,"--set-icon",ROOT/"SciPlot.ico",
-                "--set-version-string","ProductName","SciPlot Desktop","--set-version-string","FileDescription","SciPlot Desktop",
-                "--set-version-string","CompanyName","SciPlot","--set-product-version",ver,
-                "--set-file-version",ver],check=True)
-res=stage/"resources"
+if not re.fullmatch(r"\d+\.\d+\.\d+", ver):
+    raise ValueError("Invalid version")
+res=runtime_layout(key, npm, stage, ver)
 app=res/"app"
 (app/"desktop").mkdir(parents=True)
+if key.startswith("linux-"):
+    with Image.open(ROOT/"SciPlot.ico") as icon:
+        icon.convert("RGBA").resize((256, 256)).save(app/"SciPlot.png")
 (app/"package.json").write_text(json.dumps({k:package[k] for k in ["name","main","version","productName"]}),"utf-8")
 for f in ("desktop.html SciPlot.ico SciPlot.svg language.js theme.js shelf.js palette.js offline.js topics.js collection.js "
           "shelf.css palette.css theme.css LICENSE desktop/desktop.css desktop/pages.js desktop/reader.js desktop/ui.js desktop/start.js "
-          "desktop/main.cjs desktop/config.cjs desktop/updates.cjs desktop/organize.cjs desktop/records.cjs "
+          "desktop/main.cjs desktop/config.cjs desktop/updates.cjs desktop/targets.json desktop/organize.cjs desktop/records.cjs "
           "desktop/preload.cjs desktop/folders.js").split():
     shutil.copyfile(ROOT/f,app/f)
 for file in ["DESKTOP.md","DESKTOP.zh-CN.md","LICENSE"]:
@@ -47,14 +50,13 @@ for file in ["pdf.mjs","pdf.worker.mjs"]:
 for f in ("cmaps","standard_fonts"):
     shutil.copytree(pdf/f,app/"vendor"/f)
 shutil.copyfile(pdf/"LICENSE",app/"vendor/LICENSE")
-shutil.copytree(ROOT/".build/frozen/SciPlotEngine",res/"engine")
+shutil.copytree(ROOT/".build/frozen/SciPlotEngine",res/"engine",symlinks=True)
+if not (res/"engine"/("SciPlotEngine.exe" if key == "win32-x64" else "SciPlotEngine")).is_file():
+    raise RuntimeError("Missing native worker")
 licenses=res/"licenses"
 licenses.mkdir()
 # Only ship these offline resources. Never include arbitrary files from a model directory.
-for name in ("tessdata/eng.traineddata", "tessdata/chi_sim.traineddata", "tessdata/LICENSE.txt",
-             "translate-en_zh-1_9/metadata.json", "translate-en_zh-1_9/README.md",
-             "translate-en_zh-1_9/sentencepiece.model", "translate-en_zh-1_9/model/model.bin",
-             "translate-en_zh-1_9/model/config.json", "translate-en_zh-1_9/model/shared_vocabulary.json"):
+for name in FILES:
     src=ROOT/".build"/"models"/name
     dst=res/"models"/name
     dst.parent.mkdir(parents=True,exist_ok=True)
@@ -73,6 +75,10 @@ for pkg in ["PyMuPDF","ctranslate2","Pillow","numpy","pyyaml","sentencepiece"]:
 for f in stage.rglob("*"):
     if f.is_file() and (f.suffix.lower() in (".pdf",".sqlite",".csv") or f.name in ("catalog.json","paper.json","library.json","personal.json","desktop.json")):
         raise RuntimeError("Unexpected private asset: "+f.name)
+if key != "win32-x64":
+    package_native(key, stage, ver)
+    raise SystemExit(0)
+
 # The uninstaller removes only known application files, never a user-selected tree.
 files, folders=[],[]
 for f in sorted(stage.rglob("*"),reverse=True):

@@ -8,7 +8,8 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test desktop/test*.cjs",
-    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1"
+    "test:desktop": "node tests/verify-desktop.cjs",
+    "build": "node packaging/build.cjs"
   },
   "dependencies": {"pdfjs-dist": "4.8.69"},
   "devDependencies": {"electron": "43.3.0", "rcedit": "5.0.2", "prettier": "3.6.2"}

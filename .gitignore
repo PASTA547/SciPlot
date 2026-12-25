@@ -13,6 +13,9 @@
 *.json
 !/version.json
 !/desktop-version.json
+!/desktop-version-darwin-*.json
+!/desktop-version-linux-*.json
+!/desktop/targets.json
 !/package.json
 !/package-lock.json
 /node_modules/

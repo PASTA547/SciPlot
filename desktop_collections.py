@@ -6,7 +6,7 @@ import sqlite3
 import tempfile
 from collections import defaultdict
 from contextlib import closing
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 VALID = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
@@ -18,7 +18,8 @@ def attachment_key(source):
     sid = source["sid"]
     if sid.startswith("zotero:"):
         return sid.split(":")[-1].upper()
-    return Path(source["path"]).parent.name.upper()
+    # Read existing collection keys even when a Windows library is moved to POSIX.
+    return PureWindowsPath(source["path"]).parent.name.upper()
 
 
 def snapshot(nodes, members, ignored=()):

@@ -2,10 +2,32 @@
 
 // No destination or executable is accepted from the renderer or release notes.
 const REPO = "PASTA547/SciPlot";
-const STATIC_FEED = "https://pasta547.github.io/SciPlot/desktop-version.json";
+const targets = require("./targets.json");
+function targetFor(platform, arch, portable = false) {
+  const id = platform + "-" + arch;
+  const spec = targets[id];
+  if (!spec) return null;
+  const useArchive = !!(portable && spec.portable);
+  const suffix =
+    id === "win32-x64" ? "" : "-" + id + (useArchive ? "-portable" : "");
+  return {
+    name: spec.name,
+    file: useArchive ? spec.portable : spec.installer,
+    feed:
+      "https://pasta547.github.io/SciPlot/desktop-version" + suffix + ".json",
+  };
+}
+const target = targetFor(
+  process.platform,
+  process.arch,
+  require("node:fs").existsSync(
+    require("node:path").join(__dirname, "../.portable"),
+  ),
+);
+const STATIC_FEED = target?.feed;
 const LIST = "https://api.github.com/repos/" + REPO + "/releases?per_page=100";
 const RELEASES = "https://github.com/" + REPO + "/releases";
-const INSTALLER = "SciPlot-Desktop-Setup-x64.exe";
+const INSTALLER = target?.file;
 const TAG =
   /^(?:desktop-)?v((?:0|[1-9]\d{0,7})\.(?:0|[1-9]\d{0,7})\.(?:0|[1-9]\d{0,7}))$/;
 const HOUR = 3600000,
@@ -15,11 +37,12 @@ function compare(a, b) {
     y = b.split(".").map(Number);
   return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
 }
-function link(tag, download) {
+function link(tag, download, build = target) {
   if (typeof tag !== "string" || !TAG.test(tag))
     throw Error("Invalid desktop release");
+  if (download && !build) throw Error("Unsupported target");
   return download
-    ? RELEASES + "/download/" + tag + "/" + INSTALLER
+    ? RELEASES + "/download/" + tag + "/" + build.file
     : RELEASES + "/tag/" + tag;
 }
 function notes(text) {
@@ -45,7 +68,8 @@ function notes(text) {
   }
   return result;
 }
-function newest(rows) {
+function newest(rows, build = target) {
+  if (!build) return null;
   if (!Array.isArray(rows)) throw Error("Unexpected response");
   let best = null;
   for (const row of rows) {
@@ -63,11 +87,11 @@ function newest(rows) {
       Array.isArray(row.assets) &&
       row.assets.find(
         (a) =>
-          a?.name === INSTALLER &&
+          a?.name === build.file &&
           a.state === "uploaded" &&
           Number.isSafeInteger(a.size) &&
           a.size > 0 &&
-          a.browser_download_url === link(tag, true),
+          a.browser_download_url === link(tag, true, build),
       );
     if (!asset) continue;
     best = {
@@ -80,13 +104,21 @@ function newest(rows) {
   }
   return best;
 }
-function parseStatic(data) {
+function parseStatic(data, build = target) {
   const only = (obj, keys) =>
     obj &&
     typeof obj === "object" &&
     !Array.isArray(obj) &&
     Object.keys(obj).every((key) => keys.includes(key));
-  if (!only(data, ["tag", "version", "date", "size", "notes"]))
+  if (
+    !build ||
+    !only(data, ["tag", "version", "date", "size", "notes", "asset"]) ||
+    (data.asset !== build.file &&
+      !(
+        data.asset === undefined &&
+        build.file === targets["win32-x64"].installer
+      ))
+  )
     throw Error("Invalid desktop manifest");
   const { tag, version, size, date, notes } = data;
   if (
@@ -157,12 +189,13 @@ async function fetchJson(fetch, url) {
     clearTimeout(timer);
   }
 }
-async function request(fetch) {
+async function request(fetch, build = target) {
+  if (!build) return null;
   try {
-    return parseStatic(await fetchJson(fetch, STATIC_FEED));
+    return parseStatic(await fetchJson(fetch, build.feed), build);
   } catch {
     // Older deployments may not have published the Pages manifest yet.
-    return newest(await fetchJson(fetch, LIST));
+    return newest(await fetchJson(fetch, LIST), build);
   }
 }
 function createUpdater({
@@ -173,13 +206,20 @@ function createUpdater({
   open,
   now = Date.now,
 }) {
+  // A copied Windows v1.0 profile, another CPU or a portable install must not
+  // advertise the old package. Keep the user's update opt-out across moves.
+  const compatible =
+    !!target &&
+    (initial?.asset === INSTALLER ||
+      (!initial?.asset && INSTALLER === targets["win32-x64"].installer));
   const prefs = {
+    asset: INSTALLER,
     enabled: initial?.enabled !== false,
-    skipped: initial?.skipped,
-    later: initial?.later,
-    checked: Number(initial?.checked) || 0,
-    failed: Number(initial?.failed) || 0,
-    latest: initial?.latest || null,
+    skipped: compatible ? initial?.skipped : undefined,
+    later: compatible ? initial?.later : undefined,
+    checked: (compatible && Number(initial?.checked)) || 0,
+    failed: (compatible && Number(initial?.failed)) || 0,
+    latest: (compatible && initial?.latest) || null,
   };
   if (
     prefs.latest &&
@@ -198,6 +238,8 @@ function createUpdater({
       !!release && later?.version === release.version && later.until > now();
     return {
       current,
+      platform: target?.name,
+      portable: INSTALLER?.endsWith(".tar.gz") || false,
       enabled,
       checked,
       error: !!failed,
@@ -261,6 +303,7 @@ function createUpdater({
   return { dispatch };
 }
 module.exports = {
+  targetFor,
   createUpdater,
   compare,
   link,

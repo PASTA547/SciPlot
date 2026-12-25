@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>A private, 100% offline personal figure library built from your own research papers.</strong><br>
-  Now shipping <strong>SciPlot Desktop v1.0 for Windows</strong> — standalone installer with Zotero &amp; EndNote sync, built-in multi-page PDF reader, interactive crop editor, offline OCR, and local EN→ZH translation — alongside the zero-server Web/CLI edition.
+  <strong>SciPlot Desktop</strong> imports local papers from Zotero and EndNote, with a multi-page reader, figure editing, offline OCR and translation. The v1.0 release is for Windows. This branch adds native builds for macOS and Linux.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 <p align="center">
   <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
   <a href="#why-sciplot">Features</a> ·
-  <a href="#quick-start-sciplot-desktop-v10-windows">Desktop Quick Start</a> ·
+  <a href="#quick-start-sciplot-desktop">Desktop Quick Start</a> ·
   <a href="#cross-platform-webcli--coding-agent-edition">Web/CLI &amp; Agent</a> ·
   <a href="#building-from-source">Build</a> ·
   <a href="#issues--star">Issues &amp; Star</a> ·
@@ -45,7 +45,7 @@ When preparing figures for a manuscript or presentation, you often remember a gr
 **SciPlot turns your local PDFs into a fast, private, offline figure reference library:**
 
 - **100% offline & local-first** — No cloud upload, no account, and no remote database. Your PDFs, extracted figures, palettes, tags, and notes stay strictly in your chosen local folder.
-- **Standalone Windows Desktop app (`v1.0`)** — Double-click `SciPlot-Desktop-Setup-x64.exe` and start immediately; no Python, Node.js, or command line setup needed.
+- **Native desktop packages** include the PDF worker and offline models. [Choose a package](DESKTOP.md) for your OS and processor.
 - **Zotero & EndNote sync** — Connect your Zotero `storage/` folder (reads collections safely via a disposable read-only snapshot of `zotero.sqlite`, even when Zotero is closed) or Zotero Local API, or connect an EndNote `.Data` / `.Data/PDF` directory. Original files and reference databases are never modified.
 - **Fast organization for large libraries** — Docked collection tree with live filtering, 6 sort orders (paper number, publication year, title/pinyin), 3 card grid densities (`Compact` / `Standard` / `Large`), full-text search (`Ctrl+K` / `/`), custom topics, author & journal collections, favorites, hidden papers, and content-verified duplicate merging.
 - **Built-in multi-page PDF reader & interactive figure editing** — Open multiple PDFs in tabs with continuous scroll and single-page / two-page / multi-column zoom. Interactively **Adjust crop** (preserving figure IDs and notes), **Save panel** as an independent child figure, add missing figures, or extract color palettes (HEX/RGB & area selection).
@@ -56,9 +56,17 @@ When preparing figures for a manuscript or presentation, you often remember a gr
 
 ---
 
-## Quick Start: SciPlot Desktop v1.0 (Windows)
+## Quick Start: SciPlot Desktop
 
-1. **Install:** Download `SciPlot-Desktop-Setup-x64.exe` from the **[v1.0 Release page](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0)** and run it as your normal Windows user (creates desktop and Start menu shortcuts automatically).
+The original [v1.0 release](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0) contains only the Windows installer. For macOS or Linux, build from source below or download test packages from a successful [native build](https://github.com/PASTA547/SciPlot/actions/workflows/desktop-native.yml). Test artifacts are separate from the public release.
+
+| System | CPU | Packages |
+| --- | --- | --- |
+| Windows | x64 | `.exe` installer |
+| macOS | Apple silicon / Intel | `mac-arm64.dmg` / `mac-x64.dmg` |
+| Linux | x64 / ARM64 | `.deb` installer and portable `.tar.gz` |
+
+1. Follow the [desktop installation guide](DESKTOP.md) for your OS and CPU. Mac test builds are not notarized.
 2. **Choose a library folder:** Pick an empty writable folder on your computer. You can maintain multiple independent libraries — each library remembers its own Zotero/EndNote sources and Crossref lookup setting.
 3. **Import or sync papers:**
    - Drag and drop PDFs onto the window or click **Import PDFs** (keep a managed copy or reference originals in place).
@@ -71,7 +79,7 @@ For the full desktop handbook (collections, duplicate grouping, crop/panel editi
 
 ## Cross-Platform Web/CLI & Coding Agent Edition
 
-Using **macOS / Linux**, or prefer a zero-server single-file static HTML + JSON workflow driven by a Coding Agent? SciPlot continues to ship the lightweight **Python CLI (`sciplot.py`) + static browser gallery (`index.html`)**.
+Prefer a zero-server single-file static HTML + JSON workflow driven by a Coding Agent? SciPlot continues to ship the lightweight **Python CLI (`sciplot.py`) + static browser gallery (`index.html`)**.
 
 ### Option A: 2 Prompts with a Coding Agent
 
@@ -106,12 +114,28 @@ Outputs a standalone offline gallery to `private/index.html` with a desktop shor
 
 ## Building from Source
 
-Requires 64-bit **Python 3.11+**, **Node.js 22+**, and **NSIS 3** (for packaging the Windows installer):
+Use Python 3.11 and Node.js 22.12 or newer for the same CPU on the target OS. Build-time downloads include dependencies and verified offline models. Install Xcode command line tools on macOS or `dpkg-dev`, `binutils` and GTK 3 desktop libraries on Linux. See the [build and test notes](DESKTOP-DEVELOPMENT.md).
+
+**macOS and Linux**
+
+From the extracted source folder, run `sh packaging/build-unix.sh` to prepare the dependencies and generate a native package in `dist/`. To build and test step by step, use the commands below.
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r packaging/requirements.txt
+npm ci
+.venv/bin/python packaging/models.py --download
+npm run build
+npm run test:desktop
+```
+
+**Windows x64** also needs NSIS 3.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r packaging/requirements.txt
 npm ci
+.venv/Scripts/python.exe packaging/models.py --download
 npm start          # Launch SciPlot Desktop in development mode
 npm run build      # Build standalone PyInstaller engine + Windows NSIS installer
 ```

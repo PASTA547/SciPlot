@@ -6,8 +6,7 @@ const fs = require("node:fs"),
   os = require("node:os"),
   assert = require("node:assert/strict");
 const base = fs.mkdtempSync(path.join(os.tmpdir(), "sciplot-workflow-"));
-const assets =
-  process.env.SCIPLOT_STAGE || path.resolve("dist/win-x64/resources");
+const assets = process.env.SCIPLOT_STAGE || require("./stage.cjs");
 const out = path.resolve(".build/workflow.log");
 const log = (...s) => fs.appendFileSync(out, s.join(" ") + "\n");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -15,7 +14,8 @@ const prefs = () => read(path.join(profile, "desktop.json"));
 const root = path.join(base, "资料 library"),
   storage = path.join(base, "storage", "ZTEST"),
   pdf = path.join(storage, "demo file.pdf");
-const end = path.join(base, "EndNote.Data", "PDF");
+const endPackage = path.join(base, "References.enlp");
+const end = path.join(endPackage, "References.Data", "PDF");
 const profile = path.join(base, "SciPlot Desktop");
 fs.mkdirSync(profile);
 fs.writeFileSync(
@@ -314,7 +314,7 @@ app.on("browser-window-created", (_, w) => {
       assert.equal(blank.online, false);
       dialog.showOpenDialog = async () => ({
         canceled: false,
-        filePaths: [end],
+        filePaths: [endPackage],
       });
       await js("desktop.call('settings',{field:'EndNote'})");
       const restored = await select(root);

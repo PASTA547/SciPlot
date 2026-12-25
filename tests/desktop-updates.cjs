@@ -34,6 +34,7 @@ net.fetch = async (url, opts) => {
       return new Response(null, { status: 404 });
     return Response.json({
       tag,
+      asset: INSTALLER,
       version: tag.slice("desktop-v".length),
       date: "2026-12-31",
       size: 294000000,
@@ -183,7 +184,7 @@ app.on("browser-window-created", (_, w) => {
         "PASS Pages / 404 fallback / tampered URL / API 403 / cache / later / skip / opt-out / English / manual / browser link / newer",
       );
       clearTimeout(timeout);
-      w.destroy();
+      app.exit(0);
     } catch (e) {
       log("FAIL " + e.stack);
       await snap("error");

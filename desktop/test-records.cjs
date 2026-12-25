@@ -1,6 +1,28 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { migrate } = require("./records.cjs");
+test("Zotero collection keys survive Windows and POSIX path changes", () => {
+  const { organize } = require("./organize.cjs");
+  const paths = [
+    "C:\\Users\\A\\Zotero\\storage\\ABC\\a.pdf",
+    "/Users/A/Zotero/storage/ABC/a.pdf",
+    "/home/a/Zotero/storage/ABC/a.pdf",
+  ];
+  for (const path of paths) {
+    const [paper] = organize(
+      [
+        {
+          pid: "P01",
+          sha256: "one",
+          sources: [{ kind: "Zotero", sid: "Zotero:" + path, path }],
+        },
+      ],
+      {},
+      { nodes: { geo: {} }, members: { ABC: ["geo"] } },
+    );
+    assert.deepEqual(paper.collections, ["geo"]);
+  }
+});
 const papers = [
   {
     sha256: "a",

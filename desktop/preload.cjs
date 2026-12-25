@@ -1,5 +1,6 @@
 const { contextBridge, ipcRenderer, webUtils } = require("electron");
 contextBridge.exposeInMainWorld("desktop", {
+  platform: process.platform,
   call: (key, params) => ipcRenderer.invoke("call", key, params),
   persist: (records) => ipcRenderer.sendSync("records", records),
   files: (list) =>

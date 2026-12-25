@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>把你本地收集的论文 PDF，变成完全属于自己的 100% 离线个人图库。</strong><br>
-  正式发布 <strong>SciPlot Desktop v1.0 Windows 桌面端</strong>——独立安装包开箱即用，支持 Zotero / EndNote 分类同步、内置多页 PDF 阅读器、交互式图框校正、离线 OCR 与本地英译中；同时保留零服务器静态网页 / CLI 版。
+  <strong>SciPlot Desktop</strong> 支持从 Zotero 和 EndNote 导入论文，在多页阅读器中校正图框，并在本地完成 OCR 和英译中。v1.0 已发布 Windows 安装包，本分支增加 macOS 和 Linux 原生构建。
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 <p align="center">
   <a href="README.md"><strong>English</strong></a> ·
   <a href="#核心功能">核心功能</a> ·
-  <a href="#快速上手sciplot-desktop-v10windows-桌面端">桌面端上手</a> ·
+  <a href="#快速上手sciplot-desktop">桌面端上手</a> ·
   <a href="#跨平台静态网页--cli--coding-agent-工作流">网页 / Agent 版</a> ·
   <a href="#从源码构建">源码构建</a> ·
   <a href="#欢迎提-issue-与点-star-收藏">Issue 与 Star</a> ·
@@ -45,7 +45,7 @@
 **SciPlot 把你电脑上的论文 PDF 变成随手可查、完全私密的离线个人图库：**
 
 - **100% 本地离线、数据完全私密** — 无需上传云端、无需注册账号、无需搭建数据库。论文原文、提取图件、配色收藏、标签与笔记全部保存在你选定的本地目录中。
-- **开箱即用的 Windows 桌面端（`v1.0`）** — 双击 `SciPlot-Desktop-Setup-x64.exe` 即可安装使用，自动创建桌面与开始菜单快捷方式，无需折腾 Python、Node.js 或命令行环境。
+- **桌面安装包**可在目标系统直接运行，内置 PDF 引擎和离线模型。请按系统和处理器[选择合适的安装包](DESKTOP.zh-CN.md)。
 - **直接对接 Zotero 与 EndNote** — 支持选择 Zotero `storage/` 目录并通过临时只读快照读取 `zotero.sqlite` 多级分类（关闭 Zotero 也可同步），或使用 Zotero 本机连接；同样支持 EndNote `.Data` / `.Data/PDF` 目录。绝不修改原文献或文献管理器数据库。
 - **为大图库打磨的浏览与整理体验** — 左侧固定分类树（支持层级折叠与实时过滤）、6 种排序方式（按 P 序号、发表年份、标题/拼音升降序）、3 档卡片密度（紧凑 / 标准 / 大图）、`Ctrl+K` / `/` 快捷检索、自定义主题、作者与期刊合集、收藏夹、隐藏文献以及基于正文核对的重复论文归并。
 - **内置多页连续 PDF 阅读器与交互式校正** — 页内多标签打开原文 PDF，支持连续滚动及单页 / 双页 / 缩放多列阅读；可直接在原文页拖动 **校正整图**（保留原图编号与所有收藏笔记）、**另存子图**、手动补图，并支持一键离线取色（HEX/RGB 与框选取色）。
@@ -56,9 +56,17 @@
 
 ---
 
-## 快速上手：SciPlot Desktop v1.0（Windows 桌面端）
+## 快速上手：SciPlot Desktop
 
-1. **安装程序：** 前往 **[v1.0 发布页](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0)** 下载 `SciPlot-Desktop-Setup-x64.exe`，使用当前 Windows 账户运行即可完成安装（无需管理员权限，自动创建桌面与开始菜单快捷方式）。
+最初的 [v1.0 发布页](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0) 只提供 Windows 安装包。macOS 和 Linux 的原生构建可从下方源码步骤开始，也可在 [GitHub Actions](https://github.com/PASTA547/SciPlot/actions/workflows/desktop-native.yml) 的成功构建中下载对应测试包。测试包独立于正式版。
+
+| 平台 | 处理器 | 构建产物 |
+| --- | --- | --- |
+| Windows | x64 | `.exe` 安装程序 |
+| macOS | Apple 芯片 / Intel | `mac-arm64.dmg` / `mac-x64.dmg` |
+| Linux | x64 / ARM64 | `.deb` 安装包和 `.tar.gz` 便携包 |
+
+1. 按[桌面版安装说明](DESKTOP.zh-CN.md)安装对应版本。macOS 测试包尚未经过 Apple 公证。
 2. **选择图库目录：** 首次打开时任选一个空文件夹作为图库目录。软件支持维护多个独立图库，每个图库各自记忆 Zotero / EndNote 来源和联网补全设置。
 3. **导入或同步论文：**
    - 直接把 PDF 拖进窗口，或点击 **导入 PDF**（可选复制到库内或仅保留原路径引用）。
@@ -71,7 +79,7 @@
 
 ## 跨平台静态网页 / CLI / Coding Agent 工作流
 
-如果你使用 **macOS / Linux**，或更偏好纯静态单页 + JSON 索引的轻量模式，SciPlot 同样完整保留了 **Python CLI（`sciplot.py`）+ 零服务器静态网页（`index.html`）** 工作流。
+如果你偏好纯静态单页 + JSON 索引的轻量模式，SciPlot 同样完整保留了 **Python CLI（`sciplot.py`）+ 零服务器静态网页（`index.html`）** 工作流。
 
 ### 方式一：复制两段提示词交给 Coding Agent
 
@@ -106,12 +114,28 @@ python3 -m venv .venv
 
 ## 从源码构建
 
-在 Windows 上自行开发或打包桌面端，需要 64 位 **Python 3.11+**、**Node.js 22+** 和 **NSIS 3**：
+请在目标系统使用相同架构的 Python 3.11 和 Node.js 22.12 或更高版本。构建时需要联网获取依赖和离线模型。Mac 安装 Xcode 命令行工具，Linux 安装 `dpkg-dev`、`binutils` 和 GTK 3 桌面运行库。详细步骤见[开发与复测](DESKTOP-DEVELOPMENT.md)。
+
+**macOS 和 Linux**
+
+在源码包根目录运行 `sh packaging/build-unix.sh`，即可准备依赖并在 `dist/` 生成本机安装包。如果想分步执行，可以使用下面的命令。
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r packaging/requirements.txt
+npm ci
+.venv/bin/python packaging/models.py --download
+npm run build
+npm run test:desktop
+```
+
+**Windows x64** 另需 NSIS 3。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r packaging/requirements.txt
 npm ci
+.venv/Scripts/python.exe packaging/models.py --download
 npm start          # 启动桌面端开发窗口
 npm run build      # 构建本地 Python 引擎并打包 Windows NSIS 安装包
 ```

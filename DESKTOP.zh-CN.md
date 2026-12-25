@@ -1,10 +1,22 @@
-# SciPlot Desktop v1.0（`1.0.0`）· Windows 个人版
+# SciPlot Desktop v1.0（`1.0.0`）· 个人版
 
 [English guide](DESKTOP.md)
 
 ## 第一次使用
 
-运行 SciPlot-Desktop-Setup-x64.exe，用当前 Windows 账户安装。桌面入口为「SciPlot Desktop」。程序与名为「SciPlot」的旧快捷方式独立。无需配置 Python、Node 或数据库。
+最初发布的 v1.0 提供 Windows 安装包。macOS 和 Linux 测试包可从成功的 **SciPlot native desktop** 构建任务中获取，也可以在目标系统上用源码构建。安装后无需另装 Python、Node.js 或数据库。
+
+| 系统 | 安装文件 | 操作 |
+| --- | --- | --- |
+| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | 使用当前账户运行，从开始菜单打开。 |
+| 苹果芯片 Mac | `SciPlot-Desktop-mac-arm64.dmg` | 打开磁盘映像，将 SciPlot Desktop 拖入「应用程序」。 |
+| Intel Mac | `SciPlot-Desktop-mac-x64.dmg` | 使用 Intel 版磁盘映像，安装步骤相同。 |
+| Ubuntu / Debian | `SciPlot-Desktop-linux-x64.deb` 或 `-arm64.deb` | 在下载目录中运行 `sudo apt install ./SciPlot-Desktop-linux-x64.deb`，文件名按处理器调整。从应用菜单启动。 |
+| 其他兼容的 Linux 桌面 | `SciPlot-Desktop-linux-x64.tar.gz` 或 `-arm64.tar.gz` | 解压到新的可写目录，以普通用户运行 `./sciplot-desktop/sciplot-desktop`。 |
+
+在 Mac 的「关于本机」查看芯片型号。测试包采用本地签名，未经 Apple 公证，系统可能阻止打开。请使用可信来源的安装包，或在本机从已审阅的源码构建。关闭窗口后可从程序坞重新打开。⌘Q 退出，⌘K 搜索，⌘W 关闭当前论文标签。
+
+Linux 可运行 `uname -m` 确认处理器，`x86_64` 对应 x64，`aarch64` 对应 ARM64。构建面向 Ubuntu 22.04 起的 glibc 和 GTK 3 桌面环境。便携包需要系统支持 Chromium 沙箱，限制用户命名空间的系统建议使用适配的安装包。
 
 首次启动时选择空文件夹，或者打开含有 library.json 的桌面版图库。建议选在安装目录、文献库和旧图库之外。选择「设置 → 选择图库」可切换。切换不会搬移文件。每个图库可以从设置中打开其目录。
 
@@ -23,7 +35,7 @@ Zotero、EndNote 连接和 Crossref 联网补全按图库分别保存。切回�
 - 把一份或多份 PDF 拖入图库，或点「导入 PDF」。默认复制原文到 originals。取消勾选则只保存对原件的引用。复制模式下也会保留原始来源。完全相同的 PDF 只提图一次。文件不同的版本会先比对 DOI 或题名，再核对正文、页码与图号。明确重复的只显示一份，详情里仍有全部来源。补充材料和不同版本可能共用 DOI，会单独核对。
 - 选择「设置 → Zotero → 选择 storage」。若上级目录含 zotero.sqlite，软件通过临时只读快照获取分类和附件关系，Zotero 关闭时也可用。快照用完即清理。只有 storage 文件夹时，仍能从本地 PDF 提取图片。读取分类失败会保留上次成功同步的分类。
 - 也可以选「本机连接」，打开 Zotero 并在高级设置中允许本机应用访问。此模式同步个人库分类和本机已下载的 PDF，第一次导入时读取基本题录。
-- EndNote 请选择文献库旁的 .Data 或 .Data/PDF 目录。仅链接在其他位置的附件，直接拖入并取消勾选复制。无需打开 EndNote。
+- EndNote 请选择文献库旁的 .Data 或 .Data/PDF 目录。macOS 也可以选择只含一个 .Data 目录的 .enlp 文献库包。仅链接在其他位置的附件，直接拖入并取消勾选复制。无需打开 EndNote。
 - 点击「同步」。新文件自动提图，已有文献只更新分类归属。来源管理器中的笔记、批注、题录修改和删除不会覆盖 SciPlot 记录。原路径被替换后，如需处理新版，请主动拖入。同步不复制外部 PDF，也不回写原文献库。
 - 「导入结果」可查看新增、合并、跳过、失败以及待核对的项目。点击失败项重试。批次意外终止后可以从顶部继续。同步某个来源失败不影响其他来源。可导出本地报告，报告可能含文件路径，请勿公开。
 
@@ -53,7 +65,7 @@ Zotero、EndNote 连接和 Crossref 联网补全按图库分别保存。切回�
 
 「设置 → 软件更新」显示本机版本、上次成功检查时间和自动检查开关，无需先选择图库。默认启动后在后台检查，成功后 24 小时内不会再次自动联网。保持运行时也会定期检查。访问失败时会静默延后重试。「检查更新」可以随时手动查询，含之前跳过的版本。
 
-有新版时，顶部出现「查看更新」。打开后可以查看版本号、安装包大小、更新内容和发布页。选择「稍后提醒」会推迟 24 小时。「跳过此版本」只跳过当前版本，发布更高版本后仍会提醒。「下载更新」使用系统浏览器下载 Windows 安装包。请先保存工作并退出程序，再运行安装包完成升级，已有图库和设置保留。
+有新版时，顶部出现「查看更新」。打开后可以查看版本号、安装包大小、更新内容和发布页。选择「稍后提醒」会推迟 24 小时。「跳过此版本」只跳过当前版本，发布更高版本后仍会提醒。「下载更新」使用浏览器打开匹配当前系统、处理器和安装格式的文件。先保存工作并退出程序，再运行安装包或把便携包解压到新目录。已有图库和设置保留。
 
 程序优先读取 GitHub Pages 的桌面版清单，清单不可用或格式异常时改查 [SciPlot 的 GitHub Releases](https://github.com/PASTA547/SciPlot/releases)。检查不上传本地路径、PDF、图片或个人记录。程序不会自动下载、运行安装包或强制退出。要完全离线使用，请关闭自动检查和联网补全。
 
@@ -69,4 +81,4 @@ Zotero、EndNote 连接和 Crossref 联网补全按图库分别保存。切回�
 
 退出后复制整个图库，包括根目录的 zotero.json 分类索引和 duplicates.json 合并关系。papers 按文献保存清单和提取的图片，records 保存个人记录，jobs 保存最近的任务和报告，originals 只保存用户选择复制的 PDF。引用的外部 PDF 需要单独备份。可在设置中单独导出个人记录，导出不含论文或图片。
 
-升级前关闭程序并备份图库。卸载「SciPlot Desktop」只移除应用程序和它的快捷方式。图库保留，应用偏好保存在 Windows 用户目录的 AppData/Roaming/SciPlot Desktop 中。恢复时从「选择图库」打开备份目录。
+升级前关闭程序并备份图库。卸载「SciPlot Desktop」只移除应用程序和它的快捷方式。图库保留，应用偏好保存在系统配置目录的 SciPlot Desktop 文件夹中。Windows 为 `%APPDATA%`，macOS 为 `~/Library/Application Support`，Linux 为 `$XDG_CONFIG_HOME`（通常是 `~/.config`）。跨电脑恢复时从「选择图库」打开备份目录，外部 PDF 路径有变化时重新连接来源。

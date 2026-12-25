@@ -1,8 +1,22 @@
-# SciPlot Desktop v1.0 (`1.0.0`) for Windows
+# SciPlot Desktop v1.0 (`1.0.0`)
 
 [中文说明](DESKTOP.zh-CN.md)
 
-Run SciPlot-Desktop-Setup-x64.exe as your normal user. Open **SciPlot Desktop** from the desktop or Start menu. It has its own application folder and profile. Python, Node, and a database server are unnecessary.
+## Installation
+
+Choose a build for your system and processor. The original v1.0 release includes the Windows installer. For native test builds use the artifacts from a successful **SciPlot native desktop** run or build from source. After installation the app runs locally without Python or Node.js.
+
+| System | Package | Steps |
+| --- | --- | --- |
+| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | Run it as your usual user, then open SciPlot Desktop from Start. |
+| Mac with Apple silicon | `SciPlot-Desktop-mac-arm64.dmg` | Open the disk image and drag SciPlot Desktop to Applications. |
+| Intel Mac | `SciPlot-Desktop-mac-x64.dmg` | Use the same steps with the Intel build. |
+| Ubuntu / Debian | `SciPlot-Desktop-linux-x64.deb` or `-arm64.deb` | From the download folder run `sudo apt install ./SciPlot-Desktop-linux-x64.deb` with the matching file name. Open SciPlot Desktop from the app menu. |
+| Other compatible Linux desktops | `SciPlot-Desktop-linux-x64.tar.gz` or `-arm64.tar.gz` | Extract into a new writable directory and run `./sciplot-desktop/sciplot-desktop` as a regular user. |
+
+On Mac, check **About This Mac** for the chip. Test builds use a local signature and are not notarized. macOS may block them. Use a trusted build or build from reviewed source. Close the window to keep SciPlot in the Dock, or press ⌘Q to quit. Use ⌘K to search and ⌘W to close a paper tab.
+
+On Linux, `uname -m` reports `x86_64` for x64 and `aarch64` for ARM64. The target is a modern glibc desktop with GTK 3, starting with Ubuntu 22.04. Portable builds need Chromium sandbox support. If user namespaces are restricted, use the installed package on a supported distribution.
 
 ## Choose a library
 
@@ -22,7 +36,7 @@ SciPlot remembers Zotero and EndNote connections and the Crossref lookup setting
 Drop one or more PDFs or click **Import PDFs**. Leave **Copy PDFs into the library** checked to retain a local copy. Clear it to reference the existing files. Documents with identical contents share one set of images and keep their sources. Matching titles or DOIs alone do not merge documents.
 
 - **Zotero** can use a selected storage folder. SciPlot reads collection membership from a disposable, read-only snapshot of the adjacent zotero.sqlite, even when Zotero is closed. If the snapshot is unavailable, PDF import still works and previous collections are retained. The alternative Local API mode requires a running Zotero instance with local application access enabled. It reads personal library collections and locally available PDFs, with basic metadata on first import.
-- **EndNote** supports the managed .Data or .Data/PDF directory. Import externally linked files directly with copying turned off.
+- **EndNote** supports the managed .Data or .Data/PDF directory. On macOS you can also select a .enlp package with one managed .Data folder. Import externally linked files directly with copying turned off.
 - Click **Sync** to import new PDFs and update collection membership for known attachments. SciPlot leaves external files in place. Your notes, annotations and metadata edits remain independent. Changes or deletions in the source never remove saved figures. To process a replacement PDF at the same path, import it directly.
 
 Use Results to see additions, merged sources, skipped files and errors. Retry a failed import, resume an interrupted batch, or open the review list. Reports can contain private paths. Keep them local.
@@ -55,7 +69,7 @@ Use **−**, **+** or Ctrl and the mouse wheel to zoom. Zoom out to see more pag
 
 Settings → Software updates shows your version, last successful check, and a switch for automatic checks. This works even before you select a library. SciPlot checks in the background at launch and periodically while open. Successful checks are cached for 24 hours. Network failures are retried later without interrupting your work. Check for updates works even when automatic checks are off or a version has been skipped.
 
-Select View update in the top bar to read the changes. Remind me later postpones the notice for 24 hours. Skip this version applies only to this release. Download update opens the Windows installer link in your system browser. Save your work and quit SciPlot Desktop before running the installer. Your library and settings stay in place.
+Select View update in the top bar to read the changes. Remind me later postpones the notice for 24 hours. Skip this version applies only to this release. Download update opens the matching OS, CPU and package format in your system browser. Quit SciPlot before replacing the app or unpacking an update to a new folder. Your library and settings stay in place.
 
 SciPlot checks the desktop manifest on GitHub Pages first. If it is unavailable or invalid, SciPlot checks [GitHub Releases](https://github.com/PASTA547/SciPlot/releases). Checks never upload your paths, PDFs, figures or records. SciPlot never automatically downloads or runs installers or forces a restart. Turn off automatic checks and online metadata for offline use.
 
@@ -69,4 +83,4 @@ Translation is off by default. In the Chinese interface, enable 中文翻译 to 
 
 ## Backup, upgrade and uninstall
 
-Quit and copy the entire library folder, including papers, records, jobs, originals, zotero.json and duplicates.json. Back up externally linked PDFs separately. An exported records file contains no PDFs or images. Close the app before upgrades. Uninstalling SciPlot Desktop retains libraries and preferences. Reopen a backup via Choose library. Application settings live in AppData/Roaming/SciPlot Desktop.
+Quit and copy the entire library folder, including papers, records, jobs, originals, zotero.json and duplicates.json. Back up externally linked PDFs separately. An exported records file contains no PDFs or images. Close the app before upgrades. Uninstalling SciPlot Desktop retains libraries and preferences. Reopen a backup via Choose library. Preferences are in the SciPlot Desktop folder under `%APPDATA%` on Windows, `~/Library/Application Support` on macOS, or `$XDG_CONFIG_HOME` (normally `~/.config`) on Linux. When moving a library between computers, select it again and reconnect any external PDF sources whose paths changed.

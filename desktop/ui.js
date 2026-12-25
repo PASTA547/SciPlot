@@ -48,8 +48,18 @@
   }
   const DENSITY_KEY = "sciplot.density.v1";
   const DENSITIES = [
-    ["compact", "紧凑视图", "Compact grid", "M3 4h4v4H3zM10 4h4v4h-4zM17 4h4v4h-4zM3 11h4v4H3zM10 11h4v4h-4zM17 11h4v4h-4zM3 18h4v2H3zM10 18h4v2h-4zM17 18h4v2h-4z"],
-    ["comfortable", "标准视图", "Comfortable grid", "M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8z"],
+    [
+      "compact",
+      "紧凑视图",
+      "Compact grid",
+      "M3 4h4v4H3zM10 4h4v4h-4zM17 4h4v4h-4zM3 11h4v4H3zM10 11h4v4h-4zM17 11h4v4h-4zM3 18h4v2H3zM10 18h4v2h-4zM17 18h4v2h-4z",
+    ],
+    [
+      "comfortable",
+      "标准视图",
+      "Comfortable grid",
+      "M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8z",
+    ],
     ["large", "大图视图", "Large cards", "M3 4h18v7H3zM3 13h18v7H3z"],
   ];
   let density = "comfortable";
@@ -81,7 +91,9 @@
         b.append(svgIcon(d, 15));
         b.onclick = () => {
           density = id;
-          try { localStorage.setItem(DENSITY_KEY, density); } catch {}
+          try {
+            localStorage.setItem(DENSITY_KEY, density);
+          } catch {}
           applyDensity();
         };
         densityGroup.append(b);
@@ -97,7 +109,8 @@
       toTopBtn.onclick = () =>
         window.scrollTo({
           top: 0,
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
             ? "auto"
             : "smooth",
         });
@@ -371,7 +384,11 @@
     const ready = !!state.ready;
     for (const id of ["count", "import", "sync", "results"])
       $(id).hidden = !ready;
-    setIconLabel($("import"), "M12 5v14M5 12h14", tr("导入 PDF", "Import PDFs"));
+    setIconLabel(
+      $("import"),
+      "M12 5v14M5 12h14",
+      tr("导入 PDF", "Import PDFs"),
+    );
     DesktopFolders.paint();
     setIconLabel(
       $("sync"),
@@ -401,8 +418,9 @@
       toTopBtn.setAttribute("aria-label", toTopBtn.title);
     }
     const q = $("query");
-    if (q && q.placeholder && !q.placeholder.includes("Ctrl+K"))
-      q.placeholder += "  (Ctrl+K)";
+    const shortcut = window.desktop.platform === "darwin" ? "⌘K" : "Ctrl+K";
+    if (q && q.placeholder && !q.placeholder.includes(shortcut))
+      q.placeholder += "  (" + shortcut + ")";
     $("drop").textContent = tr("松开以导入 PDF", "Release to import PDFs");
     for (const e of document.querySelectorAll(".desk-meta")) {
       const p = lookup.get(e.dataset.paper);
@@ -569,7 +587,7 @@
     d.append(
       build,
       note(
-        [r.date, "Windows x64", (r.size / 1048576).toFixed(1) + " MB"]
+        [r.date, updateInfo.platform, (r.size / 1048576).toFixed(1) + " MB"]
           .filter(Boolean)
           .join("  ·  "),
       ),
@@ -590,10 +608,15 @@
       if (action === "release") return;
       if (action === "download") {
         const hint = d.querySelector(".download-hint");
-        hint.textContent = tr(
-          "已交给浏览器下载。请先保存工作、退出 SciPlot Desktop，再运行下载的安装包。",
-          "Download opened in your browser. Save your work, quit SciPlot Desktop, then run the installer.",
-        );
+        hint.textContent = updateInfo.portable
+          ? tr(
+              "已交给浏览器下载。退出 SciPlot 后将压缩包解压到新目录，启动新版并选择原图库。",
+              "Download opened in your browser. Quit SciPlot, extract the archive into a new folder and open your existing library.",
+            )
+          : tr(
+              "已交给浏览器下载。请先保存工作、退出 SciPlot Desktop，再运行下载的安装包。",
+              "Download opened in your browser. Save your work, quit SciPlot Desktop, then run the installer.",
+            );
         hint.setAttribute("role", "status");
         return;
       }
@@ -732,8 +755,8 @@
       status = info.latest
         ? tr("已是最新桌面版。", "You're up to date.")
         : tr(
-            "GitHub 暂无正式的 Windows 安装包。",
-            "No stable Windows installer has been published yet.",
+            "GitHub 暂无适用于当前系统和处理器的正式安装包。",
+            "No stable package is available for this system and processor yet.",
           );
     const text = note(status);
     text.setAttribute("role", "status");
@@ -846,7 +869,9 @@
       r.append(
         btn(
           k === "EndNote"
-            ? tr("选择 .Data / PDF", "Choose .Data / PDF")
+            ? window.desktop.platform === "darwin"
+              ? tr("选择 .enlp / .Data / PDF", "Choose .enlp / .Data / PDF")
+              : tr("选择 .Data / PDF", "Choose .Data / PDF")
             : tr("选择 storage", "Choose storage"),
           change(k, "directory"),
         ),

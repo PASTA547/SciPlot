@@ -1,0 +1,101 @@
+name: SciPlot native desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/macos-linux]
+  pull_request:
+    paths:
+      - "desktop/**"
+      - "packaging/**"
+      - "tests/**"
+      - "*.py"
+      - "*.js"
+      - "*.css"
+      - "desktop.html"
+      - "package*.json"
+      - ".github/workflows/desktop-native.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, target: darwin-arm64 }
+          - { os: macos-15-intel, target: darwin-x64 }
+          - { os: ubuntu-22.04, target: linux-x64 }
+          - { os: ubuntu-22.04-arm, target: linux-arm64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: packaging/requirements.txt
+      - name: Linux desktop libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth fonts-noto-cjk libgtk-3-0 libnotify4 libnss3 libxss1 libxtst6 libgbm1 libasound2 libx11-xcb1 libxkbcommon0 libsecret-1-0 libatk-bridge2.0-0
+      - name: Install build dependencies
+        run: |
+          node -e "require('node:assert/strict').equal(process.platform+'-'+process.arch, '${{ matrix.target }}')"
+          python -m venv .venv
+          .venv/bin/python -m pip install -r packaging/requirements.txt
+          npm ci
+          node -e "require('electron')"
+      - uses: actions/cache@v4
+        with:
+          path: .build/models
+          key: offline-models-${{ hashFiles('packaging/models.py') }}
+      - name: Verify bundled model data and test
+        run: |
+          .venv/bin/python packaging/models.py --download
+          .venv/bin/python -m pytest -q tests
+          npm test
+      - name: Build native packages
+        run: npm run build
+      - name: Test packaged application and offline worker
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            xvfb-run -a -s "-screen 0 1920x1080x24" npm run test:desktop
+          else
+            npm run test:desktop
+          fi
+      - name: Collect test logs on failure
+        if: failure()
+        run: |
+          for f in .build/workflow.log .build/qa/ui.log .build/qa/reader/reader.log .build/update-test/ui.log; do
+            if test -f "$f"; then tail -60 "$f"; fi
+          done
+      - name: Save verified packages without publishing a release
+        uses: actions/upload-artifact@v4
+        with:
+          name: SciPlot-${{ matrix.target }}
+          path: |
+            dist/SciPlot-Desktop-*.dmg
+            dist/SciPlot-Desktop-*.deb
+            dist/SciPlot-Desktop-*.tar.gz
+            dist/SciPlot-Desktop-*.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

@@ -10,6 +10,7 @@ const {
   BrowserWindow,
   dialog,
   ipcMain,
+  Menu,
   net,
   nativeTheme,
   protocol,
@@ -18,6 +19,7 @@ const {
 } = require("electron");
 const HOME = path.dirname(__dirname);
 const name = "SciPlot Desktop";
+const mac = process.platform === "darwin";
 const { organize } = require("./organize.cjs");
 const config = require("./config.cjs");
 const models = app.isPackaged
@@ -42,7 +44,9 @@ function offlineTools() {
   };
 }
 app.setName(name);
-app.setAppUserModelId("org.sciplot.desktop.windows");
+if (process.platform === "win32")
+  app.setAppUserModelId("org.sciplot.desktop.windows");
+if (process.platform === "linux") app.setDesktopName("sciplot-desktop.desktop");
 const userData = path.join(app.getPath("appData"), name);
 app.setPath("userData", userData);
 const configFile = path.join(userData, "desktop.json");
@@ -155,12 +159,17 @@ function resolveEntry(p) {
     (a, b) => Number(b.kind === "SciPlot") - Number(a.kind === "SciPlot"),
   )) {
     const file = sourcePath(s);
-    if (
-      path.isAbsolute(file) &&
-      /\.pdf$/i.test(file) &&
-      fs.statSync(file, { throwIfNoEntry: false })?.isFile()
-    )
+    if (path.isAbsolute(file) && /\.pdf$/i.test(file) && readableFile(file))
       return s;
+  }
+}
+function readableFile(file) {
+  // A disconnected volume or a denied folder must not hide the cached figures.
+  try {
+    fs.accessSync(file, fs.constants.R_OK);
+    return fs.statSync(file).isFile();
+  } catch {
+    return false;
   }
 }
 function resolvePdf(p) {
@@ -314,6 +323,12 @@ const pdfPick = (multi) =>
     filters: [{ name: "PDF", extensions: ["pdf"] }],
   });
 function chooseSource(dir, kind) {
+  if (kind === "EndNote" && /\.enlp$/i.test(dir)) {
+    const matches = fs
+      .readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && /\.data$/i.test(entry.name));
+    if (matches.length === 1) dir = path.join(dir, matches[0].name);
+  }
   const options =
     kind === "Zotero" ? [path.join(dir, "storage")] : [path.join(dir, "PDF")];
   const folder = options.find((x) => fs.existsSync(x)) || dir;
@@ -351,7 +366,12 @@ async function configure({ field, mode }) {
     else if (field === "Zotero" && mode === "api") next.sources.Zotero = "api";
     else {
       const [dir] = await choose(
-        field === "EndNote" ? "EndNote · .Data / PDF" : "Zotero · storage",
+        field === "EndNote"
+          ? mac
+            ? "EndNote · .enlp / .Data / PDF"
+            : "EndNote · .Data / PDF"
+          : "Zotero · storage",
+        mac ? { properties: ["openDirectory", "treatPackageAsDirectory"] } : {},
       );
       if (!dir) return;
       next.sources[field] = chooseSource(dir, field);
@@ -552,7 +572,14 @@ function createWindow() {
     minHeight: 650,
     show: false,
     backgroundColor: dark ? "#131417" : "#f8f9fa",
-    icon: path.join(HOME, "SciPlot.ico"),
+    icon: mac
+      ? undefined
+      : path.join(
+          HOME,
+          process.platform === "linux" && app.isPackaged
+            ? "SciPlot.png"
+            : "SciPlot.ico",
+        ),
     autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true,
@@ -563,7 +590,7 @@ function createWindow() {
       webSecurity: true,
     },
   });
-  win.removeMenu();
+  if (!mac) win.removeMenu();
   const wc = win.webContents;
   wc.setWindowOpenHandler(() => ({ action: "deny" }));
   wc.on("will-navigate", (e) => e.preventDefault());
@@ -612,6 +639,7 @@ function createWindow() {
       });
       if (reply !== 1) return e.preventDefault();
       worker.kill();
+      if (mac) app.once("window-all-closed", () => app.quit());
     }
     saveWindow();
   });
@@ -636,12 +664,14 @@ protocol.registerSchemesAsPrivileged([
 ]);
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  app.on("second-instance", () => {
-    if (win) {
-      if (win.isMinimized()) win.restore();
-      win.focus();
-    }
-  });
+  const activate = () => {
+    if (!win) return;
+    if (win.isDestroyed()) return createWindow();
+    if (win.isMinimized()) win.restore();
+    win.show();
+    win.focus();
+  };
+  app.on("second-instance", activate);
   app.whenReady().then(() => {
     protocol.handle("sci", async (req) => {
       try {
@@ -659,11 +689,24 @@ else {
     try {
       loadPreferences();
       nativeTheme.themeSource = settings.theme ?? "system";
+      if (mac) {
+        Menu.setApplicationMenu(
+          Menu.buildFromTemplate([
+            { role: "appMenu" },
+            { role: "editMenu" },
+            { role: "viewMenu", submenu: [{ role: "togglefullscreen" }] },
+            { role: "windowMenu" },
+          ]),
+        );
+        app.on("activate", activate);
+      }
       createWindow();
     } catch (error) {
       dialog.showErrorBox(name, msg(error));
       app.quit();
     }
   });
-  app.on("window-all-closed", () => app.quit());
+  app.on("window-all-closed", () => {
+    if (!mac) app.quit();
+  });
 }

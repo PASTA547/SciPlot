@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import pymupdf as pdf
 import desktop_engine as d
-from desktop_collections import storage_snapshot, snapshot
+from desktop_collections import storage_snapshot, snapshot, attachment_key
 from test_desktop import sample, job, docs
 
 
@@ -141,6 +141,12 @@ def test_folder_sync_refreshes_membership_for_known_pdfs(tmp_path):
         (storage/"REMOVED"/"removed.pdf").unlink()
         assert "warning" in d.execute(r,sync)["organization"]
     assert d.load(r/"zotero.json")==tree and len(docs(r))==1
+
+
+def test_portable_zotero_attachment_keys():
+    for path in [r"C:\文献\storage\ZTEST\图.pdf", "/Users/me/storage/ZTEST/图.pdf",
+                 "/home/me/Zotero/storage/ZTEST/图.pdf"]:
+        assert attachment_key({"kind":"Zotero", "sid":"Zotero:"+path, "path":path}) == "ZTEST"
 
 
 def test_membership_cycle():

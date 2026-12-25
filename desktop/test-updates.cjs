@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
   createUpdater,
+  targetFor,
   compare,
   newest,
   request,
@@ -33,7 +34,7 @@ function release(tag = "desktop-v0.6.2") {
     ],
   };
 }
-test("select only official, stable Windows installers in numeric order", () => {
+test("select only official, stable native installers in numeric order", () => {
   const future = release("desktop-v5.0.0");
   const invalid = [
     { ...future, draft: true },
@@ -65,12 +66,67 @@ test("select only official, stable Windows installers in numeric order", () => {
   assert.equal(compare("1.0.2", "1.0.2"), 0);
 });
 const manifest = {
+  asset: INSTALLER,
   tag: "desktop-v0.6.2",
   version: "0.6.2",
   date: "2026-12-26",
   size: 12345,
   notes: { zh: [" 图件 "], en: ["  Figures "] },
 };
+test("each OS, processor and Linux format sees only its own verified download", async () => {
+  const builds = [
+    targetFor("win32", "x64"),
+    ...["darwin", "linux"].flatMap((os) =>
+      ["x64", "arm64"].map((arch) => targetFor(os, arch)),
+    ),
+    ...["x64", "arm64"].map((arch) => targetFor("linux", arch, true)),
+  ];
+  assert.equal(new Set(builds.map((b) => b.feed)).size, 7);
+  assert.equal(new Set(builds.map((b) => b.file)).size, 7);
+  assert.equal(targetFor("linux", "ia32"), null);
+  assert.equal(
+    await request(() => assert.fail("unsupported target"), null),
+    null,
+  );
+  const { asset, ...legacy } = manifest;
+  for (const build of builds) {
+    const row = release();
+    row.assets = builds.map(({ file }) => ({
+      name: file,
+      state: "uploaded",
+      size: 12345,
+      browser_download_url:
+        link(row.tag_name, false).replace("/tag/", "/download/") + "/" + file,
+    }));
+    assert.equal(newest([row], build).version, manifest.version);
+    row.assets = row.assets.filter((a) => a.name !== build.file);
+    assert.equal(newest([row], build), null);
+    assert.equal(
+      parseStatic({ ...manifest, asset: build.file }, build).version,
+      manifest.version,
+    );
+    if (build.file.endsWith(".exe"))
+      assert.equal(parseStatic(legacy, build).version, manifest.version);
+    else assert.throws(() => parseStatic(legacy, build));
+    assert.throws(() =>
+      parseStatic({ ...manifest, asset: row.assets[0].name }, build),
+    );
+    assert.ok(link(row.tag_name, true, build).endsWith("/" + build.file));
+  }
+});
+test("switching package formats invalidates a stale update while preserving opt-out", async () => {
+  const u = createUpdater({
+    current: "0.9.0",
+    initial: {
+      enabled: false,
+      asset: "different",
+      latest: { ...manifest, version: "1.9.0", tag: "v1.9.0" },
+    },
+  });
+  const state = await u.dispatch({ action: "status" });
+  assert.equal(state.enabled, false);
+  assert.equal(state.latest, null);
+});
 test("valid Pages feed needs one request and no Releases API call", async () => {
   const calls = [];
   const releaseInfo = await request(async (url, options) => {

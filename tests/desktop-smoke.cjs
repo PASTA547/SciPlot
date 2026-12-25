@@ -13,6 +13,7 @@ fs.writeFileSync(
   JSON.stringify({ enabled: false }),
 );
 const root = process.env.SCIPLOT_TEST_LIBRARY;
+let didReopen = false;
 const outDir = process.env.SCIPLOT_TEST_OUT || profile;
 const log = (...a) =>
   fs.appendFileSync(path.join(outDir, "ui.log"), a.join(" ") + "\n");
@@ -64,6 +65,7 @@ app.on("browser-window-created", (_, w) => {
     };
     try {
       log("started", await js("typeof desktop"), await js("typeof gallery"));
+      assert.equal(await js("window.desktop.platform"), process.platform);
       await wait(
         root
           ? "document.querySelector('article img')?.naturalWidth"
@@ -133,6 +135,12 @@ app.on("browser-window-created", (_, w) => {
           "document.querySelector('.desk-dialog').close();document.querySelector('button[lang=en]')?.click()",
         );
         await js("document.querySelector('button[lang=zh]')?.click()");
+      }
+      if (process.platform === "darwin" && !didReopen) {
+        didReopen = true;
+        w.once("closed", () => setImmediate(() => app.emit("activate")));
+        w.close();
+        return;
       }
       log("PASS");
       clearTimeout(timer);

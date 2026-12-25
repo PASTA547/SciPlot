@@ -35,7 +35,7 @@ function organize(list, aliases, taxonomy) {
       p.zotero = true;
       const key = s.sid.startsWith("zotero:")
         ? s.sid.split(":").at(-1)
-        : path.basename(path.dirname(s.path));
+        : path.win32.basename(path.win32.dirname(s.path));
       for (const id of taxonomy.members?.[key.toUpperCase()] || [])
         if (Object.hasOwn(taxonomy.nodes || {}, id)) membership.add(id);
     }

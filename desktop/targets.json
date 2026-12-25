@@ -1,0 +1,24 @@
+{
+  "win32-x64": {
+    "name": "Windows x64",
+    "installer": "SciPlot-Desktop-Setup-x64.exe"
+  },
+  "darwin-arm64": {
+    "name": "macOS · Apple Silicon",
+    "installer": "SciPlot-Desktop-mac-arm64.dmg"
+  },
+  "darwin-x64": {
+    "name": "macOS · Intel",
+    "installer": "SciPlot-Desktop-mac-x64.dmg"
+  },
+  "linux-x64": {
+    "name": "Linux x64",
+    "installer": "SciPlot-Desktop-linux-x64.deb",
+    "portable": "SciPlot-Desktop-linux-x64.tar.gz"
+  },
+  "linux-arm64": {
+    "name": "Linux ARM64",
+    "installer": "SciPlot-Desktop-linux-arm64.deb",
+    "portable": "SciPlot-Desktop-linux-arm64.tar.gz"
+  }
+}
