@@ -1,7 +1,6 @@
 // Each image is identified by its path inside the selected collection.
 (() => {
   "use strict";
-  const {tr}=SciLanguage;
   const formats=/\.(png|jpe?g|webp|gif|avif|bmp|svg)$/i;
   const urls=[];
   const node=(tag,text="")=>{
@@ -49,6 +48,7 @@
         section.dataset.journal=info.journal.replace(/ · [0-9]{4}$/, "");
         section.dataset.firstAuthor=info.firstAuthor;
         section.dataset.corresponding=info.corresponding;
+        section.dataset.authors=(info.authors||[]).join("; ");
         const credit=node("small",info.journal+" · ");
         const link=node("a",info.doi),license=node("a","CC BY 4.0 ↗");
         link.className="paper-doi";
@@ -60,11 +60,9 @@
       }
       const option=new Option("",id);
       select.add(option);
-      section.localize=()=>{
-        title.textContent=demo?items[0].paper.title:dir;
-        option.textContent=id+" · "+title.textContent;
-      };
-      section.localize();
+      title.textContent=demo?items[0].paper.title:dir;
+      if(demo&&items[0].paper.titleZh)section.dataset.titleZh=items[0].paper.titleZh;
+      option.textContent=id+" · "+title.textContent;
       header.append(node("b",id),meta,node("span"));
       for(const entry of items){
         const a=node("article"),link=node("a"),img=node("img"),row=node("div");
@@ -80,8 +78,8 @@
           const summary=node("div");
           summary.className="example-title";
           a.dataset.source="https://doi.org/"+entry.paper.doi;
-          a.localize=()=>{ summary.textContent=tr(...entry.caption); };
-          a.localize();
+          a.dataset.titleZh=a.dataset.captionZh=entry.caption[0];
+          summary.textContent=entry.caption[1];
           a.append(summary);
         }
         a.append(node("footer"));

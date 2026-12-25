@@ -72,7 +72,7 @@
   function open(link) {
     const section = link.closest("section");
     const pid = link.dataset.pid || section?.id;
-    const title = link.dataset.paper || section?.querySelector("h2")?.textContent.trim() || "PDF";
+    const title = link.dataset.paper || section?.querySelector("h2 .paper-title-en")?.textContent || section?.querySelector("h2")?.textContent.trim() || "PDF";
     const page = new URLSearchParams(link.hash.slice(1)).get("page");
     const label = [pid, title, page && "p. " + page].filter(Boolean).join(" · ");
     const node = make("div", "pdf-tab");

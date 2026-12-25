@@ -2,6 +2,34 @@
 
 All notable changes to **SciPlot** are documented in this file.
 
+## v0.4.0
+
+### English
+
+#### Added
+- **Author & journal collections (`collection.js`):** Click any first/corresponding author or journal name under a paper title to view all matching papers in one collection (including coauthored papers listed in `authors`, skipping hidden papers), with a **Back to results** button that restores your previous search and filter state.
+- **Optional Chinese paper & caption translations (`translate_captions.py` / `offline.js`):** Added a **中文翻译** toggle in the Chinese UI (off by default, remembered per browser) that renders bilingual paper titles (Chinese above English), Chinese figure titles and captions on cards, and side-by-side bilingual comparisons in the preview lightbox. Supports manual `title_zh` / `title_en` / `caption_zh` fields in `catalog.json` as well as optional bulk offline translation via `translate_captions.py` with a local Argos `en-zh` model (`titles-zh.json` / `captions-zh.json`).
+- **Automatic update notifications (`updates.js` / `version.json`):** Quietly checks the static `version.json` hosted on GitHub Pages (`connect-src https://pasta547.github.io`, anonymous GET sending zero local data, cached 6 hours, silent offline). When a newer version is available, displays a clean top-bar update pill that opens release highlights, a one-click copyable update prompt, a GitHub Release link, and a **Skip this version** option.
+
+#### Changed
+- **Refreshed Google Research-inspired UI:** Redesigned the light and dark interfaces around the classic 4-color Google palette of the SciPlot logo — featuring a clean neutral canvas, 3px 4-color top accent bar, unified pill search bar and controls, semantic color roles (blue primary actions, gold favorites, green translation toggle, red destructive hover), and refined card/modal/sidebar hierarchy — while keeping figure pixels and extracted color palettes completely untouched.
+- **Cleaner header toolbar:** Removed the redundant CSV download links from the top bar.
+
+---
+
+### 简体中文
+
+#### 新增功能
+- **作者与期刊合集（`collection.js`）：** 点击论文标题下方的作者姓名或期刊名，即可进入对应合集查看相关文献（自动涵盖 `authors` 字段中的合著论文并跳过已隐藏文献），点击「返回原列表」一键恢复此前检索与筛选状态。
+- **可选中英双语标题与图注翻译（`translate_captions.py` / `offline.js`）：** 中文界面新增默认关闭的 **中文翻译** 开关（本机浏览器记忆状态），开启后展示中英双语论文标题、中文图卡标题与图注，并在大图预览中提供中英对照。支持在 `catalog.json` 中手动填写 `title_zh` / `title_en` / `caption_zh`，也提供 `translate_captions.py` 配合本地 Argos 英译中模型批量离线翻译（缓存至 `titles-zh.json` / `captions-zh.json`）。
+- **自动检测更新提示（`updates.js` / `version.json`）：** 联网时匿名读取 GitHub Pages 静态 `version.json`（CSP 仅额外放行 `connect-src https://pasta547.github.io`，不发送任何本机资料，缓存 6 小时，离线完全静默）；发现新版本时在顶栏显示轻量更新提示，点击可查看本次更新亮点、一键复制更新指令、跳转发布页或忽略当前版本。
+
+#### 界面与体验更新
+- **全新 UI 视觉升级：** 围绕 SciPlot 标志的经典谷歌四色重构浅色与深色界面，采用干净克制的科研中灰画布、页面顶部 3px 四色细线（随下滑移出）、胶囊检索框、语义化控件配色（蓝主操作、金收藏、绿翻译开关、红重置悬停）及优化后的卡片与弹窗层级，同时严格保持图件与取色板原始色彩不变。
+- **精简顶栏操作：** 移除顶栏冗余的清单下载链接，界面更清爽聚焦。
+
+---
+
 ## v0.3.0
 
 ### English

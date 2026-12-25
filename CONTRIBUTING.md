@@ -21,7 +21,9 @@ Thank you for your interest in improving **SciPlot**! SciPlot is intentionally l
 | `palette.js` & `palette.css` | Offline color palette extraction, area selection, HEX/RGB copy, and saved palette collection. |
 | `theme.js` & `theme.css` | System/Light/Dark appearance switcher and full-screen controls. |
 | `pdf-tabs.js` | Multi-tab in-app PDF reader keeping the gallery and figure dialog alive underneath. |
-| `tests/` | Automated Python extractor tests (`test_sciplot.py`) and Node.js tests (`topics.cjs`, `palette.cjs`). |
+| `updates.js` & `version.json` | Quiet anonymous update check against static GitHub Pages `version.json` with top-bar notice and highlights dialog. |
+| `translate_captions.py` | Optional offline English-to-Chinese bulk translator for local paper titles and figure captions. |
+| `tests/` | Automated Python extractor tests (`test_sciplot.py`) and Node.js tests (`topics.cjs`, `palette.cjs`, `updates.cjs`). |
 
 ---
 
@@ -45,9 +47,10 @@ SciPlot has two lightweight, zero-extra-framework test suites. Run both from the
 # 1. Python PDF extractor & HTML builder tests (inside your .venv with PyMuPDF installed)
 python -m unittest discover -s tests -v
 
-# 2. Node.js topic matching, example metadata, CREDITS.md & palette tests (Node 18+)
+# 2. Node.js topic matching, example metadata, CREDITS.md, palette & update tests (Node 18+)
 node tests/topics.cjs
 node tests/palette.cjs
+node tests/updates.cjs
 ```
 
 ### Manual Verification Checklist · 手动检查清单
@@ -58,7 +61,7 @@ Before submitting UI or storage changes, also verify in an isolated test gallery
 - [ ] Lightbox keyboard navigation (`←`, `→`, `+`, `-`, `0`, `Esc`), zoom/pan, and collapsible paper sections work as expected.
 - [ ] Topic creation, manual overrides, and automatic reset behave consistently.
 - [ ] **Export records** and **Import records** preserve compatibility with existing `version: 1` backups and stable figure/paper IDs (`pdf:<sha256>:<id>`, `demo:...`, `path:...`).
-- [ ] Strict offline CSP (`default-src 'none'`) remains intact with zero external network requests.
+- [ ] Strict CSP (`default-src 'none'` with read-only `connect-src https://pasta547.github.io` for static `version.json`) remains intact with zero user-data exfiltration.
 
 ---
 

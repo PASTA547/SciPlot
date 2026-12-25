@@ -1,8 +1,12 @@
 (() => {
   "use strict";
   const key = "sciplot.language.v1";
+  const translationKey="sciplot.translateText.v1";
+  let translate=false;
+  const translations=()=>lang==="zh"&&translate;
   let lang = /^zh/i.test(navigator.language) ? "zh" : "en";
   try {
+    translate=localStorage.getItem(translationKey)==="1";
     const saved = localStorage.getItem(key);
     if (saved === "zh" || saved === "en") lang = saved;
   } catch {}
@@ -27,6 +31,17 @@
   const english = s => terms.get(s) || s;
   const term = s => tr(s,english(s));
   function mount(host, refresh) {
+    const toggle=document.createElement("button");
+    toggle.type="button";
+    toggle.id="translateText";
+    toggle.setAttribute("role","switch");
+    toggle.textContent="中文翻译";
+    toggle.onclick=()=>{
+      translate=!translate;
+      try{localStorage.setItem(translationKey,translate?"1":"0");}catch{}
+      paint();
+      refresh();
+    };
     const group = document.createElement("div");
     group.className = "sci-language";
     group.setAttribute("role","group");
@@ -48,12 +63,14 @@
     }
     function paint() {
       document.documentElement.lang = tr("zh-CN","en");
+      toggle.hidden=lang!=="zh";
+      toggle.setAttribute("aria-checked",String(translations()));
       group.setAttribute("aria-label",tr("界面语言","Language"));
       for (const b of group.children) b.setAttribute("aria-pressed",String(b.lang === lang));
     }
     paint();
-    host.append(group);
+    host.append(toggle,group);
   }
   document.documentElement.lang = tr("zh-CN","en");
-  window.SciLanguage = {tr,term,english,canonical,mount};
+  window.SciLanguage = {tr,term,english,canonical,mount,translations};
 })();

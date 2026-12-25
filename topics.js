@@ -64,7 +64,7 @@
     host.append(manage);
     function info(s){
       const key=s.section.dataset.paperKey;
-      const title=s.section.querySelector("h2").textContent;
+      const title=s.originalTitle??s.section.querySelector("h2").textContent;
       const saved=state.papers[key];
       const keywords=saved?.keywords??s.section.dataset.keywords??"";
       return {key,title,keywords,manual:saved?.manual??null};
@@ -193,7 +193,7 @@
       d.append(list,error,actions);sync();d.showModal();
     }
     return {
-      reset:picker.reset, matches:picker.matches, refresh,
+      reset:picker.reset, snapshot:picker.snapshot, restore:picker.restore, matches:picker.matches, refresh,
       active:()=>picker.values().length>0,
       populate,
       load(value){state=value?validate(value):defaults();},

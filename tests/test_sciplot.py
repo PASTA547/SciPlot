@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import json
 import shutil
 import sys
@@ -35,20 +36,93 @@ class LibraryTests(unittest.TestCase):
         for name in ("theme.js", "theme.css"):
             self.assertEqual((self.out/name).read_bytes(), (ROOT/name).read_bytes())
 
+    def test_update_assets_and_version(self):
+        build(self.paper, self.out)
+        manifest = json.loads((ROOT/"version.json").read_text("utf-8"))
+        html = (self.out/"index.html").read_text("utf-8")
+        self.assertIn(f'data-sciplot-version="{manifest["version"]}"', html)
+        self.assertIn("connect-src https://pasta547.github.io", html)
+        self.assertIn('<script src="updates.js"></script>', html)
+        self.assertEqual((self.out/"updates.js").read_bytes(), (ROOT/"updates.js").read_bytes())
+
     def test_paper_authors(self):
         build(self.paper, self.out)
         catalog = self.out/"catalog.json"
         data = json.loads(catalog.read_text("utf-8"))
         paper = data["papers"][0]
+        paper["authors"] = ["First", 'Someone "Else"']
+        paper["figures"][0].update(title_zh="测试图名", caption_zh='两地对比 <a> "本地"')
         paper.update(journal="Cities & Land", first_author="A & B", corresponding_authors=["A & B", "C D"])
         catalog.write_text(json.dumps(data), "utf-8")
         build(None, self.out)
         html = (self.out/"index.html").read_text("utf-8")
         self.assertIn('data-journal="Cities &amp; Land"', html)
         self.assertIn('data-first-author="A &amp; B" data-corresponding="A &amp; B; C D"', html)
-        del paper["first_author"], paper["corresponding_authors"], paper["journal"]
+        self.assertIn('data-authors="First; Someone &quot;Else&quot;"', html)
+        self.assertIn('data-title-zh="测试图名"', html)
+        self.assertIn('data-caption-zh="两地对比 &lt;a&gt; &quot;本地&quot;"', html)
+        del paper["first_author"], paper["corresponding_authors"], paper["journal"], paper["authors"]
         catalog.write_text(json.dumps(data), "utf-8")
         self.assertFalse(build(None, self.out)["failures"])
+
+    def test_paper_titles_are_optional_and_source_bound(self):
+        from translate_captions import missing
+        build(self.paper, self.out)
+        catalog = self.out/"catalog.json"
+        data = json.loads(catalog.read_text("utf-8"))
+        paper = data["papers"][0]
+        key = "pdf:" + paper["sha256"]
+        digest = hashlib.sha256(paper["title"].encode()).hexdigest()
+        cache = {key: dict(source=digest, title_zh="题名 <A>")}
+        (self.out/"titles-zh.json").write_text(json.dumps(cache), "utf-8")
+        self.assertFalse(missing([(key, paper)], cache, "title"))
+
+        def rebuild():
+            catalog.write_text(json.dumps(data), "utf-8")
+            self.assertFalse(build(None, self.out)["failures"])
+            return (self.out/"index.html").read_text("utf-8")
+
+        translated = rebuild()
+        self.assertIn('data-title-zh="题名 &lt;A&gt;"', translated)
+        self.assertIn("Example &lt;script&gt; &amp; data", translated)
+        paper["title_zh"] = "手动校订"
+        self.assertIn('data-title-zh="手动校订"', rebuild())
+        del paper["title_zh"]
+        paper["title"] = "Revised title"
+        self.assertIn(key, missing([(key, paper)], cache, "title"))
+        self.assertNotIn("题名 &lt;A&gt;", rebuild())
+        paper.update(title="中文原文", title_en="English & original")
+        self.assertIn('data-title-en="English &amp; original"', rebuild())
+        self.assertFalse(missing([(key, paper)], {}, "title"))
+
+    def test_local_caption_cache(self):
+        from translate_captions import missing
+        build(self.paper, self.out)
+        catalog = self.out/"catalog.json"
+        data = json.loads(catalog.read_text("utf-8"))
+        paper = data["papers"][0]
+        row = paper["figures"][0]
+        key = f"pdf:{paper['sha256']}:{row['id']}"
+        source = hashlib.sha256(row["caption"].encode()).hexdigest()
+        cache = {key: dict(source=source, title_zh="区域对比", caption_zh="模拟数据图注", machine=True)}
+        (self.out/"captions-zh.json").write_text(json.dumps(cache), "utf-8")
+        self.assertFalse(missing([(key, row), ("zh", {"caption": "图 1 研究区"})], cache))
+        build(None, self.out)
+        html = (self.out/"index.html").read_text("utf-8")
+        self.assertIn('data-caption-zh="模拟数据图注" data-auto-zh="1"', html)
+        self.assertIn("A bar chart", html)
+        row["caption_zh"] = "经核对的图注"
+        catalog.write_text(json.dumps(data), "utf-8")
+        build(None, self.out)
+        html = (self.out/"index.html").read_text("utf-8")
+        self.assertIn('data-caption-zh="经核对的图注"', html)
+        self.assertNotIn("模拟数据图注", html)
+        del row["caption_zh"]
+        row["caption"] += " updated"
+        self.assertIn(key, missing([(key, row)], cache))
+        catalog.write_text(json.dumps(data), "utf-8")
+        build(None, self.out)
+        self.assertNotIn("模拟数据图注", (self.out/"index.html").read_text("utf-8"))
 
     def test_offline_palette(self):
         build(self.paper, self.out)

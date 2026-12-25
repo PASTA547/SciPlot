@@ -10,15 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-Live%20Demo%20%E2%86%97-008672?style=for-the-badge" alt="在线体验 SciPlot Demo"></a>
-  <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=185f55&label=Star%20%E6%94%B6%E8%97%8F" alt="在 GitHub 点 Star 收藏 SciPlot"></a>
+  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-Live%20Demo%20%E2%86%97-1a73e8?style=for-the-badge" alt="在线体验 SciPlot Demo"></a>
+  <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=202124&label=Star%20%E6%94%B6%E8%97%8F" alt="在 GitHub 点 Star 收藏 SciPlot"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/%E7%A6%BB%E7%BA%BF%E8%BF%90%E8%A1%8C-100%25%20%E6%9C%AC%E5%9C%B0-056455?style=flat" alt="100% 本地离线">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-185f55?style=flat" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/%E7%95%8C%E9%9D%A2-%E4%B8%AD%E6%96%87%20%2F%20English-2b6f66?style=flat" alt="中英文双语">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-596e6b?style=flat" alt="MIT 许可"></a>
+  <img src="https://img.shields.io/badge/%E7%A6%BB%E7%BA%BF%E8%BF%90%E8%A1%8C-100%25%20%E6%9C%AC%E5%9C%B0-188038?style=flat" alt="100% 本地离线">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-1a73e8?style=flat" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/%E7%95%8C%E9%9D%A2-%E4%B8%AD%E6%96%87%20%2F%20English-5f6368?style=flat" alt="中英文双语">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5f6368?style=flat" alt="MIT 许可"></a>
 </p>
 
 <p align="center">
@@ -43,10 +43,12 @@
 
 **SciPlot 的核心定位，就是一个纯粹、私密的离线个人图库：**
 
-- **100% 本地离线、完全私密** — 纯静态 HTML/CSS/JS 页面，内置严格离线安全策略（`default-src 'none'`）。无需服务器、无需数据库、无需账号、不上传任何文件，所有资料与笔记都留在你的电脑里。
+- **100% 本地离线、完全私密** — 纯静态 HTML/CSS/JS 页面，内置严格安全策略（`default-src 'none'`，联网时仅匿名读取静态 `version.json` 检查更新，不上传任何本地资料）。无需服务器、无需数据库、无需账号，所有资料与笔记都留在你的电脑里。
 - **开箱即用的个人参考架** — 建库完成后自动在桌面创建快捷方式，离线即可快速检索、打标、收藏、取色、记笔记并回看原文；界面里的细节功能（如标签筛选、主题归类、深浅外观、隐藏文献、多标签看原文等）直观自然，打开就能上手。
 - **从资料中提取图片（默认 PDF）** — 原生直接支持各类 PDF 资料（论文、补充材料、学位论文、专著、报告等）；如果手头有 Word、PPT 等其他含图文档，也可以直接交给 Agent 先在本地转换再入库，或直接用浏览器打开已有图片文件夹。
-- **中英文双语界面（`中文 / EN`）** — 随时一键切换界面与内置词汇，原资料文字与个人笔记保持原语言。
+- **作者与期刊合集** — 点击论文标题下的姓名或期刊名，查看相关文献。点「返回原列表」恢复之前的筛选。
+- **可选中文翻译** — 默认关闭。开启后显示中英双语论文标题和中文图卡，在大图预览中对照图名与图注。
+- **自动检测更新** — 联网时匿名检查静态版本信息，有新版本时在顶栏显示轻量提示并简要列出本次更新内容，断网完全静默。
 
 ---
 
@@ -114,6 +116,24 @@ python3 -m venv .venv
 - 默认生成独立离线图库 `private/index.html` 并自动创建桌面快捷方式（可用 `-o <目录>` 指定输出路径、`--shortcut-name <名称>` 自定义快捷方式名、`--no-shortcut` 跳过）。
 - 修改 `catalog.json` 或升级 SciPlot 代码后，不传输入路径直接执行 `python sciplot.py -o private` 即可重建。
 - 换电脑或清理浏览器前，请将 **导出个人记录** JSON、`private/` 目录与原始资料一并备份；切勿将 `private/` 或 `catalog.json` 上传到公开仓库。
+
+---
+
+### 作者、期刊和可选的中文翻译
+
+点击论文标题下方的作者姓名或期刊名，查看对应合集。这里仅显示第一作者和通讯作者。若论文的 `authors` 字段记录了其他合作者，查看某位作者的合集时，也会包含其合著论文。相同姓名按同一作者处理。合集跳过已隐藏的文献。点击「返回原列表」可恢复原先的检索和筛选条件。
+
+中文界面右上角的「中文翻译」开关默认关闭，同时控制论文题名、图名和图注。开启后，中文题名在上，英文题名在下。点任意一行都能打开同一份 PDF。图卡显示中文图名，点图名展开中文图注，点图片打开中英对照预览。切到 EN 后只显示英文题名和图件原文。切回中文时会恢复上次的开关状态。选择保存在本机浏览器中。缺少对应语言的题名或图注时显示原文。
+
+在 `catalog.json` 中，论文记录的 `title` 保留原题，`title_zh` 可填写中文译名。中文论文可用 `title_en` 填写原文提供的英文题名。图件记录的 `title_zh` 和 `caption_zh` 分别是中文图名和图注。编辑后重建图库。也可选择本地批量翻译。将 [Argos 英译中模型](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) 作为 ZIP 解压，在项目虚拟环境中运行以下命令。把模型路径换成同时含有 `sentencepiece.model` 和 `model/` 的目录。
+
+```sh
+python -m pip install ctranslate2 sentencepiece
+python translate_captions.py private --model "D:/Models/translate-en_zh-1_9"
+python sciplot.py -o private --no-shortcut
+```
+
+本地模型将论文题名和图件译文分别保存在图库目录的 `titles-zh.json` 和 `captions-zh.json` 中。新增文献后重复后两条命令，只处理缺失或原文已变化的译文。手动填写的译文优先。机译可能误读专业名词和数值，引用时请对照原文。
 
 ---
 

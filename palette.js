@@ -219,7 +219,7 @@
   function card(item,colors,save,open){
     const el=node("article","pal-card"),source=btn("pal-source",""),thumb=node("img",""),info=node("span","");
     thumb.src=item.a.querySelector("img").src;thumb.loading="lazy";thumb.alt="";
-    info.append(node("strong","",item.pid+" · "+item.a.querySelector("strong").textContent),node("span","",item.paper));
+    info.append(node("strong","",item.pid+" · "+item.a.querySelector("strong").textContent),...(item.paperZh?[node("span","",item.paperZh)]:[]),node("span","",item.paper));
     source.title=tr("查看来源图","View source figure")+" · "+item.paper;
     source.append(thumb,info);source.onclick=()=>open(item,colors);
     const remove=btn("pal-remove","★");

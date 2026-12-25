@@ -19,7 +19,7 @@ from urllib.parse import quote
 import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ("topics.js", "SciPlot.ico", "SciPlot.svg", "collection.js", "offline.js",
+ASSETS = ("topics.js", "SciPlot.ico", "SciPlot.svg", "collection.js", "offline.js", "updates.js",
           "language.js", "shelf.css", "shelf.js", "pdf-tabs.js", "palette.js", "palette.css", "theme.js", "theme.css", "LICENSE")
 CAPTION = re.compile(
     r"^((?:(?:Extended Data|Supplementary)\s+)?(?:Fig(?:ure)?\.?|F\s*I\s*G\s*U\s*R\s*E|图|圖)"
@@ -34,6 +34,14 @@ TYPES = [
     ("趋势曲线", r"line (?:chart|plot)|time.series|时间序列"),
     ("地图", r"\bmaps?\b|spatial distribution|地图|空间分布"),
 ]
+
+
+def app_version():
+    data = json.loads((ROOT/"version.json").read_text("utf-8-sig"))
+    version = str(data.get("version", "")).strip()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError(f"Invalid version.json / 版本号格式错误: {version!r}")
+    return version
 
 
 def write(path, text):
@@ -204,7 +212,7 @@ def scan(path, sha):
     return dict(sha256=sha, pdf=str(path), title=title, doi=doi, journal="", first_author="", corresponding_authors=[], keywords=keywords, pages=pages, figures=figures)
 
 
-def render(paper, out, dpi, review):
+def render(paper, out, dpi, review, translations=None):
     sha = paper["sha256"]
     src = Path(paper["pdf"]).resolve()
     if src.suffix.lower() != ".pdf" or digest(src) != sha:
@@ -249,10 +257,22 @@ def render(paper, out, dpi, review):
             palette_sample(image)
             label = escape(row["label"])
             caption = escape(row["caption"])
+            cached = (translations or {}).get(f"pdf:{sha}:{fid}", {})
+            if cached.get("source") != hashlib.sha256(row["caption"].encode()).hexdigest():
+                cached = {}
+            manual = row.get("caption_zh", "")
+            zh_caption = manual or cached.get("caption_zh", "")
+            zh_title = row.get("title_zh", "") or ("" if manual else cached.get("title_zh", ""))
+            if not isinstance(zh_title, str) or not isinstance(zh_caption, str):
+                raise ValueError(f"Invalid translation / 中文图名或图注格式错误 {fid}")
+            translation = (f' data-title-zh="{escape(zh_title.strip())}" data-caption-zh="{escape(zh_caption.strip())}"'
+                           if zh_title or zh_caption else "")
+            if cached.get("machine") and not manual:
+                translation += ' data-auto-zh="1"'
             short = escape(CAPTION.sub("", row["caption"]).lstrip(" .:：|｜–—")[:115]) or label
             tags = escape(json.dumps(row["tags"], ensure_ascii=False))
             kind = escape(row["type"] or "其他")
-            cards.append(f'''<article data-id="pdf:{sha}:{fid}" data-style="{kind}" data-tags="{tags}">
+            cards.append(f'''<article data-id="pdf:{sha}:{fid}" data-style="{kind}" data-tags="{tags}"{translation}>
 <a href="{image.relative_to(out).as_posix()}"><img loading="lazy" src="{thumb.relative_to(out).as_posix()}" alt="{label}"></a>
 <div class="row"><strong>{label}</strong><a target="_blank" rel="noopener" href="{src.as_uri()}#page={n}">PDF</a></div>
 <details><summary>{short}</summary><p>{caption}</p></details><footer></footer></article>''')
@@ -298,6 +318,11 @@ def build(source, out, dpi=240, review=False):
         if catalog.exists():
             shutil.copyfile(catalog, out/"catalog.previous.json")
         write(catalog, json.dumps(data, indent=2, ensure_ascii=False))
+    from translate_captions import title_attributes
+    title_cache = out/"titles-zh.json"
+    titles = json.loads(title_cache.read_text("utf-8-sig")) if title_cache.is_file() else {}
+    cache = out/"captions-zh.json"
+    translations = json.loads(cache.read_text("utf-8-sig")) if cache.is_file() else {}
     options, body, checks = [], [], []
     total = 0
     for i, paper in enumerate(data["papers"], 1):
@@ -308,9 +333,13 @@ def build(source, out, dpi=240, review=False):
                 raise ValueError("Invalid journal / 期刊名格式错误")
             first = paper.get("first_author", "")
             contacts = paper.get("corresponding_authors", [])
+            authors = paper.get("authors", [])
+            if not isinstance(authors, list) or not all(isinstance(n, str) for n in authors):
+                raise ValueError("Invalid author list / 作者列表格式错误")
             if not isinstance(first, str) or not isinstance(contacts, list) or not all(isinstance(n, str) for n in contacts):
                 raise ValueError("Invalid author fields / 作者信息格式错误")
-            cards = render(paper, out, dpi, review)
+            heading_attrs = title_attributes(paper, titles)
+            cards = render(paper, out, dpi, review, translations)
         except Exception as error:
             failures.append([paper["pdf"], str(error)])
             continue
@@ -326,8 +355,9 @@ def build(source, out, dpi=240, review=False):
         keywords = escape(keywords if isinstance(keywords, str) else ", ".join(keywords))
         first = escape(first.strip())
         corresponding = escape("; ".join(contacts))
+        byline = escape("; ".join(authors))
         options.append(f'<option value="{pid}">{pid} · {title}</option>')
-        body.append(f'''<section id="{pid}" data-paper-key="pdf:{paper['sha256']}" data-keywords="{keywords}" data-journal="{escape(journal.strip())}" data-first-author="{first}" data-corresponding="{corresponding}"><header><b>{pid}</b>
+        body.append(f'''<section id="{pid}" data-paper-key="pdf:{paper['sha256']}" data-keywords="{keywords}" data-journal="{escape(journal.strip())}" data-first-author="{first}" data-corresponding="{corresponding}" data-authors="{byline}"{heading_attrs}><header><b>{pid}</b>
 <div><h2><a target="_blank" rel="noopener" href="{url}">{title}</a></h2>{doi_link(paper.get("doi"))}</div><span></span></header>
 <div class="grid">{cards}</div></section>''')
         total += count
@@ -338,6 +368,7 @@ def build(source, out, dpi=240, review=False):
         for name in ASSETS:
             shutil.copyfile(ROOT/name, out/name)
         html = (ROOT/"index.html").read_text("utf-8")
+        html = re.sub(r'data-sciplot-version="[^"]*"', f'data-sciplot-version="{app_version()}"', html, count=1)
         html = html.replace('<script src="examples.js"></script>', "")
         html = html.replace('id="library"', 'id="library" data-record-key="sciplot.records.v1"')
         html = html.replace("<!--body-->", "\n".join(body), 1).replace("<!--papers-->", "".join(options), 1)

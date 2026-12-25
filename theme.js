@@ -17,7 +17,7 @@
   function apply(){
     document.documentElement.dataset.theme=mode==="system"?(system.matches?"dark":"light"):mode;
     const dark=document.documentElement.dataset.theme==="dark";
-    tint.content=dark?"#101719":"#f4f6f5";
+    tint.content=dark?"#131417":"#f8f9fa";
     scheme.content=dark?"dark":"light";
     if(caption)document.title=caption;
   }

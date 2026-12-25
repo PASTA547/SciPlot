@@ -124,6 +124,12 @@ Using these canonical Chinese keys in `type` and `tags` enables automatic Englis
 
 ---
 
+### Optional metadata for collections and translations / 作者合集与图注
+
+- On the paper, record `journal`, `first_author`, `corresponding_authors` (list) and `authors` (list of verified names including coauthors). Keep editor and affiliation names out of the byline. 仅显示第一作者和通讯作者，合集按已核实的全部署名匹配。
+- Keep the original paper `title`. Optional paper-level `title_zh` and `title_en` store the Chinese translation or the published English title. 中文翻译默认关闭，用户可在中文界面手动开启。
+- On the figure, keep `caption` unchanged. Use optional `title_zh` and `caption_zh` for Chinese text. For local translation, see the README. 原文保留，中文图名与图注单独储存，翻译不发往外部服务。
+
 ## Step 4: Rebuild & Verify / 重新生成与验收
 
 Run a catalog-only rebuild (omit `source` so existing `catalog.json` edits are rendered cleanly):

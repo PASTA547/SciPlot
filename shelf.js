@@ -83,6 +83,8 @@
     document.addEventListener("click",e=>{if(root.open&&!root.contains(e.target))root.open=false;});
     return {
       draw,
+      snapshot:()=>({ids:[...selected],one}),
+      restore(state){selected=new Set(state.ids);one=state.one;draw();},
       choose(id){selected=new Set([id]);draw();},
       populate(arrays,prune=false){
         const tally=new Map();
@@ -126,7 +128,7 @@
     root.onkeydown=e=>{if(e.key==="Escape"){root.open=false;head.focus();}};
     document.addEventListener("click",e=>{if(!root.contains(e.target))root.open=false;});
     paint();
-    return {mode:()=>mode,reset(){mode="all";root.open=false;paint();},
+    return {mode:()=>mode,reset(value="all"){mode=value;root.open=false;paint();},
       setCounts(items){counts=[0,items.filter(it=>it.favorite).length,items.reduce((n,it)=>n+it.palettes.length,0)];paint();}};
   }
   function edit(item,suggestions,save) {
@@ -270,8 +272,24 @@
     right.onclick=e=>{if(!e.detail||!dragged)next.click();};
     stage.onwheel=e=>{e.preventDefault();at(e,scale*(e.deltaY<0?1.25:.8));};
     zoomIn.onclick=()=>zoom(scale*1.4);zoomOut.onclick=()=>zoom(scale/1.4);fit.onclick=()=>zoom(1);
+    function paintCaption(){
+      title.textContent=item.title;
+      if(item.originalTitle){
+        const original=el("span","shelf-original",item.originalTitle);
+        original.lang="en";title.append(original);
+      }
+      caption.textContent=item.caption||"";
+      if(item.originalCaption){
+        const original=el("span","shelf-original",item.originalCaption);
+        original.lang="en";caption.append(original);
+      }
+      info.querySelector("summary").textContent=item.originalCaption?(item.autoZh?"图注 · 中英对照（机译）":"图注 · 中英对照"):tr("图注","Caption");
+      info.open=true;
+      if(item.originalCaption)info.before(link);else info.after(link);
+    }
     function paintPaper(){
       paper.textContent=item.paper||"";
+      if(item.paperZh)paper.prepend(el("span","paper-title-zh",item.paperZh));
       if(!item.journal)return;
       const [name,...status]=item.journal.split(" · ");
       if(item.paper)paper.append(" · ");
@@ -323,8 +341,8 @@
         info.hidden=true;link.hidden=true;
         const data=await load(item);
         Object.assign(item,data);
-        ready=true;note.value=item.note||"";title.textContent=item.title;
-        paintPaper();caption.textContent=item.caption||"";
+        ready=true;note.value=item.note||"";
+        paintPaper();paintCaption();
         info.hidden=!item.caption;link.hidden=!item.link;
         link.dataset.pid=item.pid||"";link.dataset.paper=item.paper||"";
         link.href=item.link||"";link.textContent=item.linkText||tr("完整详情 ↗","Full details ↗");

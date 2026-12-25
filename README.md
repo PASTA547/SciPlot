@@ -10,15 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20Online%20%E2%86%97-008672?style=for-the-badge" alt="Try SciPlot Online Demo"></a>
-  <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=185f55&label=Star%20on%20GitHub" alt="Star SciPlot on GitHub"></a>
+  <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20Online%20%E2%86%97-1a73e8?style=for-the-badge" alt="Try SciPlot Online Demo"></a>
+  <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=202124&label=Star%20on%20GitHub" alt="Star SciPlot on GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Offline-100%25%20Local-056455?style=flat" alt="100% Local & Offline">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-185f55?style=flat" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-2b6f66?style=flat" alt="Bilingual EN / 中文">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-596e6b?style=flat" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Offline-100%25%20Local-188038?style=flat" alt="100% Local & Offline">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-1a73e8?style=flat" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-5f6368?style=flat" alt="Bilingual EN / 中文">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5f6368?style=flat" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -43,10 +43,12 @@ When preparing figures for a paper, you often remember a great map layout, chart
 
 **SciPlot is built to be a private, offline personal figure library:**
 
-- **100% offline & private** — Pure static HTML/CSS/JS with a strict offline security policy (`default-src 'none'`). No server, no database, no account, and no cloud upload. Your files and notes stay on your computer.
+- **100% offline & private** — Pure static HTML/CSS/JS with a strict security policy (`default-src 'none'`; only static `version.json` update checks are allowed when online, sending zero local data). No server, no database, no account, and no cloud upload. Your files and notes stay on your computer.
 - **Fast personal reference shelf** — Browse, filter, tag, star, annotate, sample color palettes, and jump straight back to source pages in your browser — with a desktop shortcut created automatically on build.
 - **Flexible inputs (PDF by default)** — Extract figures directly from local PDFs (papers, supplementary materials, theses, books, reports), let your Agent convert other figure-rich documents (such as Word or PowerPoint) first, or open any existing local image folder directly in the browser.
-- **Bilingual (`中文 / EN`)** — Switch interface language and built-in figure terms seamlessly while keeping your source text and notes untouched.
+- **Author and journal collections** — Click a name or journal under a paper title. Back to results restores the previous filters.
+- **Optional Chinese translations** — Off by default. Show bilingual paper headings, Chinese figure cards and both languages in the preview.
+- **Quiet update notifications** — When online, checks the static `version.json` anonymously and shows a top-bar pill with release highlights whenever a newer version is available (completely silent offline).
 
 ---
 
@@ -114,6 +116,24 @@ python3 -m venv .venv
 - Outputs your standalone gallery to `private/index.html` and creates a desktop shortcut automatically (use `-o <dir>` for another folder, `--shortcut-name <name>` to rename, `--no-shortcut` to skip).
 - Re-run without an input path (`python sciplot.py -o private`) to rebuild after editing `catalog.json` or upgrading SciPlot.
 - To back up personal annotations across browsers or computers, keep **Export records** JSON + `private/` + your original documents together. Never publish `private/` or `catalog.json`.
+
+---
+
+### Author and journal collections and optional Chinese translations
+
+Click a name or journal under a paper title to open its collection. Only first and corresponding authors appear in the byline. The collection also includes coauthored papers when their `authors` lists contain the name. Matching uses names, so different people with the same name can appear together. Hidden papers are skipped. **Back to results** restores your previous search and filters.
+
+In the Chinese interface, the **中文翻译** switch beside the language selector starts off. Turn it on to put the Chinese paper title above the English title. Either line opens the same PDF. Cards show Chinese figure titles and captions. Open an image to compare the translation with the original. English mode shows the English paper title and original figure text. Returning to Chinese restores the switch setting saved in this browser. Missing translations fall back to the source.
+
+In `catalog.json`, keep the original paper `title` and optionally supply `title_zh` or the published English title `title_en`. For individual figures, fill in `title_zh` and `caption_zh`. Rebuild to apply changes. To translate locally in bulk, unzip the [Argos English-to-Chinese model](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) and run the following in the project virtual environment. Replace the model path with the directory containing both `sentencepiece.model` and `model/`.
+
+```sh
+python -m pip install ctranslate2 sentencepiece
+python translate_captions.py private --model "D:/Models/translate-en_zh-1_9"
+python sciplot.py -o private --no-shortcut
+```
+
+The model runs locally. Paper titles are cached in `titles-zh.json` and figure translations in `captions-zh.json` inside your gallery. After adding papers, repeat the last two commands to process new or changed captions. Manual entries take precedence. Check terminology and numerical values against the source before citing them.
 
 ---
 
