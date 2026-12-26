@@ -2,6 +2,22 @@
 
 All notable changes to **SciPlot** are documented in this file.
 
+## v1.1.0
+
+### English
+
+- SciPlot now uses Tauri and the native WebView on Windows, macOS and Linux. PDF reading, figure extraction, OCR and English-to-Chinese translation remain available offline.
+- Open an existing desktop library by choosing the directory containing `library.json`. Back it up and close the previous app first. Reconnect PDF sources in the new profile.
+- Mac users can select an EndNote package or a folder. ⌘W closes a PDF tab. Linux offers DEB packages and portable archives for x64 and ARM64 with WebKitGTK 4.1.
+- Update downloads retain their established filenames so 1.0.x can identify the correct file for the current processor and OS.
+
+### 简体中文
+
+- SciPlot 在 Windows、macOS 和 Linux 上改用 Tauri 与系统网页组件。原文阅读、提图、中英文 OCR 和英译中继续支持离线使用。
+- 升级前请退出旧版并备份图库。选择含 `library.json` 的原目录可直接打开已有图库，请在新版设置中重新连接文献来源。
+- Mac 可分别选择 EndNote 文献库包和目录，⌘W 关闭当前 PDF 标签页。Linux x64 与 ARM64 都提供 DEB 和便携包，需 WebKitGTK 4.1。
+- 保留原下载文件名，便于 1.0.x 根据系统和处理器识别对应的安装包。
+
 ## v1.0.1
 
 ### English

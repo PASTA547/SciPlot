@@ -5,18 +5,18 @@
 <h1 align="center">SciPlot</h1>
 
 <p align="center">
-  <strong>A private, 100% offline personal figure library built from your own research papers.</strong><br>
+  <strong>A private figure library built from your research PDFs, available offline.</strong><br>
   <strong>SciPlot</strong> imports local papers from Zotero and EndNote, with a multi-page reader, figure editing, offline OCR and translation. Native desktop installers for <strong>Windows, macOS (Apple Silicon &amp; Intel), and Linux (x64 &amp; ARM64)</strong> are directly available on GitHub Releases.
 </p>
 
 <p align="center">
-  <a href="https://github.com/PASTA547/SciPlot/releases/latest"><img src="https://img.shields.io/badge/Download-SciPlot%20v1.0.1%20(Win%20%7C%20Mac%20%7C%20Linux)-1a73e8?style=for-the-badge" alt="Download SciPlot v1.0.1 for Windows, macOS, and Linux"></a>
+  <a href="https://github.com/PASTA547/SciPlot/releases/latest"><img src="https://img.shields.io/badge/Download-SciPlot%20v1.1.0%20(Win%20%7C%20Mac%20%7C%20Linux)-1a73e8?style=for-the-badge" alt="Download SciPlot v1.1.0 for Windows, macOS, and Linux"></a>
   <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20Online%20%E2%86%97-188038?style=for-the-badge" alt="Try SciPlot Online Demo"></a>
   <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=202124&label=Star%20on%20GitHub" alt="Star SciPlot on GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-v1.0.1-1a73e8?style=flat" alt="Version v1.0.1">
+  <img src="https://img.shields.io/badge/Release-v1.1.0-1a73e8?style=flat" alt="Version v1.1.0">
   <img src="https://img.shields.io/badge/Offline-100%25%20Local-188038?style=flat" alt="100% Local & Offline">
   <img src="https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-5f6368?style=flat" alt="Bilingual EN / 中文">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GNU%20AGPL--3.0-5f6368?style=flat" alt="GNU AGPL-3.0 License"></a>
@@ -25,7 +25,7 @@
 <p align="center">
   <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
   <a href="#why-sciplot">Features</a> ·
-  <a href="#quick-start-sciplot-desktop">Desktop Quick Start</a> ·
+  <a href="#quick-start-sciplot">Desktop Quick Start</a> ·
   <a href="#cross-platform-webcli--coding-agent-edition">Web/CLI &amp; Agent</a> ·
   <a href="#building-from-source">Build</a> ·
   <a href="#issues--star">Issues &amp; Star</a> ·
@@ -34,7 +34,7 @@
 
 ![SciPlot v1.0 English interface showing docked Zotero collections, streamlined Google-inspired toolbar, and figure cards from open-access papers](preview-en.png)
 
-> Download **SciPlot v1.0.1** (Windows, macOS & Linux) from [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/latest), or explore the 46-figure interactive demo online at **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)**. If SciPlot helps your research, please **Star ⭐ this repo** so you can easily find it again, and feel free to open an **Issue** anytime!
+> Download **SciPlot v1.1.0** (Windows, macOS & Linux) from [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/latest), or explore the 46-figure interactive demo online at **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)**. If SciPlot helps your research, please **Star ⭐ this repo** so you can easily find it again, and feel free to open an **Issue** anytime!
 
 ---
 
@@ -44,7 +44,7 @@ When preparing figures for a manuscript or presentation, you often remember a gr
 
 **SciPlot turns your local PDFs into a fast, private, offline figure reference library:**
 
-- **100% offline & local-first** — No cloud upload, no account, and no remote database. Your PDFs, extracted figures, palettes, tags, and notes stay strictly in your chosen local folder.
+- **Local storage and offline use** — No cloud upload, no account, and no remote database. Your PDFs, extracted figures, palettes, tags, and notes stay strictly in your chosen local folder.
 - **Native desktop packages** include the PDF worker and offline models. [Choose a package](DESKTOP.md) for your OS and processor.
 - **Zotero & EndNote sync** — Connect your Zotero `storage/` folder (reads collections safely via a disposable read-only snapshot of `zotero.sqlite`, even when Zotero is closed) or Zotero Local API, or connect an EndNote `.Data` / `.Data/PDF` directory. Original files and reference databases are never modified.
 - **Fast organization for large libraries** — Docked collection tree with live filtering, 6 sort orders (paper number, publication year, title/pinyin), 3 card grid densities (`Compact` / `Standard` / `Large`), full-text search (`Ctrl+K` / `/`), custom topics, author & journal collections, favorites, hidden papers, and content-verified duplicate merging.
@@ -58,15 +58,19 @@ When preparing figures for a manuscript or presentation, you often remember a gr
 
 ## Quick Start: SciPlot
 
-Download the package for your OS and CPU directly from **[GitHub Releases (v1.0.1)](https://github.com/PASTA547/SciPlot/releases/latest)** (each asset ships with a `.sha256` checksum):
+SciPlot 1.1 uses the system WebView. Windows setup downloads WebView2 if missing. Mac builds require macOS 14 or newer. Linux needs WebKitGTK 4.1 and GTK 3, even when using the portable archive. Prefer the DEB where available. Each file has a matching SHA-256 checksum on the [release page](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.0).
 
-| System | CPU | Packages |
+| System | CPU | Download |
 | --- | --- | --- |
-| Windows | x64 | `SciPlot-Desktop-Setup-x64.exe` |
-| macOS | Apple silicon / Intel | `SciPlot-Desktop-mac-arm64.dmg` / `SciPlot-Desktop-mac-x64.dmg` |
-| Linux | x64 / ARM64 | `.deb` installer (Ubuntu/Debian) and portable `.tar.gz` |
+| Windows | x64 | [EXE](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-Setup-x64.exe) |
+| macOS | Apple silicon | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-mac-arm64.dmg) |
+| macOS | Intel | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-mac-x64.dmg) |
+| Linux | x64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-linux-x64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-linux-x64.tar.gz) |
+| Linux | ARM64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-linux-arm64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-linux-arm64.tar.gz) |
 
-1. Follow the [desktop installation guide](DESKTOP.md) for your OS and CPU. Because these open-source builds do not use a paid commercial signing certificate, Windows may show a SmartScreen prompt (**More info → Run anyway**), and macOS builds are ad-hoc signed without Apple notarization (allow via **System Settings → Privacy & Security → Open Anyway**).
+**Upgrading from 1.0.x** — Quit the old app, back up your library, choose its existing folder containing `library.json` and reconnect sources. Figures, favorites, notes and palettes load directly.
+
+1. Follow the [installation guide](DESKTOP.md). Windows setup is unsigned. Mac builds have an ad-hoc signature and no Apple notarization. Your system may prompt you on first use.
 2. **Choose a library folder:** Pick an empty writable folder on your computer. You can maintain multiple independent libraries — each library remembers its own Zotero/EndNote sources and Crossref lookup setting.
 3. **Import or sync papers:**
    - Drag and drop PDFs onto the window or click **Import PDFs** (keep a managed copy or reference originals in place).
@@ -114,43 +118,20 @@ Outputs a standalone offline gallery to `private/index.html` with a desktop shor
 
 ## Building from Source
 
-Use Python 3.11 and Node.js 22.12 or newer for the same CPU on the target OS. Build-time downloads include dependencies and verified offline models. Install Xcode command line tools on macOS or `dpkg-dev`, `binutils` and GTK 3 desktop libraries on Linux. See the [build and test notes](DESKTOP-DEVELOPMENT.md).
-
-**macOS and Linux**
-
-From the extracted source folder, run `sh packaging/build-unix.sh` to prepare the dependencies and generate a native package in `dist/`. To build and test step by step, use the commands below.
+Use Python 3.11, Node.js 22, stable Rust and native build tools for the target CPU. Windows needs NSIS 3 and WebView2, macOS needs Xcode command line tools, and Linux needs the WebKitGTK 4.1 and GTK 3 development packages, packaging tools and a graphical session. See the [build guide](DESKTOP-DEVELOPMENT.md) for prerequisites and tests.
 
 ```sh
+# On Windows use py -3.11 and activate with .\.venv\Scripts\Activate.ps1
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r packaging/requirements.txt
-npm ci
-.venv/bin/python packaging/models.py --download
+. .venv/bin/activate
+python -m pip install -r packaging/requirements.txt
+npm ci --omit=dev --ignore-scripts
+python -m pytest tests -q
+npm test
 npm run build
-npm run test:desktop
 ```
 
-**Windows x64** also needs NSIS 3.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r packaging/requirements.txt
-npm ci
-.venv/Scripts/python.exe packaging/models.py --download
-npm start          # Launch SciPlot in development mode
-npm run build      # Build standalone PyInstaller engine + Windows NSIS installer
-```
-
-Run the test suites before opening a pull request:
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest tests -q
-node --test desktop/test*.cjs
-node tests/topics.cjs
-node tests/palette.cjs
-node tests/updates.cjs
-```
-
-See **[DESKTOP-DEVELOPMENT.md](DESKTOP-DEVELOPMENT.md)** and **[CONTRIBUTING.md](CONTRIBUTING.md)** for offline model setup, isolated Electron E2E tests, and release checklists.
+The build downloads and verifies the offline models and runs an import and restart test with synthetic PDFs in the native WebView. Look in `dist/` for packages and checksums.
 
 ---
 
@@ -164,10 +145,10 @@ See **[DESKTOP-DEVELOPMENT.md](DESKTOP-DEVELOPMENT.md)** and **[CONTRIBUTING.md]
 ## License & Credits
 
 - **Software & original documentation:** Licensed under the **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** — the same open-source license used by **[Zotero](https://www.zotero.org/)**, ensuring full copyleft compatibility with the bundled `PyMuPDF` PDF engine.
-- **Bundled third-party components:** Electron (MIT), PDF.js (Apache-2.0), PyMuPDF (AGPL-3.0), Tesseract `tessdata_fast` (Apache-2.0), Argos Translate / OPUS-MT `en-zh` (CC BY 4.0), CTranslate2 (MIT), SentencePiece (Apache-2.0), and Pillow (MIT-CMU). See [CREDITS.md](CREDITS.md) and [packaging/models.md](packaging/models.md) for full notices.
+- **Bundled third-party components:** Tauri (MIT / Apache-2.0), PDF.js (Apache-2.0), PyMuPDF (AGPL-3.0), Tesseract `tessdata_fast` (Apache-2.0), Argos Translate / OPUS-MT `en-zh` (CC BY 4.0), CTranslate2 (MIT), SentencePiece (Apache-2.0), and Pillow (MIT-CMU). See [CREDITS.md](CREDITS.md) and [packaging/models.md](packaging/models.md) for full notices.
 - **Demo figures:** 46 figures from 8 CC BY 4.0 peer-reviewed papers by Mengmeng Li, Peter H. Verburg, Jasper van Vliet, and collaborators. Image copyright remains with the original authors — check [CREDITS.md](CREDITS.md) before reuse.
 - **Inspiration:** Inspired by [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot).
 
 ---
 
-[Download v1.0.1](https://github.com/PASTA547/SciPlot/releases/latest) · [Live Demo](https://pasta547.github.io/SciPlot/) · [简体中文](README.zh-CN.md) · [Desktop Guide](DESKTOP.md) · [Dev Guide](DESKTOP-DEVELOPMENT.md) · [Agent Guide](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Changelog](CHANGELOG.md)
+[Download v1.1.0](https://github.com/PASTA547/SciPlot/releases/latest) · [Live Demo](https://pasta547.github.io/SciPlot/) · [简体中文](README.zh-CN.md) · [Desktop Guide](DESKTOP.md) · [Dev Guide](DESKTOP-DEVELOPMENT.md) · [Agent Guide](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Changelog](CHANGELOG.md)

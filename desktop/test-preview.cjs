@@ -4,6 +4,20 @@ const assert = require("node:assert/strict");
 const { compare } = require("./updates.cjs");
 const validate = require("./legacy-preferences.js");
 
+test("package manifests, app and web gallery share the release version", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const read = (file) => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+  const version = require("../package.json").version;
+  const lock = require("../package-lock.json");
+  assert.equal(lock.version, version);
+  assert.equal(lock.packages[""].version, version);
+  assert.equal(require("../version.json").version, version);
+  assert.equal(read("src-tauri/Cargo.toml").match(/^version = "([^"]+)"/m)[1], version);
+  for (const file of ["index.html", "desktop.html"])
+    assert.ok(read(file).includes(`data-sciplot-version="${version}"`), file);
+});
+
 test("an alpha can be upgraded to its final version", () => {
   assert(compare("1.1.0", "1.1.0-alpha.1") > 0);
   assert(compare("1.0.1", "1.1.0-alpha.1") < 0);
