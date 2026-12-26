@@ -32,7 +32,17 @@ def host(system=sys.platform, machine=None):
 def edit_bundle(bundle, name, identifier, version, main=False):
     info = bundle / "Contents/Info.plist"
     props = plistlib.loads(info.read_bytes())
-    executable = bundle / "Contents/MacOS" / props["CFBundleExecutable"]
+    macos_dir = bundle / "Contents/MacOS"
+    exec_name = props.get("CFBundleExecutable")
+    if exec_name and (macos_dir / exec_name).exists():
+        executable = macos_dir / exec_name
+    elif (macos_dir / bundle.stem).exists():
+        executable = macos_dir / bundle.stem
+    else:
+        candidates = [p for p in macos_dir.iterdir() if p.is_file() and not p.is_symlink()]
+        if len(candidates) != 1:
+            raise RuntimeError(f"Cannot locate executable in {bundle}: {[p.name for p in candidates]}")
+        executable = candidates[0]
     executable.rename(executable.with_name(name))
     props.update(CFBundleExecutable=name, CFBundleName=name, CFBundleDisplayName=name,
                  CFBundleIdentifier=identifier, CFBundleShortVersionString=version,
@@ -85,11 +95,48 @@ def runtime_layout(key, npm, stage, version):
     return stage / "resources"
 
 
+MACHO_MAGICS = {
+    b"\xcf\xfa\xed\xfe",
+    b"\xce\xfa\xed\xfe",
+    b"\xfe\xed\xfa\xcf",
+    b"\xfe\xed\xfa\xce",
+    b"\xca\xfe\xba\xbe",
+    b"\xbe\xba\xfe\xca",
+}
+
+
+def _is_macho(path):
+    if path.is_symlink() or not path.is_file():
+        return False
+    try:
+        with path.open("rb") as f:
+            return f.read(4) in MACHO_MAGICS
+    except OSError:
+        return False
+
+
+def _sign(target):
+    subprocess.run(["codesign", "--force", "--sign", "-", "--timestamp=none", target], check=True)
+
+
 def package_mac(stage, out):
     bundle = stage / (PRODUCT + ".app")
-    # Local ad-hoc signature for testing. A public notarized release needs a
-    # Developer ID and its own signing pipeline.
-    subprocess.run(["codesign", "--force", "--sign", "-", "--deep", "--timestamp=none", bundle], check=True)
+    # Local ad-hoc inside-out signature for testing. A public notarized release
+    # needs a Developer ID and its own signing pipeline.
+    for sub in ("Contents/Resources/engine", "Contents/Frameworks"):
+        base = bundle / sub
+        if not base.exists():
+            continue
+        for item in sorted(base.rglob("*")):
+            if _is_macho(item):
+                _sign(item)
+    nested = [
+        p for p in (bundle / "Contents/Frameworks").rglob("*")
+        if not p.is_symlink() and p.is_dir() and p.suffix in (".framework", ".app")
+    ]
+    for item in sorted(nested, key=lambda p: len(p.parts), reverse=True):
+        _sign(item)
+    _sign(bundle)
     subprocess.run(["codesign", "--verify", "--strict", "--deep", bundle], check=True)
     (stage / "Applications").symlink_to("/Applications", target_is_directory=True)
     subprocess.run(["hdiutil", "create", "-ov", "-volname", PRODUCT, "-srcfolder", stage,

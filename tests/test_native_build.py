@@ -31,16 +31,19 @@ def test_unknown_platform():
 
 
 def test_macos_app_and_helpers(tmp_path):
-    def fixture(bundle):
+    def fixture(bundle, include_exec=True):
         folder = bundle / "Contents" / "MacOS"
         folder.mkdir(parents=True)
         (folder / bundle.stem).write_bytes(b"placeholder")
-        (folder.parent / "Info.plist").write_bytes(
-            plistlib.dumps({"CFBundleExecutable": bundle.stem, "CFBundleIconName": "Electron"}))
+        plist = {"CFBundleIconName": "Electron"}
+        if include_exec:
+            plist["CFBundleExecutable"] = bundle.stem
+        (folder.parent / "Info.plist").write_bytes(plistlib.dumps(plist))
     runtime = tmp_path / "dist/Electron.app"
     fixture(runtime)
-    for suffix in ["", " (GPU)", " (Renderer)", " (Plugin)"]:
-        fixture(runtime / "Contents/Frameworks" / f"Electron Helper{suffix}.app")
+    for suffix in ["", " (GPU)", " (Renderer)", " (Plugin)", " (Alerts)"]:
+        fixture(runtime / "Contents/Frameworks" / f"Electron Helper{suffix}.app",
+                include_exec=(suffix != " (Alerts)"))
     (runtime / "Contents/Resources").mkdir()
     (runtime / "Contents/Resources/default_app.asar").touch()
     stage = tmp_path / "stage"
@@ -48,7 +51,7 @@ def test_macos_app_and_helpers(tmp_path):
     assert not (resources / "default_app.asar").exists()
     assert (resources / "SciPlot.icns").read_bytes().startswith(b"icns")
     bundles = list(stage.rglob("Info.plist"))
-    assert len(bundles) == 5
+    assert len(bundles) == 6
     identifiers = set()
     for file in bundles:
         p = plistlib.loads(file.read_bytes())
