@@ -1,0 +1,25 @@
+{
+  "tag": "v1.0.1",
+  "version": "1.0.1",
+  "date": "2026-12-26",
+  "size": 286972353,
+  "notes": {
+    "zh": [
+      "GitHub Releases 现已同步提供 Windows、macOS（Apple 芯片 / Intel）与 Linux（x64 / ARM64）全平台原生安装包",
+      "大图预览顶栏居中显示论文原题（开启中文翻译后下方小字显示译题），优化缩放与平移操作",
+      "预览右侧栏默认展开「摘要」，题录无摘要时后台尝试从 PDF 前两页提取本地摘要并缓存",
+      "新增分平台自动更新清单，按系统、芯片架构与 Linux 便携版精准匹配对应安装包下载链接",
+      "macOS 支持直接选择 EndNote .enlp 文献库包，完善 ⌘W / ⇧⌘W / ⌘K 快捷键及深度签名校验",
+      "修复 Linux 大小写敏感目录识别与设置页自动更新开关并发锁定问题"
+    ],
+    "en": [
+      "Direct GitHub Releases downloads now available for Windows x64, macOS (Apple Silicon & Intel), and Linux (x64 & ARM64)",
+      "Centered paper titles above figures in the preview lightbox (with optional Chinese subtitle) and refined zoom/pan controls",
+      "Expanded Abstract panel in the preview sidebar with non-blocking local fallback extraction from the first two PDF pages",
+      "Added per-platform static update feeds matching OS, CPU architecture, and Linux portable archives",
+      "Added macOS EndNote .enlp support, native menu bindings (Cmd+W / Shift+Cmd+W / Cmd+K), and inside-out codesign fixes",
+      "Fixed case-insensitive Linux source lookup and hardened automatic-update toggle locking in Settings"
+    ]
+  },
+  "asset": "SciPlot-Desktop-mac-x64.dmg"
+}

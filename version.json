@@ -1,19 +1,19 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "date": "2026-12-26",
-  "url": "https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0",
+  "url": "https://github.com/PASTA547/SciPlot/releases/tag/v1.0.1",
   "notes": {
     "zh": [
-      "正式发布 SciPlot Desktop v1.0 Windows 桌面端（独立安装包，开箱即用，无需配置 Python 或 Node）",
-      "支持 Zotero 分类目录同步与 EndNote .Data 目录导入、左侧固定分类树与多种排序模式、全文重复论文智能合并",
-      "内置多页连续 PDF 阅读器（支持单页/双页/多列缩放）、交互式校正图框与另存独立子图",
-      "内置离线中英文 OCR 与本地英译中模型，同步切换为与 Zotero 一致的 GNU AGPL-3.0 开源协议"
+      "SciPlot Desktop v1.0.1 现已通过 GitHub Releases 同步提供 Windows、macOS 与 Linux 全平台原生安装包",
+      "大图预览顶栏居中显示论文原题（开启中文翻译后下方以小字显示译题），优化单击放大、滚轮/+/- 缩放、拖动平移与 0 键复位",
+      "预览右侧栏默认展开「摘要」面板，桌面端支持在题录缺失摘要时后台本地读取 PDF 前两页摘要",
+      "完善 macOS EndNote .enlp 识别、原生菜单快捷键、Linux 大小写不敏感目录识别及更新开关稳定性"
     ],
     "en": [
-      "Launched SciPlot Desktop v1.0 for Windows (standalone installer with zero Python or Node setup required)",
-      "Added Zotero collection sync, EndNote .Data import, docked collection tree & sorting, and content-verified duplicate merging",
-      "Added built-in multi-page PDF reader (single/two-page/multi-column zoom) plus interactive crop adjustment and child subpanel saving",
-      "Bundled offline EN/ZH OCR and local English-to-Chinese translation; relicensed under GNU AGPL-3.0 (same as Zotero)"
+      "SciPlot Desktop v1.0.1 now ships direct GitHub Releases installers for Windows x64, macOS (Apple Silicon & Intel), and Linux (x64 & ARM64)",
+      "Centered paper titles above figures in the preview lightbox (with optional Chinese subtitle) and refined zoom/pan shortcuts",
+      "Expanded Abstract panel in the preview sidebar (with non-blocking local PDF fallback extraction on Desktop)",
+      "Added macOS EndNote .enlp support, native shortcuts, case-insensitive Linux source lookup, and Settings update-toggle hardening"
     ]
   }
 }
