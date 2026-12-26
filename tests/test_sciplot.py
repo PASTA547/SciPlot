@@ -230,6 +230,9 @@ class LibraryTests(unittest.TestCase):
         self.assertTrue(link.is_file())
         if sys.platform == "win32":
             self.assertEqual(link.suffix, ".lnk")
+            self.assertEqual(link.name, "SciPlot 论文库.lnk")
+            self.assertEqual(link.read_bytes()[:4], b"L\x00\x00\x00")
+            self.assertEqual(list(desktop.iterdir()), [link])
         elif sys.platform == "darwin":
             self.assertEqual(link.suffix, ".command")
             self.assertIn("index.html", link.read_text("utf-8"))

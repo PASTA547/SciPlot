@@ -29,7 +29,7 @@ def check(exe, resources, work):
     prepare(models)
     if sys.platform == "darwin":
         for path in (exe, engine):
-            subprocess.run(["lipo", "-verify_arch", platform.machine(), path], check=True)
+            subprocess.run(["lipo", path, "-verify_arch", platform.machine()], check=True)
     elif sys.platform == "linux":
         for path in (exe, engine):
             libs = subprocess.check_output(["ldd", path], text=True)

@@ -62,7 +62,9 @@ jobs:
             src-tauri/target/release
           key: native-${{ matrix.target }}-${{ hashFiles('src-tauri/Cargo.lock') }}-v1
       - name: Check target and run shared tests
+        shell: bash
         run: |
+          set -euo pipefail
           node -e "require('node:assert/strict').equal(process.platform+'-'+process.arch, '${{ matrix.target }}')"
           python packaging/models.py --download
           python -m pip install -r packaging/requirements.txt
@@ -73,7 +75,9 @@ jobs:
           node tests/palette.cjs
           cargo --version
       - name: Build and test Rust library bindings
+        shell: bash
         run: |
+          set -euo pipefail
           npm ci --omit=dev --ignore-scripts
           python packaging/preview.py ui
           cargo test --release --locked --manifest-path src-tauri/Cargo.toml

@@ -1,8 +1,8 @@
 # Contributing to SciPlot · 参与贡献指南
 
-Thank you for your interest in improving **SciPlot**! SciPlot includes both the **Windows Desktop application** (Electron + embedded Python engine) and the **zero-server static Web/CLI edition**, and focused, minimal, well-tested changes are always welcome.
+Thank you for your interest in improving **SciPlot**! SciPlot includes both the **Windows, macOS and Linux application** (Tauri + bundled Python engine) and the **zero-server static Web/CLI edition**, and focused, minimal, well-tested changes are always welcome.
 
-欢迎为 **SciPlot** 贡献代码、改进提取效果或完善文档！本项目同时提供 **Windows 桌面应用**（Electron + 本地 Python 引擎）与 **纯静态网页/CLI 版**，非常欢迎聚焦、克制、经过测试的改动。
+欢迎为 **SciPlot** 贡献代码、改进提取效果或完善文档！本项目同时提供 **Windows、macOS 与 Linux 应用**（Tauri 与本地 Python 引擎）与 **纯静态网页/CLI 版**，非常欢迎聚焦、克制、经过测试的改动。
 
 ---
 
@@ -23,10 +23,10 @@ Thank you for your interest in improving **SciPlot**! SciPlot includes both the 
 | `pdf-tabs.js` | Multi-tab in-app PDF reader keeping the gallery and figure dialog alive underneath. |
 | `updates.js` & `version.json` | Quiet anonymous update check against static GitHub Pages `version.json` with top-bar notice and highlights dialog. |
 | `translate_captions.py` | Optional offline English-to-Chinese bulk translator for local paper titles and figure captions. |
-| `desktop/` & `desktop.html` | Windows Desktop Electron app: custom local protocol, docked collection sidebar & sorting, multi-page PDF.js reader, interactive crop/subpanel editor, per-library settings, and update checker. |
+| `src-tauri/`, `desktop/` & `desktop.html` | Tauri host, native commands, system WebView, docked collection sidebar & sorting, multi-page PDF.js reader, interactive crop/subpanel editor, per-library settings, and update checker. |
 | `desktop_engine.py`, `desktop_collections.py`, `desktop_duplicates.py` | Local Python worker for Desktop PDF extraction, Zotero SQLite/Local API & EndNote sync, content-verified duplicate grouping, built-in OCR, and offline translation. |
-| `packaging/` | Allowlisted Windows staging (`stage.py`), PyInstaller engine build (`build.ps1`), NSIS installer (`desktop.nsi`), and bundled offline model notices (`models.md`). |
-| `tests/` | Automated Python tests (`pytest` / `unittest`), Node.js unit tests (`desktop/test*.cjs`, `tests/*.cjs`), and isolated Electron end-to-end tests (`tests/desktop-*.cjs`). |
+| `packaging/` | Native staging, PyInstaller PDF worker, offline models, Windows setup, Mac DMG and Linux DEB and tar.gz. |
+| `tests/` | Automated Python tests (`pytest` / `unittest`), Node.js unit tests (`desktop/test*.cjs`, `tests/*.cjs`), native WebView tests (`tests/preview-native.js`) and release package checks (`tests/verify-native-package.py`). |
 
 ---
 
@@ -42,9 +42,9 @@ Thank you for your interest in improving **SciPlot**! SciPlot includes both the 
 
 ## Running Tests · 运行测试
 
-SciPlot has two lightweight, zero-extra-framework test suites. Run both from the repository root before opening a pull request:
+Run the shared tests before opening a pull request. See [DESKTOP-DEVELOPMENT.md](DESKTOP-DEVELOPMENT.md) for platform prerequisites and the full release checks.
 
-提交 PR 前请在项目根目录同时运行以下两套测试：
+提交 PR 前请运行通用测试。原生构建和安装包验证步骤见[开发指南](DESKTOP-DEVELOPMENT.md)。
 
 ```sh
 # 1. Python extractor & desktop engine tests (inside .venv)
@@ -56,11 +56,9 @@ node tests/topics.cjs
 node tests/palette.cjs
 node tests/updates.cjs
 
-# 3. Isolated Electron desktop tests (see DESKTOP-DEVELOPMENT.md for workflow suite)
-node_modules/.bin/electron tests/desktop-updates.cjs
-node_modules/.bin/electron tests/desktop-smoke.cjs
-node_modules/.bin/electron tests/desktop-reader.cjs
-node_modules/.bin/electron tests/desktop-sort.cjs
+# 3. Optional full native build and WebView tests on a development machine
+npm ci --omit=dev --ignore-scripts
+npm run build
 ```
 
 ### Manual Verification Checklist · 手动检查清单

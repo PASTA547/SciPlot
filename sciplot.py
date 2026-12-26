@@ -12,6 +12,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -435,17 +436,17 @@ def create_shortcut(out, name="SciPlot", desktop=None):
             '$sc.Description = "SciPlot offline figure library"; '
             '$sc.Save()'
         )
-        env = os.environ.copy()
-        env.update(
-            SCIPLOT_LINK=str(link),
-            SCIPLOT_TARGET=str(index),
-            SCIPLOT_WORKDIR=str(out),
-            SCIPLOT_ICON=str(ico),
-        )
-        subprocess.run(
-            ["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", ps],
-            check=True, env=env, capture_output=True, text=True,
-        )
+        # WScript.Shell can lose characters outside the Windows system code page
+        # in the .lnk name. Let Python perform the final Unicode rename.
+        with tempfile.TemporaryDirectory(prefix="sciplot-", dir=target_dir) as scratch:
+            pending = Path(scratch) / "shortcut.lnk"
+            env = dict(os.environ, SCIPLOT_LINK=str(pending), SCIPLOT_TARGET=str(index),
+                       SCIPLOT_WORKDIR=str(out), SCIPLOT_ICON=str(ico))
+            subprocess.run(
+                ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", ps],
+                check=True, env=env,
+            )
+            pending.replace(link)
         return link
     if sys.platform == "darwin":
         link = target_dir / f"{clean}.command"
