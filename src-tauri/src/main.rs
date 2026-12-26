@@ -2,6 +2,8 @@
 mod commands;
 mod engine;
 mod library;
+#[cfg(target_os = "macos")]
+mod macos;
 #[cfg(test)]
 mod tests;
 mod updates;
@@ -44,7 +46,8 @@ fn restore(w: &Window, saved: &V) -> tauri::Result<()> {
         })
     {
         w.set_size(tauri::PhysicalSize::new(width as u32, height as u32))?;
-        w.set_position(tauri::PhysicalPosition::new(x as i32, y as i32))?;
+        // Wayland compositors may manage placement themselves.
+        let _ = w.set_position(tauri::PhysicalPosition::new(x as i32, y as i32));
     } else {
         if let Some(m) = w.primary_monitor()? {
             let max = m.work_area().size;
@@ -54,7 +57,7 @@ fn restore(w: &Window, saved: &V) -> tauri::Result<()> {
                 size.height.min(max.height.saturating_sub(42)),
             ))?;
         }
-        w.center()?
+        let _ = w.center();
     }
     if saved["maximized"] == true {
         w.maximize()?
@@ -71,8 +74,12 @@ fn save_window(w: &Window) -> Result<()> {
         service.library()?.prefs["window"].clone()
     } else {
         let size = w.inner_size().map_err(err)?;
-        let pos = w.outer_position().map_err(err)?;
-        json!({"x":pos.x,"y":pos.y,"width":size.width,"height":size.height})
+        let mut bounds = json!({"width":size.width,"height":size.height});
+        if let Ok(pos) = w.outer_position() {
+            bounds["x"] = json!(pos.x);
+            bounds["y"] = json!(pos.y);
+        }
+        bounds
     };
     saved["maximized"] = json!(maximized);
     service.library()?.global("window", saved)?;
@@ -114,6 +121,10 @@ fn setup(app: &mut tauri::App) -> std::result::Result<(), Box<dyn std::error::Er
     let builder = builder
         .data_directory(app.state::<Service>().home.join("qa-webview"))
         .initialization_script(include_str!("../../tests/preview-native.js"));
+    #[cfg(all(feature = "native-qa", target_os = "macos"))]
+    let builder = builder.profile_identifier(
+        *uuid::Uuid::parse_str(&std::env::var("SCIPLOT_QA_PROFILE")?)?.as_bytes(),
+    );
     let w = builder
         .initialization_script(format!(
             "Object.defineProperty(window,'sciHost',{{value:Object.freeze({info})}})"
@@ -195,7 +206,10 @@ fn setup(app: &mut tauri::App) -> std::result::Result<(), Box<dyn std::error::Er
     Ok(())
 }
 fn main() {
-    let result = tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(target_os = "macos")]
+    let builder = builder.menu(macos::menu).on_menu_event(macos::on_menu);
+    let result = builder
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
             if let Some(w) = app.get_webview_window("main") {
                 let _ = w.unminimize();
@@ -207,6 +221,9 @@ fn main() {
         .setup(setup)
         .run(tauri::generate_context!());
     if let Err(e) = result {
+        #[cfg(feature = "native-qa")]
+        panic!("SciPlot initialization failed: {e}");
+        #[cfg(not(feature = "native-qa"))]
         rfd::MessageDialog::new()
             .set_level(rfd::MessageLevel::Error)
             .set_title("SciPlot")

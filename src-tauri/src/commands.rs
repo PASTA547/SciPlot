@@ -104,6 +104,9 @@ impl Service {
                 }
                 crate::save_window(w)?;
                 self.closing.store(true, Ordering::Release);
+                #[cfg(target_os = "macos")]
+                w.app_handle().exit(0);
+                #[cfg(not(target_os = "macos"))]
                 w.close().map_err(err)?;
                 Ok(V::Null)
             }
@@ -134,7 +137,17 @@ impl Service {
                     } else {
                         "EndNote · .enlp / .Data / PDF"
                     };
-                    let Some(dir) = dialog().set_title(title).pick_folder() else {
+                    // A registered EndNote package appears as a file in NSOpenPanel.
+                    let picked =
+                        if cfg!(target_os = "macos") && field == "EndNote" && mode == "package" {
+                            dialog()
+                                .set_title("EndNote · .enlp")
+                                .add_filter("EndNote", &["enlp"])
+                                .pick_file()
+                        } else {
+                            dialog().set_title(title).pick_folder()
+                        };
+                    let Some(dir) = picked else {
                         return Ok(V::Null);
                     };
                     mode = json!(source(dir, field)?)

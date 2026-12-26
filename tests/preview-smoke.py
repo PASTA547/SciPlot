@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -40,6 +41,7 @@ for folder in (storage/"ZTEST",endnote):
 sources = dict(Zotero=str(storage),EndNote=str(endnote))
 (base/"desktop.json").write_text(json.dumps({"root":str(library),"libraries":{"preview-test":{"sources":sources}}}),"utf-8")
 env = dict(os.environ,SCIPLOT_TEST_DIR=str(base))
+env["SCIPLOT_QA_PROFILE"] = str(uuid.uuid4())
 (base/"updates.json").write_text('{"enabled":false}', encoding="utf-8")
 if os.getenv("SCIPLOT_TEST_PREFERENCES"):
     shutil.copyfile(os.environ["SCIPLOT_TEST_PREFERENCES"],base/"ui-import.json")

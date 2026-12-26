@@ -881,13 +881,15 @@
       r.append(
         btn(
           k === "EndNote"
-            ? window.desktop.platform === "darwin"
+            ? window.desktop.platform === "darwin" && !window.sciHost
               ? tr("选择 .enlp / .Data / PDF", "Choose .enlp / .Data / PDF")
               : tr("选择 .Data / PDF", "Choose .Data / PDF")
             : tr("选择 storage", "Choose storage"),
           change(k, "directory"),
         ),
       );
+      if (k === "EndNote" && window.sciHost?.platform === "darwin")
+        r.append(btn(tr("选择 .enlp", "Choose .enlp"), change(k, "package")));
       if (source) r.append(btn(tr("断开", "Disconnect"), change(k, "off")));
       srcSec.append(r);
       if (source)

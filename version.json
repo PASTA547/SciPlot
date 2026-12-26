@@ -1,19 +1,17 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "date": "2026-12-26",
-  "url": "https://github.com/PASTA547/SciPlot/releases/tag/v1.0.1",
+  "url": "https://github.com/PASTA547/SciPlot/releases/tag/v1.1.0",
   "notes": {
     "zh": [
-      "SciPlot Desktop v1.0.1 现已通过 GitHub Releases 同步提供 Windows、macOS 与 Linux 全平台原生安装包",
-      "大图预览顶栏居中显示论文原题（开启中文翻译后下方以小字显示译题），优化单击放大、滚轮/+/- 缩放、拖动平移与 0 键复位",
-      "预览右侧栏默认展开「摘要」面板，桌面端支持在题录缺失摘要时后台本地读取 PDF 前两页摘要",
-      "完善 macOS EndNote .enlp 识别、原生菜单快捷键、Linux 大小写不敏感目录识别及更新开关稳定性"
+      "SciPlot 1.1 改用 Tauri 和系统网页组件，继续内置 PDF 阅读器、中英文 OCR 和离线英译中模型。",
+      "Windows x64、macOS 苹果芯片与 Intel、Linux x64 与 ARM64 同步更新。Linux 提供 DEB 和便携包。",
+      "从 1.0.x 升级时，退出旧版并备份图库，选择含 library.json 的原目录即可保留图件、收藏和备注。请重新连接 Zotero 或 EndNote。"
     ],
     "en": [
-      "SciPlot Desktop v1.0.1 now ships direct GitHub Releases installers for Windows x64, macOS (Apple Silicon & Intel), and Linux (x64 & ARM64)",
-      "Centered paper titles above figures in the preview lightbox (with optional Chinese subtitle) and refined zoom/pan shortcuts",
-      "Expanded Abstract panel in the preview sidebar (with non-blocking local PDF fallback extraction on Desktop)",
-      "Added macOS EndNote .enlp support, native shortcuts, case-insensitive Linux source lookup, and Settings update-toggle hardening"
+      "SciPlot 1.1 uses Tauri and the system WebView. The PDF reader, English and Chinese OCR and offline English-to-Chinese translation remain bundled.",
+      "Available for Windows x64, macOS on Apple silicon and Intel, and Linux x64 and ARM64. Both DEB and portable builds are included.",
+      "Upgrading from 1.0.x? Quit the old app, back up the library and select the folder containing library.json. Figures, favorites and notes stay with it. Reconnect Zotero or EndNote in Settings."
     ]
   }
 }

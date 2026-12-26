@@ -50,7 +50,11 @@ if ($NativeTests) {
 }
 # Always rebuild the production binary without QA hooks before staging the installer.
 Build-PreviewHost
-Invoke-PreviewPython packaging/preview.py stage
+$previousRelease = $env:SCIPLOT_RELEASE_BUILD
+try {
+    $env:SCIPLOT_RELEASE_BUILD = '1'
+    Invoke-PreviewPython packaging/preview.py stage
+} finally { $env:SCIPLOT_RELEASE_BUILD = $previousRelease }
 & $NSIS /V2 /INPUTCHARSET UTF8 "$PSScriptRoot\preview.nsi"
 if ($LASTEXITCODE) { throw 'NSIS build failed' }
 $package = Get-Item -LiteralPath "dist\SciPlot-Desktop-Setup-x64.exe"

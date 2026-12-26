@@ -44,7 +44,8 @@ def ui():
     page = (ROOT/"desktop.html").read_text("utf-8")
     page = page.replace("connect-src 'self';", "connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost;")
     page = page.replace('<script src="theme.js">', '<script src="desktop/legacy-preferences.js"></script>\n<script src="desktop/shared.js"></script>\n<script src="desktop/tauri.js"></script>\n<script src="theme.js">')
-    page = page.replace('data-sciplot-version="1.0.1"', f'data-sciplot-version="{VERSION}"')
+    if f'data-sciplot-version="{VERSION}"' not in page:
+        raise ValueError("desktop.html and Cargo versions differ")
     (app/"index.html").write_text(page, "utf-8")
     # Reuse the Node-independent validators. No eval, Node runtime or filesystem shim.
     shared = ['"use strict";', 'const sciTargets = ' + (ROOT/"desktop/targets.json").read_text("utf-8") + ';']
@@ -99,24 +100,6 @@ def licenses(dest):
     (dest/"rust-dependencies.txt").write_text("\n".join(notices), "utf-8")
 
 
-def guides():
-    intro = (ROOT/"PREVIEW.md").read_text("utf-8").split("## English")
-    for name, heading, section, update, backup in [
-        ("DESKTOP.zh-CN.md", intro[0], "## 从旧版迁移", "默认启动后在后台检查", "## 备份与卸载"),
-        ("DESKTOP.md", "# SciPlot · Windows x64\n" + intro[1], "## Migrate a gallery", "SciPlot checks in the background", "## Backup, upgrade and uninstall"),
-    ]:
-        body = (ROOT/name).read_text("utf-8")
-        body = body[body.index(section):body.index(backup)]
-        if name.endswith("zh-CN.md"):
-            body = body.replace(update,"开启后会在启动时后台检查")
-            end = "退出后复制整个图库文件夹。请单独备份引用的外部 PDF。测试版配置保存在 `%APPDATA%\\com.sciplot.preview`，卸载 SciPlot 会保留图库及偏好。"
-        else:
-            body = body.replace(update,"When enabled, SciPlot checks in the background")
-            end = "Quit SciPlot and back up the entire library folder and any linked PDFs. Settings are under `%APPDATA%\\com.sciplot.preview`. Uninstalling SciPlot keeps libraries and preferences."
-        guide = heading.strip()+"\n\n"+body+backup+"\n\n"+end+"\n"
-        (STAGE/name).write_text(guide, "utf-8")
-
-
 def stage():
     prepare()
     fresh(STAGE)
@@ -130,10 +113,13 @@ def stage():
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(BUILD/"models"/name, out)
     licenses(res/"licenses")
-    guides()
-    for name in ["LICENSE", "PREVIEW.md"]:
+    for name in ["LICENSE", "DESKTOP.md", "DESKTOP.zh-CN.md"]:
         shutil.copyfile(ROOT/name, STAGE/name)
     shutil.copyfile(HOST/"target/release"/("sciplot-preview"+EXE), STAGE/("SciPlot"+EXE))
+    if "SCIPLOT_RELEASE_BUILD" in os.environ:
+        binary = (STAGE/("SciPlot"+EXE)).read_bytes()
+        if b"qa-report.json" in binary or b"SCIPLOT_TEST_DIR" in binary:
+            raise ValueError("Refusing to distribute a QA-enabled build")
     loader = HOST/"target/release/WebView2Loader.dll"
     if WIN and loader.is_file():
         shutil.copyfile(loader, STAGE/loader.name)

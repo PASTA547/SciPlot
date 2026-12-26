@@ -1,28 +1,34 @@
-# SciPlot Desktop v1.0.1（`1.0.1`）· 个人版
+# SciPlot 1.1.0 · 使用手册
 
 [English guide](DESKTOP.md)
 
-## 第一次使用
+## 安装与升级
 
-从 [SciPlot GitHub Releases](https://github.com/PASTA547/SciPlot/releases/latest) 按系统和处理器直接下载对应安装包，也可以在目标系统上用源码构建。安装后无需另装 Python、Node.js 或数据库。
+在 [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.0) 下载与系统和芯片匹配的文件。每个安装包都附有同名 `.sha256` 文件。安装包文件名中的 Desktop 用于兼容旧版更新检查。应用名称是 SciPlot。
 
-| 系统 | 安装文件 | 操作 |
+| 平台 | 安装文件 | 安装步骤 |
 | --- | --- | --- |
-| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | 使用当前账户运行（首次如遇 SmartScreen 提示，点「更多信息 → 仍要运行」），安装后从桌面或开始菜单打开。 |
-| 苹果芯片 Mac | `SciPlot-Desktop-mac-arm64.dmg` | 打开磁盘映像，将 SciPlot Desktop 拖入「应用程序」。 |
-| Intel Mac | `SciPlot-Desktop-mac-x64.dmg` | 使用 Intel 版磁盘映像，安装步骤相同。 |
-| Ubuntu / Debian | `SciPlot-Desktop-linux-x64.deb` 或 `-arm64.deb` | 在下载目录中运行 `sudo apt install ./SciPlot-Desktop-linux-x64.deb`，文件名按处理器调整。从应用菜单启动。 |
-| 其他兼容的 Linux 桌面 | `SciPlot-Desktop-linux-x64.tar.gz` 或 `-arm64.tar.gz` | 解压到新的可写目录，以普通用户运行 `./sciplot-desktop/sciplot-desktop`。 |
+| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | 退出 SciPlot 后用当前账户运行。若缺少 WebView2，安装器会联网调用微软引导程序安装。 |
+| Mac 苹果芯片 | `SciPlot-Desktop-mac-arm64.dmg` | 在「关于本机」确认芯片。打开 DMG，将 SciPlot 拖入「应用程序」。 |
+| Intel Mac | `SciPlot-Desktop-mac-x64.dmg` | 使用 Intel 版 DMG，安装方法相同。 |
+| Ubuntu / Debian | `SciPlot-Desktop-linux-x64.deb` 或 `-arm64.deb` | 在下载目录执行 `sudo apt install ./SciPlot-Desktop-linux-x64.deb`，按实际架构替换文件名。从应用菜单启动。 |
+| Linux 便携包 | `SciPlot-Desktop-linux-x64.tar.gz` 或 `-arm64.tar.gz` | 解压到新目录，以普通用户运行 `./SciPlot/SciPlot`。 |
 
-在 Mac 的「关于本机」查看芯片型号。macOS 安装包采用本地签名，未经 Apple 公证，首次打开时系统可能拦截；请核对官方发布页的 `.sha256` 摘要，在「系统设置 → 隐私与安全性」中点击「仍要打开」（或在确认来源后运行 `xattr -dr com.apple.quarantine "/Applications/SciPlot Desktop.app"`），也可以在本机从已审阅的源码构建。关闭窗口后可从程序坞重新打开。⌘Q 退出，⌘K 搜索，⌘W 关闭当前论文标签。
+Windows 安装程序没有代码签名。macOS 需要 14 或更高版本，应用使用本地签名，未经 Apple 公证。首次运行可能出现系统提示，请先核对来源及 SHA-256。Mac 快捷键包括 ⌘K 搜索、⌘W 关闭当前 PDF 标签、⇧⌘W 关闭窗口和 ⌘Q 退出。
 
-Linux 可运行 `uname -m` 确认处理器，`x86_64` 对应 x64，`aarch64` 对应 ARM64。构建面向 Ubuntu 22.04 起的 glibc 和 GTK 3 桌面环境。便携包需要系统支持 Chromium 沙箱，限制用户命名空间的系统建议使用适配的安装包。
+Linux 运行 `uname -m`，`x86_64` 对应 x64，`aarch64` 对应 ARM64。面向 Ubuntu 22.04 及兼容的 glibc 桌面系统。便携包也需要 WebKitGTK 4.1、GTK 3、OpenSSL 3、libxdo 和桌面文件选择服务。建议先更新系统并优先使用 DEB 包。三端均随包提供 PDF 引擎、OCR 与翻译模型，无需安装 Python、Node.js 或数据库。
+
+## 选择图库
 
 首次启动时选择空文件夹，或者打开含有 library.json 的桌面版图库。建议选在安装目录、文献库和旧图库之外。选择「设置 → 选择图库」可切换。切换不会搬移文件。每个图库可以从设置中打开其目录。
 
 Zotero、EndNote 连接和 Crossref 联网补全按图库分别保存。切回原图库即可恢复连接，新图库默认不连接来源并关闭联网补全。主题和窗口位置、大小、最大化状态在本机共用。拔掉外接显示器后，原位置不可见的窗口会回到主屏幕。
 
 ## 从旧版迁移
+
+**从 1.0.x 桌面版升级** 先退出旧程序，完整备份图库目录和外部原文。安装后点击「选择图库」，打开含 `library.json` 的原目录或备份副本。图片、收藏、标签、色系和备注会随图库载入，无需重新提取。两版应用设置独立，请重新连接 Zotero 和 EndNote，并按需设置语言、主题、翻译及更新检查。不要同时用两个版本编辑同一图库。如需回退，请退出新版并在旧版打开升级前的备份。
+
+**从静态网页或命令行版迁移** 请按以下步骤操作。
 
 1. 在原来使用的浏览器和旧图库内点「导出个人记录」，妥善保管 JSON 文件。
 2. 在桌面版新建空图库，进入「设置 → 迁移旧图库」。选择包含 papers.csv 与 figures.csv 的个人图库，或含 catalog.json 的 SciPlot/1 输出目录。无需选择 PDF 文件夹。
@@ -85,4 +91,4 @@ Zotero、EndNote 连接和 Crossref 联网补全按图库分别保存。切回�
 
 退出后复制整个图库，包括根目录的 zotero.json 分类索引和 duplicates.json 合并关系。papers 按文献保存清单和提取的图片，records 保存个人记录，jobs 保存最近的任务和报告，originals 只保存用户选择复制的 PDF。引用的外部 PDF 需要单独备份。可在设置中单独导出个人记录，导出不含论文或图片。
 
-升级前关闭程序并备份图库。卸载「SciPlot Desktop」只移除应用程序和它的快捷方式。图库保留，应用偏好保存在系统配置目录的 SciPlot Desktop 文件夹中。Windows 为 `%APPDATA%`，macOS 为 `~/Library/Application Support`，Linux 为 `$XDG_CONFIG_HOME`（通常是 `~/.config`）。跨电脑恢复时从「选择图库」打开备份目录，外部 PDF 路径有变化时重新连接来源。
+退出后卸载 SciPlot 会保留图库。应用配置保存在系统配置目录下的 `com.sciplot.preview` 文件夹，沿用测试版内部标识以保留设置。Windows 配置目录为 `%APPDATA%`，macOS 为 `~/Library/Application Support`，Linux 为 `$XDG_CONFIG_HOME`（通常是 `~/.config`）。换电脑后请重新选择图库和外部 PDF 来源。

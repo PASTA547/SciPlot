@@ -26,5 +26,5 @@ else
   python tests/preview-smoke.py
 fi
 cargo build --release --locked --manifest-path src-tauri/Cargo.toml
-python packaging/preview.py stage
+SCIPLOT_RELEASE_BUILD=1 python packaging/preview.py stage
 python packaging/preview_unix.py

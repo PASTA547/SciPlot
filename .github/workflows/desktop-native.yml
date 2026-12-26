@@ -1,29 +1,6 @@
-name: SciPlot native desktop
+name: Legacy Electron comparison (manual only)
 on:
   workflow_dispatch:
-  push:
-    branches: [main, feat/macos-linux]
-    paths:
-      - "desktop/**"
-      - "packaging/**"
-      - "tests/**"
-      - "*.py"
-      - "*.js"
-      - "*.css"
-      - "desktop.html"
-      - "package*.json"
-      - ".github/workflows/desktop-native.yml"
-  pull_request:
-    paths:
-      - "desktop/**"
-      - "packaging/**"
-      - "tests/**"
-      - "*.py"
-      - "*.js"
-      - "*.css"
-      - "desktop.html"
-      - "package*.json"
-      - ".github/workflows/desktop-native.yml"
 
 permissions:
   contents: read
@@ -83,7 +60,7 @@ jobs:
           .venv/bin/python -m pytest -q tests
           npm test
       - name: Build native packages
-        run: npm run build
+        run: npm run build:electron
       - name: Test packaged application and offline worker
         run: |
           if [ "$RUNNER_OS" = Linux ]; then

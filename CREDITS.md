@@ -160,7 +160,8 @@ Before publicly distributing Google Earth imagery, verify the [Google Geo Guidel
 - **SciPlot License / 本项目开源协议:** Licensed under the **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** — the same copyleft license used by [Zotero](https://www.zotero.org/) and compatible with bundled PyMuPDF.
 - **Inspiration / 灵感来源:** Inspired by [GeoSciPlot](https://github.com/zbhgis/GeoSciPlot).
 - **Bundled Desktop Components / 桌面端内置第三方组件（详见安装包 `resources/licenses/` 与 [packaging/models.md](packaging/models.md)）：**
-  - [Electron](https://www.electronjs.org/) — MIT License
+  - [Tauri](https://tauri.app/) — MIT / Apache-2.0. See `resources/licenses/rust-dependencies.txt` for the Rust dependency notices.
+  - [Electron](https://www.electronjs.org/) — MIT License (legacy 1.0.x only)
   - [PDF.js](https://mozilla.github.io/pdf.js/) — Apache License 2.0
   - [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) — GNU AGPL-3.0 / Artifex Commercial License
   - [Tesseract `tessdata_fast`](https://github.com/tesseract-ocr/tessdata_fast) (`eng`, `chi_sim`) — Apache License 2.0

@@ -18,6 +18,6 @@ if [ ! -x .venv/bin/python ]; then
 fi
 .venv/bin/python -m pip install -r packaging/requirements.txt
 .venv/bin/python packaging/models.py --download
-npm ci
+npm ci --omit=dev --ignore-scripts
 npm run build
-echo "Packages are in dist/. To run tests in a desktop session: npm run test:desktop"
+echo "Packages are in dist/."

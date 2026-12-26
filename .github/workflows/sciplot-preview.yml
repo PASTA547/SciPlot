@@ -2,7 +2,9 @@ name: SciPlot native packages
 on:
   workflow_dispatch:
   push:
-    branches: [release/sciplot-1.1]
+    branches: ["release/**"]
+  pull_request:
+    paths: ["desktop/**", "src-tauri/**", "packaging/**", "tests/**", "*.py", "*.js", "*.css", "desktop.html", "package*.json", ".github/workflows/sciplot-preview.yml"]
 
 permissions:
   contents: read
@@ -66,6 +68,9 @@ jobs:
           python -m pip install -r packaging/requirements.txt
           python -m pytest tests -q
           npm test
+          node tests/updates.cjs
+          node tests/topics.cjs
+          node tests/palette.cjs
           cargo --version
       - name: Build and test Rust library bindings
         run: |
@@ -89,6 +94,20 @@ jobs:
       - name: Test native WebView and package for macOS or Linux
         if: runner.os != 'Windows'
         run: sh packaging/preview-unix.sh
+      - name: Install and upgrade on an isolated Windows runner
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = (Resolve-Path dist/SciPlot-Desktop-Setup-x64.exe).Path
+          $exe = "$env:LOCALAPPDATA\Programs\SciPlot\bin\SciPlot.exe"
+          foreach ($pass in 1,2) {
+            $worker = Start-Process -FilePath $setup -ArgumentList '/S' -WindowStyle Hidden -Wait -PassThru
+            if ($worker.ExitCode -ne 0 -or (Get-FileHash $exe).Hash -ne (Get-FileHash dist/preview/SciPlot.exe).Hash) {
+              throw "Installation check failed"
+            }
+          }
+      - name: Verify the packaged offline engine and translation
+        run: python tests/verify-native-package.py
       - name: Print WebView diagnostics
         if: failure()
         shell: bash

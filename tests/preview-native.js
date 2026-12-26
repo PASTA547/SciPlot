@@ -172,10 +172,17 @@
           "paired view",
         );
         active(".paper-pair").click();
-        for (let i = 0; i < 5; i++)
+        // The initial viewport depends on the host display and scrollbar width.
+        const columns = () => Number(active(".paper-pages").dataset.columns);
+        check(columns() === 1, "single-page layout");
+        for (let i = 0; i < 10 && columns() < 3; i++)
           active(".paper-bar .bar-sep + button").click();
         await wait(
-          () => Number(active(".paper-pages").dataset.columns) >= 3,
+          () => columns() >= 3 &&
+            [...active(".paper-pages").querySelectorAll(".paper-sheet canvas")]
+              .filter((canvas) => canvas.width > 0 && canvas.height > 0 &&
+                canvas.parentElement.offsetTop === active('[data-page="9"]').offsetTop)
+              .length >= 3,
           "zoom out",
         );
         window.dispatchEvent(

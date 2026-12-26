@@ -1,22 +1,22 @@
-# SciPlot Desktop v1.0.1 (`1.0.1`)
+# SciPlot 1.1.0 · User guide
 
 [中文说明](DESKTOP.zh-CN.md)
 
-## Installation
+## Installation and upgrades
 
-Download the package for your system and processor from [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/latest), or build from source. After installation the app runs locally without Python or Node.js.
+Choose your OS and CPU on [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.0). Every package has a matching `.sha256` file. Download names retain Desktop for compatibility with older update checkers. The app is called SciPlot.
 
-| System | Package | Steps |
+| Platform | Package | Installation |
 | --- | --- | --- |
-| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | Run it as your usual user (if Windows SmartScreen prompts, choose **More info → Run anyway**), then open SciPlot Desktop from the Desktop or Start menu. |
-| Mac with Apple silicon | `SciPlot-Desktop-mac-arm64.dmg` | Open the disk image and drag SciPlot Desktop to Applications. |
-| Intel Mac | `SciPlot-Desktop-mac-x64.dmg` | Use the same steps with the Intel build. |
-| Ubuntu / Debian | `SciPlot-Desktop-linux-x64.deb` or `-arm64.deb` | From the download folder run `sudo apt install ./SciPlot-Desktop-linux-x64.deb` with the matching file name. Open SciPlot Desktop from the app menu. |
-| Other compatible Linux desktops | `SciPlot-Desktop-linux-x64.tar.gz` or `-arm64.tar.gz` | Extract into a new writable directory and run `./sciplot-desktop/sciplot-desktop` as a regular user. |
+| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | Quit SciPlot and run the installer as your regular user. The Microsoft bootstrapper needs internet access if WebView2 is missing. |
+| Mac with Apple silicon | `SciPlot-Desktop-mac-arm64.dmg` | Check About This Mac. Open the DMG and drag SciPlot to Applications. |
+| Intel Mac | `SciPlot-Desktop-mac-x64.dmg` | Use the Intel DMG and follow the same steps. |
+| Ubuntu / Debian | `SciPlot-Desktop-linux-x64.deb` or `-arm64.deb` | Run `sudo apt install ./SciPlot-Desktop-linux-x64.deb` in Downloads, substituting the correct filename. Launch SciPlot from the app menu. |
+| Linux portable | `SciPlot-Desktop-linux-x64.tar.gz` or `-arm64.tar.gz` | Extract into a new folder and run `./SciPlot/SciPlot` as a regular user. |
 
-On Mac, check **About This Mac** for the chip. macOS builds use a local ad-hoc signature and are not Apple-notarized, so Gatekeeper may block the first launch; verify the `.sha256` checksum from the official release, then allow it under **System Settings → Privacy & Security → Open Anyway** (or run `xattr -dr com.apple.quarantine "/Applications/SciPlot Desktop.app"` after verifying the source), or build from reviewed source. Close the window to keep SciPlot in the Dock, or press ⌘Q to quit. Use ⌘K to search and ⌘W to close a paper tab.
+Windows setup is unsigned. macOS requires version 14 or newer. Mac builds use an ad-hoc signature and have no Apple notarization. The OS may show a warning. Verify the source and checksum before opening. Use ⌘K to search, ⌘W to close a PDF tab, ⇧⌘W to close the window and ⌘Q to quit.
 
-On Linux, `uname -m` reports `x86_64` for x64 and `aarch64` for ARM64. The target is a modern glibc desktop with GTK 3, starting with Ubuntu 22.04. Portable builds need Chromium sandbox support. If user namespaces are restricted, use the installed package on a supported distribution.
+On Linux, `uname -m` returns `x86_64` for x64 or `aarch64` for ARM64. Builds target Ubuntu 22.04 and compatible glibc desktops. Portable archives still need WebKitGTK 4.1, GTK 3, OpenSSL 3, libxdo and a desktop file portal. Keep system libraries current and prefer the DEB where available. The PDF engine, OCR data and translation model ship with every package. You do not need to install Python, Node.js or a database.
 
 ## Choose a library
 
@@ -25,6 +25,10 @@ Choose an empty writable folder outside the application, your reference manager 
 SciPlot remembers Zotero and EndNote connections and the Crossref lookup setting separately for each library. New libraries start with no sources and online lookup off. All libraries share the theme, window size, position and maximized state on this computer. If you disconnect a monitor, an off-screen window reopens on the main display.
 
 ## Migrate a gallery
+
+**Upgrading from the 1.0.x app** — Quit the previous version and back up the library folder and any linked PDFs. Use **Choose library** to open the existing directory containing `library.json` or a complete copy. Figures, favorites, tags, palettes and notes load without re-extracting PDFs. Reconnect Zotero and EndNote, then review language, theme, translation and update preferences in the separate app profile. Keep only one app open on a library at a time. To roll back, quit SciPlot and open the pre-upgrade backup with the previous app.
+
+**Migrating from Web or CLI**
 
 1. Use **Export records** in your original browser profile and gallery. Keep the JSON backup.
 2. Choose **Settings → Migrate old library** in an empty Desktop library. Select the folder containing papers.csv and figures.csv, or the SciPlot/1 output folder containing catalog.json. Migrate before syncing.
@@ -87,4 +91,4 @@ Translation is off by default. In the Chinese interface, enable 中文翻译 to 
 
 ## Backup, upgrade and uninstall
 
-Quit and copy the entire library folder, including papers, records, jobs, originals, zotero.json and duplicates.json. Back up externally linked PDFs separately. An exported records file contains no PDFs or images. Close the app before upgrades. Uninstalling SciPlot Desktop retains libraries and preferences. Reopen a backup via Choose library. Preferences are in the SciPlot Desktop folder under `%APPDATA%` on Windows, `~/Library/Application Support` on macOS, or `$XDG_CONFIG_HOME` (normally `~/.config`) on Linux. When moving a library between computers, select it again and reconnect any external PDF sources whose paths changed.
+Quit and copy the entire library folder, including papers, records, jobs, originals, zotero.json and duplicates.json. Back up externally linked PDFs separately. An exported records file contains no PDFs or images. Close the app before upgrades. Uninstalling leaves the library in place. The internal configuration folder is `com.sciplot.preview` for compatibility with the Windows alpha. It lives under `%APPDATA%` on Windows, `~/Library/Application Support` on macOS or `$XDG_CONFIG_HOME` (normally `~/.config`) on Linux. After a move, select the library again and reconnect sources whose paths changed.
