@@ -8,7 +8,7 @@
   <a href="https://pasta547.github.io/SciPlot/demo/?lang=zh&amp;watch=1"><strong>观看 56 秒实机演示</strong></a>
 </p>
 
-[![播放 SciPlot 实机演示，查看从个人论文中提图、跨文献浏览、收藏配色和回到原文的操作](demo/cover-zh.webp)](https://pasta547.github.io/SciPlot/demo/?lang=zh&watch=1)
+[![观看 SciPlot 实机提图与收藏演示](https://pasta547.github.io/SciPlot/demo/cover-zh.webp)](https://pasta547.github.io/SciPlot/demo/?lang=zh&watch=1)
 
 文献管理软件通常按篇整理论文，找图却得逐篇打开 PDF、翻到对应页。**SciPlot 从本地 PDF、Zotero 和 EndNote 中提取图表，让每张图都能单独检索和收藏，同时保留它与原论文的联系。** 你可以跨论文比较构图、配色和标注，也可以对照图表、图注和摘要，快速判断一篇论文是否值得精读。
 
@@ -18,7 +18,7 @@
 - **把好图和设计思路一起留下。** 单独收藏某张图，写下值得借鉴的细节。多面板图可以另存子图，整图裁切不准时也能回到原页校正，保留原有收藏和备注。
 - **配色可以单独收藏。** 从整图或框选区域提取色系，复制 HEX 或 RGB 色值。在「收藏 → 色系」中集中查看，随时回到来源图。
 
-[![SciPlot 图库实机界面，按论文展示图表，左侧保留文献分类，顶部可筛选图型和标签](preview-zh.png)](https://pasta547.github.io/SciPlot/demo/?lang=zh)
+[![按论文、文献分类和图型浏览图库](https://pasta547.github.io/SciPlot/preview-zh.png)](https://pasta547.github.io/SciPlot/demo/?lang=zh)
 
 [浏览 8 篇论文的 46 张图](https://pasta547.github.io/SciPlot/demo/?lang=zh) · [打开一张多面板地图试试取色](https://pasta547.github.io/SciPlot/demo/?lang=zh&figure=built-1)
 
@@ -28,7 +28,7 @@
 
 **需要细节时，直接回到原文。** 点击图旁的 PDF 页码，在 SciPlot 内直接打开对应页。支持连续上下滚动、双页并排和多标签阅读，切换论文或关闭原文后仍可回到图库。
 
-[![在同一窗口查看论文图表和摘要，点击 PDF 页码即可回到图表所在页](demo/context-zh.webp)](https://pasta547.github.io/SciPlot/demo/?lang=zh&figure=built-1)
+[![对照查看示例地图、图注和论文摘要](https://pasta547.github.io/SciPlot/demo/context-zh.webp)](https://pasta547.github.io/SciPlot/demo/?lang=zh&figure=built-1)
 
 [在线演示](https://pasta547.github.io/SciPlot/demo/?lang=zh)提供原文摘要和双语图件简介，收藏与编辑保存在当前浏览器。提取 PDF 图表、同步文献库、阅读原文和校正裁切请使用桌面应用。
 

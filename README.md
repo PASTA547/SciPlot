@@ -8,7 +8,7 @@
   <a href="https://pasta547.github.io/SciPlot/demo/?lang=en&amp;watch=1"><strong>Watch the 56-second demo</strong></a>
 </p>
 
-[![Watch SciPlot extract, compare and organize figures from real papers on Windows](demo/cover-en.webp)](https://pasta547.github.io/SciPlot/demo/?lang=en&watch=1)
+[![Watch SciPlot extract and organize figures on Windows](https://pasta547.github.io/SciPlot/demo/cover-en.webp)](https://pasta547.github.io/SciPlot/demo/?lang=en&watch=1)
 
 Reference managers organize papers. Finding a particular figure can still mean opening dozens of PDFs. **SciPlot extracts figures from local PDFs, Zotero and EndNote so you can search and save individual figures while keeping each one linked to its paper.** Compare layouts, colors and annotations across studies, or read the figures alongside captions and abstracts to decide which papers deserve a closer look.
 
@@ -18,7 +18,7 @@ Reference managers organize papers. Finding a particular figure can still mean o
 - **Keep a visual reference collection.** Star individual figures and note how a layout handles scale, uncertainty or comparisons. Save a single panel separately or adjust the crop without losing your notes.
 - **Collect palettes independently.** Sample the whole figure or select a region, copy HEX or RGB values and revisit saved palettes from **Favorites → Palettes**. Each palette links back to its figure.
 
-[![SciPlot on Windows showing four figures from the same paper, the collection tree and filters](preview-en.png)](https://pasta547.github.io/SciPlot/demo/?lang=en)
+[![Browse figures by paper, collection and chart type](https://pasta547.github.io/SciPlot/preview-en.png)](https://pasta547.github.io/SciPlot/demo/?lang=en)
 
 [Explore all 46 figures from eight papers](https://pasta547.github.io/SciPlot/demo/?lang=en) · [Try sampling a map palette](https://pasta547.github.io/SciPlot/demo/?lang=en&figure=built-1)
 
@@ -28,7 +28,7 @@ Reference managers organize papers. Finding a particular figure can still mean o
 
 **Check the source.** Click a figure’s PDF page number to open the original page in a new tab inside SciPlot. Scroll continuously, view pages side by side and switch among papers without losing your place in the gallery.
 
-[![A map with its source title, notes, PDF page link and the original abstract beside it](demo/context-en.webp)](https://pasta547.github.io/SciPlot/demo/?lang=en&figure=built-1)
+[![Explore the map alongside its caption and abstract](https://pasta547.github.io/SciPlot/demo/context-en.webp)](https://pasta547.github.io/SciPlot/demo/?lang=en&figure=built-1)
 
 The [online demo](https://pasta547.github.io/SciPlot/demo/?lang=en) uses published examples and stores your edits in this browser. It includes original abstracts and short bilingual figure descriptions. **Download the app** to extract figures, sync your library, read PDFs and edit crops.
 
