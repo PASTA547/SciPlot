@@ -566,7 +566,8 @@
   }
 
   let updateInfo,
-    checking = false;
+    checking = false,
+    togglingAuto = false;
   async function changeUpdate(action, params = {}) {
     const result = await call("updates", { action, ...params });
     updateInfo = result;
@@ -714,14 +715,18 @@
     box.id = "autoUpdates";
     box.type = "checkbox";
     box.checked = info.enabled;
+    box.disabled = togglingAuto;
     box.onchange = async () => {
+      togglingAuto = true;
       box.disabled = true;
       try {
         const data = await changeUpdate("enable", { enabled: box.checked });
         if (data.enabled) await checkUpdates();
       } catch (e) {
-        paintUpdates();
         fail(e);
+      } finally {
+        togglingAuto = false;
+        paintUpdates();
       }
     };
     const label = tag("label");
@@ -732,7 +737,7 @@
         : tr("检查更新", "Check for updates"),
       () => checkUpdates(true),
     );
-    check.disabled = checking;
+    check.disabled = checking || togglingAuto;
     check.id = "checkUpdates";
     const tools = row(
       tag("strong", "SciPlot Desktop v" + info.current),

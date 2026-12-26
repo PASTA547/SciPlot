@@ -16,7 +16,7 @@ class LibraryTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root = Path(tmp.name).resolve()
         self.source = self.root / "论文"
         self.source.mkdir()
         self.out = self.root / "library"

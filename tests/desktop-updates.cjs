@@ -141,7 +141,9 @@ app.on("browser-window-created", (_, w) => {
       );
       assert.equal(opened.length, 0);
       await click("#autoUpdates");
-      await wait("!document.getElementById('autoUpdates').checked");
+      await wait(
+        "!document.getElementById('autoUpdates')?.checked && !document.getElementById('autoUpdates')?.disabled && document.querySelector('#updatePanel')?.textContent.includes('仅手动检查')",
+      );
       await reload();
       await click("button[lang=en]");
       await click("#settings");
@@ -175,7 +177,9 @@ app.on("browser-window-created", (_, w) => {
       assert.equal(apiHits, 3);
       mode = "static";
       await click("#autoUpdates");
-      await wait("document.querySelector('#autoUpdates')?.checked");
+      await wait(
+        "document.querySelector('#autoUpdates')?.checked && !document.querySelector('#autoUpdates')?.disabled && !document.querySelector('#checkUpdates')?.disabled && document.querySelector('#updatePanel')?.textContent.includes('Checks daily')",
+      );
       await click("#checkUpdates");
       await wait("document.querySelector('#updateDialog[open]')");
       assert.equal(opened.length, 1);
