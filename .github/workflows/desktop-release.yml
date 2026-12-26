@@ -1,0 +1,82 @@
+name: Publish verified desktop packages
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.1)"
+        required: true
+        type: string
+      run_id:
+        description: "Verified SciPlot native desktop workflow run ID"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - name: Verify run conclusion, tag commit, and release
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^(desktop-)?v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid tag: $TAG"; exit 1; }
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "Invalid run_id: $RUN_ID"; exit 1; }
+
+          RUN_CONCLUSION=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq '.conclusion')
+          RUN_SHA=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq '.head_sha')
+          echo "Run $RUN_ID: conclusion=$RUN_CONCLUSION sha=$RUN_SHA"
+          test "$RUN_CONCLUSION" = "success"
+
+          REF_TYPE=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" --jq '.object.type')
+          REF_SHA=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" --jq '.object.sha')
+          if [ "$REF_TYPE" = "tag" ]; then
+            TAG_SHA=$(gh api "repos/${GITHUB_REPOSITORY}/git/tags/${REF_SHA}" --jq '.object.sha')
+          else
+            TAG_SHA="$REF_SHA"
+          fi
+          echo "Tag $TAG points to commit $TAG_SHA"
+          test "$TAG_SHA" = "$RUN_SHA"
+
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json tagName,isDraft,url
+
+      - name: Download verified macOS and Linux artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p raw staging
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" --dir raw \
+            -n SciPlot-darwin-arm64 \
+            -n SciPlot-darwin-x64 \
+            -n SciPlot-linux-x64 \
+            -n SciPlot-linux-arm64
+          find raw -type f -exec mv -t staging {} +
+          ls -la staging
+
+      - name: Verify expected files and SHA-256 checksums
+        working-directory: staging
+        run: |
+          set -euo pipefail
+          for f in \
+            SciPlot-Desktop-mac-arm64.dmg \
+            SciPlot-Desktop-mac-x64.dmg \
+            SciPlot-Desktop-linux-x64.deb \
+            SciPlot-Desktop-linux-x64.tar.gz \
+            SciPlot-Desktop-linux-arm64.deb \
+            SciPlot-Desktop-linux-arm64.tar.gz; do
+            test -s "$f"
+            test -s "$f.sha256"
+          done
+          sha256sum -c *.sha256
+
+      - name: Upload verified assets to GitHub Release
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" staging/* --clobber
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name)\t\(.size)\t\(.state)"'
