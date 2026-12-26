@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>把你本地收集的论文 PDF，变成完全属于自己的 100% 离线个人图库。</strong><br>
-  <strong>SciPlot Desktop</strong> 支持从 Zotero 和 EndNote 导入论文，在多页阅读器中校正图框，并在本地完成 OCR 和英译中。v1.0 已发布 Windows 安装包，本分支增加 macOS 和 Linux 原生构建。
+  <strong>SciPlot Desktop</strong> 支持从 Zotero 和 EndNote 导入论文，在多页阅读器中校正图框，并在本地完成 OCR 和英译中。v1.0 已发布 Windows 安装包，并已补齐通过 GitHub Actions 原生实测的 macOS（Apple 芯片 / Intel）与 Linux（x64 / ARM64）构建。
 </p>
 
 <p align="center">

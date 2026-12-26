@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>A private, 100% offline personal figure library built from your own research papers.</strong><br>
-  <strong>SciPlot Desktop</strong> imports local papers from Zotero and EndNote, with a multi-page reader, figure editing, offline OCR and translation. The v1.0 release is for Windows. This branch adds native builds for macOS and Linux.
+  <strong>SciPlot Desktop</strong> imports local papers from Zotero and EndNote, with a multi-page reader, figure editing, offline OCR and translation. The v1.0 release ships the Windows installer, alongside native macOS (Apple Silicon &amp; Intel) and Linux (x64 &amp; ARM64) builds verified in GitHub Actions.
 </p>
 
 <p align="center">
