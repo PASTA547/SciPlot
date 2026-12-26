@@ -1,4 +1,4 @@
-"""Native test packaging. Keep all formats out of the stable release channel."""
+"""Build native Tauri installers using the filenames understood by the 1.0 updater."""
 import plistlib
 import shutil
 import subprocess
@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 from PIL import Image
-from native import checksum, host, package_mac
+from native import TARGETS, checksum, host, package_mac
 from preview import ROOT, BUILD, STAGE, VERSION
 
 NAME = "SciPlot"
@@ -21,8 +21,8 @@ def docs(folder, mac):
     install = ("Drag SciPlot to Applications." if mac else
                "Install the DEB or unpack the archive and run ./SciPlot/SciPlot. The archive needs system WebKitGTK 4.1 and GTK 3.")
     for file, start, intro, end in [
-        ("DESKTOP.zh-CN.md", "## 从旧版迁移", how + " 测试时请选择空文件夹或完整图库副本。", "退出后备份图库文件夹和外部 PDF。"),
-        ("DESKTOP.md", "## Migrate a gallery", install + " Choose an empty folder or a complete test copy.", "Quit before backing up your library and linked PDFs.")
+        ("DESKTOP.zh-CN.md", "## 从旧版迁移", how + " 升级前请退出旧版并备份图库。", "退出后备份图库文件夹和外部 PDF。"),
+        ("DESKTOP.md", "## Migrate a gallery", install + " Close the previous version and back up your library before upgrading.", "Quit before backing up your library and linked PDFs.")
     ]:
         data = (STAGE/file).read_text("utf-8")
         text = data[data.index(start):].strip().rsplit("\n\n",1)[0]
@@ -68,7 +68,7 @@ def linux_layout(folder, arch):
         f"Package: sciplot-preview\nVersion: {VERSION.replace('-', '~')}\nArchitecture: {arch}\n"
         "Maintainer: SciPlot contributors <noreply@users.noreply.github.com>\n"
         "Section: science\nPriority: optional\n"
-        "Depends: libwebkit2gtk-4.1-0, libgtk-3-0, libssl3, xdg-utils, xdg-desktop-portal\n"
+        "Depends: libc6 (>= 2.35), libwebkit2gtk-4.1-0, libgtk-3-0 | libgtk-3-0t64, libssl3 | libssl3t64, libxdo3, xdg-utils, xdg-desktop-portal\n"
         "Description: SciPlot local figure library for research PDFs\n","utf-8")
     return target
 
@@ -77,17 +77,17 @@ def package():
     key = host()
     if not key.startswith(("darwin-", "linux-")):
         raise RuntimeError("Build on macOS or Linux")
-    base = f"SciPlot-{VERSION}-{key}"
+    spec = TARGETS[key]
     with tempfile.TemporaryDirectory(dir=BUILD) as scratch:
         folder = Path(scratch)
         if key.startswith("darwin-"):
-            image = OUT/(base+".dmg")
+            image = OUT/spec["installer"]
             app_layout(folder)
             package_mac(folder, image, NAME)
             checksum(image)
         else:
             target = linux_layout(folder,"amd64" if key.endswith("-x64") else "arm64")
-            deb, archive = OUT/(base+".deb"), OUT/(base+".tar.gz")
+            deb, archive = OUT/spec["installer"], OUT/spec["portable"]
             subprocess.run(["dpkg-deb","--root-owner-group","-Zxz","--build",folder,deb],check=True)
             subprocess.run(["dpkg-deb","--info",deb],check=True)
             (target/"resources/.portable").touch()

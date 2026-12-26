@@ -339,15 +339,10 @@
                 "上次使用的图库暂时不可用，请重新选择。",
                 "The previous library is unavailable. Choose it again.",
               )
-            : window.sciHost
-              ? tr(
-                  "测试版请使用空文件夹或完整的图库副本，避免修改日常图库。",
-                  "Use an empty folder or a full library copy to keep your working library separate.",
-                )
-              : tr(
-                  "选择一个空文件夹，或打开已有的 SciPlot 图库。",
-                  "Choose an empty folder or open a SciPlot library.",
-                ),
+            : tr(
+                "选择一个空文件夹，或打开已有的 SciPlot 图库。请先退出正在使用同一图库的旧版程序。",
+                "Choose an empty folder or open an existing SciPlot library. Close any older app using this library first.",
+              ),
         ),
         btn(
           tr("选择图库位置", "Choose library"),

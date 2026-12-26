@@ -53,8 +53,7 @@ Build-PreviewHost
 Invoke-PreviewPython packaging/preview.py stage
 & $NSIS /V2 /INPUTCHARSET UTF8 "$PSScriptRoot\preview.nsi"
 if ($LASTEXITCODE) { throw 'NSIS build failed' }
-$version = (Get-Content -LiteralPath 'dist\preview\.sciplot-preview' -Raw).Trim()
-$package = Get-Item -LiteralPath "dist\SciPlot-$version-Setup-x64.exe"
+$package = Get-Item -LiteralPath "dist\SciPlot-Desktop-Setup-x64.exe"
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $package.FullName).Hash.ToLowerInvariant()
 Set-Content -LiteralPath ($package.FullName + '.sha256') -Encoding ascii -Value ($hash + '  ' + $package.Name)
 $package | Select-Object FullName,Length

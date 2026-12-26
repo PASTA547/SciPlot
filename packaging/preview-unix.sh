@@ -17,6 +17,14 @@ python -m PyInstaller --clean --distpath .build/frozen --workpath .build/temp \
   --collect-all sentencepiece --exclude-module pytest desktop_engine.py
 python packaging/preview.py ui
 cargo test --release --locked --manifest-path src-tauri/Cargo.toml
+PYTHONPATH="$PWD" python tests/prepare_desktop.py
+cargo build --release --locked --manifest-path src-tauri/Cargo.toml --features native-qa
+python packaging/preview.py stage
+if [ "$(uname -s)" = Linux ] && [ -z "${DISPLAY:-}" ]; then
+  dbus-run-session -- xvfb-run -a -s "-screen 0 1920x1080x24" python tests/preview-smoke.py
+else
+  python tests/preview-smoke.py
+fi
 cargo build --release --locked --manifest-path src-tauri/Cargo.toml
 python packaging/preview.py stage
 python packaging/preview_unix.py

@@ -44,7 +44,7 @@ fn release_url(url: &str, asset: &str) -> bool {
 pub fn dispatch(home: &Path, portable: bool, key: &str, p: V) -> Result<V> {
     let prefs = home.join("updates.json");
     match key {
-        "update_read" => read(&prefs, json!({"enabled":false})),
+        "update_read" => read(&prefs, json!({"enabled":true})),
         "update_write" if p.is_object() => {
             write(&prefs, &p)?;
             Ok(V::Null)

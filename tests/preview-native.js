@@ -179,7 +179,11 @@
           "zoom out",
         );
         window.dispatchEvent(
-          new KeyboardEvent("keydown", { key: "w", ctrlKey: true }),
+          new KeyboardEvent("keydown", {
+            key: "w",
+            ctrlKey: sciHost.platform !== "darwin",
+            metaKey: sciHost.platform === "darwin",
+          }),
         );
         await wait(() => all(".paper-work").length === 1, "close active tab");
         SciPDF.closePaper(p.sha256);
@@ -227,13 +231,13 @@
         q("button[lang=en]").click();
         all(".sci-appearance button")[2].click();
         const status = await call("updates", { action: "status" });
-        check(!status.enabled && !status.show, "preview updates off");
+        check(!status.enabled && !status.show, "update opt-out respected");
         await step("ordered records, language, theme, update isolation");
       }
       check(report.errors.length === 0, "uncaught webview errors");
       report.passed = true;
     } catch (e) {
-      report.failure = String(e.stack || e);
+      report.failure = String(e) + "\n" + String(e.stack || "");
       report.visible = document.body?.innerText?.slice(-430);
     } finally {
       report.finished = true;

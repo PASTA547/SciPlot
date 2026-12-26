@@ -117,7 +117,12 @@ impl Service {
                 let field = s(&p["field"]);
                 let mut mode = p["mode"].clone();
                 if field == "root" {
-                    let Some(dir)=dialog().set_title("SciPlot · 选择空目录或测试图库副本 / Choose an empty folder or library copy").pick_folder() else{return Ok(V::Null)};
+                    let Some(dir) = dialog()
+                        .set_title("SciPlot · 选择空目录或已有图库 / Choose an empty folder or existing library")
+                        .pick_folder()
+                    else {
+                        return Ok(V::Null);
+                    };
                     return self.library()?.select(dir);
                 }
                 if matches!(field, "Zotero" | "EndNote")
