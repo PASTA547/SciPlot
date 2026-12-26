@@ -8,6 +8,7 @@ All notable changes to **SciPlot** are documented in this file.
 
 #### Added
 - **Full cross-platform native Desktop installers on GitHub Releases:** Shipped verified standalone installers alongside `.sha256` checksums for **Windows x64** (`.exe`), **macOS Apple Silicon & Intel** (`.dmg`), and **Linux x64 & ARM64** (`.deb` installers and portable `.tar.gz` archives), all built from the same commit with bundled PDF worker, offline EN/ZH OCR, and offline EN→ZH translation.
+- **Redesigned figure preview lightbox & local abstract panel (`shelf.js`, `shelf.css`, `desktop_engine.py`, `desktop/main.cjs`, `desktop/ui.js`):** Centered the paper title above the figure (with translated Chinese subtitle below when Chinese translation is enabled), added smooth zoom/pan shortcuts (`+`/`−`, scroll zoom, drag pan, `0` reset), and expanded the **Abstract** section in the right sidebar — falling back to non-blocking local extraction from the first two PDF pages when a paper has no saved abstract.
 - **Per-platform update manifests (`desktop/targets.json`, `desktop/updates.cjs`):** Each OS, CPU architecture, and Linux portable installation checks its matching static GitHub Pages feed and opens the exact compatible installer download link.
 - **macOS EndNote `.enlp` package support & native shortcuts:** Selecting an EndNote `.enlp` library package on macOS resolves its managed `.Data/PDF` directory directly; added macOS menu bindings for `⌘W` (close active PDF tab), `⇧⌘W` (close window), `⌘K` (search), and `⌘Q` (quit).
 
@@ -22,6 +23,7 @@ All notable changes to **SciPlot** are documented in this file.
 
 #### 新增功能
 - **GitHub Releases 全平台原生桌面安装包正式上线：** 同步发布经实测验证的 **Windows x64**（`.exe`）、**macOS（Apple 芯片 / Intel `.dmg`）** 与 **Linux（x64 / ARM64 `.deb` 安装包及 `.tar.gz` 便携包）** 全部 7 个安装包与 `.sha256` 校验文件，内置完整离线 PDF 引擎、中英文 OCR 与本地英译中模型。
+- **大图预览顶栏居中标题与侧栏本地摘要展示（`shelf.js`、`shelf.css`、`desktop_engine.py`、`desktop/main.cjs`、`desktop/ui.js`）：** 预览弹窗顶部居中显示论文原题（开启「中文翻译」后在下方以小字显示中文译题），支持单击放大、滚轮/`+`/`−` 缩放、拖动平移与 `0` 键复位；右侧栏默认展开「摘要」，当题录无摘要时在后台非阻塞地尝试从 PDF 前两页提取本地摘要并缓存（不覆盖已保存题录）。
 - **分平台自动更新清单（`desktop/targets.json`、`desktop/updates.cjs`）：** 按操作系统、芯片架构与 Linux 便携版分别匹配对应的静态 GitHub Pages 清单与精准安装包下载链接。
 - **macOS EndNote `.enlp` 包识别与原生快捷键：** macOS 支持直接选择 `.enlp` 文献库包并定位其 `.Data/PDF` 目录；完善 `⌘W`（关闭当前论文标签）、`⇧⌘W`（关闭窗口）、`⌘K`（搜索）与 `⌘Q`（退出）原生菜单绑定。
 
