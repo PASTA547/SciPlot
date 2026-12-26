@@ -298,7 +298,8 @@
     paintTheme();
     window.SciPDF?.sync();
     window.DesktopUI?.localize();
-    const title=tr("论文图件灵感库","Figure library");
+    window.SciDemo?.localize();
+    const title=window.SciDemo?tr("在线示例图库","Interactive demo"):tr("论文图件灵感库","Figure library");
     SciTheme.setTitle("SciPlot · "+title);
     $("subtitle").textContent=title;
     if($("buildGuide"))$("buildGuide").textContent=tr("从 PDF 建库","Build from PDFs");
@@ -334,7 +335,7 @@
     $("library").hidden=palettes;
     $("paletteGrid").hidden=!palettes;
     $("query").placeholder=palettes?tr("搜索来源、标签或色值","Search sources, tags or colors"):tr("搜索题名、图注、标签或备注","Search titles, captions, tags or notes");
-    if(window.DesktopUI&&!palettes)$("query").placeholder=tr("搜索论文、摘要、图注、标签或备注","Search papers, abstracts, captions, tags or notes");
+    if((window.DesktopUI||window.SciDemo)&&!palettes)$("query").placeholder=tr("搜索论文、摘要、图注、标签或备注","Search papers, abstracts, captions, tags or notes");
     const query=$("query").value.toLowerCase().trim().split(/\s+/),pid=$("paperFilter").value;
     let m=0,total=0;visible=[];
     const filtered=!!(window.DesktopFolders?.current()||collection||query[0]||pid||chart.values().length||tags.values().length||topics.active());
@@ -449,7 +450,7 @@
       window.DesktopUI?.restored(changed);
     }catch(err){alert(err.message);}
   };
-  if(window.DesktopUI)window.gallery={
+  if(window.DesktopUI||window.SciDemo)window.gallery={
     reorder(){reorderPapers();filter(true);},
     folder(){
       collection=previous=null;
@@ -461,7 +462,7 @@
       const collapsed=new Set(sections.filter(s=>s.grid.hidden).map(s=>s.section.id));
       const state=[chart.snapshot(),tags.snapshot(),topics.snapshot(),stars.mode()];
       const last=collection,old=previous;
-      DesktopUI.populate();records=readRecords();loadLibrary();
+      window.DesktopUI?.populate();records=readRecords();loadLibrary();
       if([...$("paperFilter").options].some(o=>o.value===keep))$("paperFilter").value=keep;
       stars.reset(state[3]);refreshScope();chart.restore(state[0]);tags.restore(state[1]);topics.restore(state[2]);
       for(const s of sections)s.expand(!collapsed.has(s.section.id)&&(!s.isHidden||stars.mode()==='figures'));

@@ -45,6 +45,7 @@
       meta.append(title);
       if(demo){
         const info=items[0].paper;
+        if(info.abstract) section.dataset.abstract=info.abstract;
         section.dataset.journal=info.journal.replace(/ · [0-9]{4}$/, "");
         section.dataset.firstAuthor=info.firstAuthor;
         section.dataset.corresponding=info.corresponding;

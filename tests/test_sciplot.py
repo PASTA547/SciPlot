@@ -126,7 +126,7 @@ class LibraryTests(unittest.TestCase):
 
     def test_offline_palette(self):
         build(self.paper, self.out)
-        for name in ("palette.js", "palette.css"):
+        for name in ("gallery.css", "palette.js", "palette.css"):
             self.assertEqual((self.out/name).read_bytes(), (ROOT/name).read_bytes())
             self.assertIn(name, (self.out/"index.html").read_text("utf-8"))
         image, = (self.out/"figures").rglob("*.png")

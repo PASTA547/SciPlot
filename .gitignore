@@ -45,9 +45,16 @@ Thumbs.db
 *.png
 *.jpg
 *.jpeg
+*.mp4
+!/demo/SciPlot-en.mp4
+!/demo/SciPlot-zh.mp4
 !/preview-zh.png
 !/preview-en.png
 !/preview-reader.png
+!/demo/cover-en.webp
+!/demo/cover-zh.webp
+!/demo/context-en.webp
+!/demo/context-zh.webp
 !/examples/built-1.png
 !/examples/built-1.webp
 !/examples/built-2.png

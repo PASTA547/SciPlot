@@ -9,18 +9,19 @@
 ## 1. Repository Metadata · 仓库信息配置
 
 - **Repository name:** `SciPlot`
-- **About (English):**
-  `100% offline scientific figure library — Desktop app for Windows, macOS & Linux (Zotero/EndNote sync, PDF reader, crop editor, OCR & EN→ZH translation) + zero-server Web/CLI edition. AGPL-3.0.`
-- **About (中文参考):**
-  `100% 离线个人科研论文图件库：提供 Windows / macOS / Linux 桌面端（Zotero/EndNote 同步、多页 PDF 阅读、交互校正、离线 OCR 与英译中）及静态网页/CLI 版。AGPL-3.0 开源。`
-- **Topics:**
-  `scientific-visualization` `pdf-extraction` `research-tools` `figure-gallery` `offline` `zotero` `electron` `pymupdf` `bilingual`
+- **About (English)**
+  `Turn PDFs from your computer, Zotero and EndNote into a searchable figure library. Compare designs across papers, collect palettes and read figures alongside abstracts or the original PDF. Windows, macOS and Linux.`
+- **About (中文参考)**
+  `从本地 PDF、Zotero 和 EndNote 提取图表，建立可检索的个人图库。跨论文比较画法、收藏配色，结合图表与摘要快速了解论文，一键回到 PDF 原页。支持 Windows、macOS 和 Linux。`
+- **Website · 在线演示** [https://pasta547.github.io/SciPlot/demo/](https://pasta547.github.io/SciPlot/demo/)
+- **Topics**
+  `scientific-visualization` `pdf-extraction` `research-tools` `figure-gallery` `offline` `zotero` `endnote` `tauri` `pymupdf` `bilingual`
 
 ---
 
 ## 2. Pre-Publish Audit · 发布前自查
 
-- [ ] **Clean file tree:** Run `git status --short` and `git ls-files` to confirm only source files, bilingual docs, tests, license texts, preview screenshots (`preview-en.png`, `preview-zh.png`), and the 46 credited example PNG/WebP pairs are staged.
+- [ ] **Clean file tree:** Run `git status --short` and `git ls-files` to confirm only source files, bilingual docs, tests, license texts, preview screenshots, reviewed `demo/` assets (including the two web videos), and the 46 credited example PNG/WebP pairs are staged.
 - [ ] **Zero private leaks:** Confirm no local PDFs, `private/`, `catalog.json`, `report.json`, `review/`, personal record backups, secrets, or personal filesystem paths are staged.
 - [ ] **License file intact:** Keep the included **[GNU AGPL-3.0](LICENSE)** license (matching Zotero & PyMuPDF) and bundled third-party notices (`CREDITS.md`, `packaging/models.md`).
 - [ ] **Third-party image review:** Before making the repository public, verify third-party redistribution terms for embedded imagery in **`flood-1`** and **`settlement-3`** (see [CREDITS.md](CREDITS.md#embedded-sources--图中引用来源)). Retain [CREDITS.md](CREDITS.md) alongside `examples/`.
@@ -56,4 +57,4 @@ git push -u origin main
    - **Title:** `SciPlot v0.2.0 · Personal Offline Figure Library / 个人离线图件灵感库`
    - **Notes:** Copy the `v0.2.0` section from [CHANGELOG.md](CHANGELOG.md).
 3. If attaching a downloadable ZIP asset, package only the clean tracked files (for example via `git archive --format=zip --prefix=SciPlot-v0.2.0/ -o SciPlot-v0.2.0.zip v0.2.0`).
-4. *(Optional)* Enable **GitHub Pages** on `main` (root `/`) if you want visitors to try the 46-figure interactive demo directly in their browser — then add the live demo link to the GitHub About **Website** field and README header!
+4. Keep GitHub Pages on `main` (root `/`) for the existing update feeds and static gallery. Verify the [Chinese demo](https://pasta547.github.io/SciPlot/demo/?lang=zh) and [English demo](https://pasta547.github.io/SciPlot/demo/?lang=en), both video links and both README covers. Keep the Website field pointed at `/SciPlot/demo/`.

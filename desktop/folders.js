@@ -27,7 +27,9 @@
     year: "year-desc",
     title: "title-asc",
   };
+  let sample = false;
   function init(state) {
+    sample = !!state.sample;
     papers = state.papers;
     if (library !== state.libraryId) {
       library = state.libraryId;
@@ -39,7 +41,10 @@
         : Object.hasOwn(previousOrders, saved)
           ? previousOrders[saved]
           : "pid-asc";
-      collapsed = localStorage.getItem(pref("closed")) === "1";
+      const savedPanel = localStorage.getItem(pref("closed"));
+      collapsed = savedPanel === null && sample
+        ? matchMedia("(max-width: 900px)").matches
+        : savedPanel === "1";
       folded.clear();
     }
     groups = new Map();
@@ -164,6 +169,7 @@
     display();
     if (!ready) return;
     groups.get("").label = tr("全部文献", "All papers");
+    if (sample) groups.get("zotero").label = tr("示例分类", "Sample collections");
     groups.get("unfiled").label = tr("未分类", "Unfiled");
     groups.get("local").label = tr("其他来源", "Other sources");
     host.replaceChildren();
@@ -268,6 +274,7 @@
       }
       function item(id, level) {
         if (q && id && !visible.has(id)) return;
+        if (sample && (id === "unfiled" || id === "local")) return;
         const g = groups.get(id),
           kids = children.get(id) || [],
           hasKids = !!id && kids.length > 0;

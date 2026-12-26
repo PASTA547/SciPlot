@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-demo-page>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; media-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f8f9fa">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Explore figures, abstracts and palettes from eight open-access papers in SciPlot. Watch the desktop walkthrough or try the interactive library.">
+  <title>SciPlot · Interactive figure library</title>
+  <link rel="icon" href="../SciPlot.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../gallery.css">
+  <link rel="stylesheet" href="../shelf.css">
+  <link rel="stylesheet" href="../palette.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../desktop/desktop.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <div class="head">
+    <h1><img src="../SciPlot.svg" alt="">SciPlot<span id="subtitle"></span></h1>
+    <output id="count"></output>
+    <small id="tools"></small>
+    <div class="demo-links">
+      <button type="button" id="watch"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M6 3v14l11-7Z"/></svg><span></span></button>
+      <a id="download" href="https://github.com/PASTA547/SciPlot/releases/latest"></a>
+    </div>
+    <div hidden>
+      <button id="buildGuide"></button><button id="openFolder"></button><input type="file" id="folder" webkitdirectory multiple>
+      <button id="backup"></button><button id="restore"></button><input type="file" id="recordFile" accept=".json">
+    </div>
+  </div>
+  <nav><div>
+    <button type="button" id="folderToggle" aria-controls="folders" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span></span></button>
+    <input id="query" type="search">
+    <div class="shelf-controls" id="controls"></div>
+    <div class="shelf-controls" id="topicControls"></div>
+    <select id="paperFilter"><option value=""></option></select>
+    <button id="reset"></button>
+  </div></nav>
+  <div id="deskLayout">
+    <aside id="folders" hidden></aside>
+    <main>
+      <div class="demo-tip">
+        <span id="hint"></span>
+        <a id="repo" href="https://github.com/PASTA547/SciPlot">GitHub ↗</a>
+      </div>
+      <div id="paletteGrid" class="grid" hidden></div>
+      <div id="empty" hidden></div>
+      <div id="library"></div>
+    </main>
+  </div>
+  <datalist id="shelf-types"></datalist>
+  <dialog id="theater" aria-labelledby="film-title">
+    <div class="movie-header"><strong id="film-title"></strong><button type="button" id="close-film" autofocus>×</button></div>
+    <div class="movie-player">
+      <video id="film" width="1440" height="810" playsinline controls preload="metadata"></video>
+      <button id="play-film" type="button" hidden></button>
+    </div>
+    <p id="movie-error" role="status" hidden></p>
+    <div class="movie-footer"><a id="mp4" download></a><a id="try" href="./"></a></div>
+  </dialog>
+  <script src="../language.js"></script>
+  <script src="../palette.js"></script>
+  <script src="../shelf.js"></script>
+  <script src="../examples.js"></script>
+  <script src="../collection.js"></script>
+  <script src="../topics.js"></script>
+  <script src="../desktop/folders.js"></script>
+  <script src="abstracts.js"></script>
+  <script src="demo.js"></script>
+  <script src="../offline.js"></script>
+</body>
+</html>

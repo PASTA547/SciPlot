@@ -20,7 +20,7 @@ from urllib.parse import quote
 import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ("topics.js", "SciPlot.ico", "SciPlot.svg", "collection.js", "offline.js", "updates.js",
+ASSETS = ("gallery.css", "topics.js", "SciPlot.ico", "SciPlot.svg", "collection.js", "offline.js", "updates.js",
           "language.js", "shelf.css", "shelf.js", "pdf-tabs.js", "palette.js", "palette.css", "theme.js", "theme.css", "LICENSE")
 CAPTION = re.compile(
     r"^((?:(?:Extended Data|Supplementary)\s+)?(?:Fig(?:ure)?\.?|F\s*I\s*G\s*U\s*R\s*E|图|圖)"

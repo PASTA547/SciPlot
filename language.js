@@ -10,6 +10,11 @@
     const saved = localStorage.getItem(key);
     if (saved === "zh" || saved === "en") lang = saved;
   } catch {}
+  // A shared demo link selects its language without overwriting the saved preference.
+  if (document.documentElement.hasAttribute("data-demo-page")) {
+    const requested = new URLSearchParams(location.search).get("lang");
+    if (requested === "zh" || requested === "en") lang = requested;
+  }
   const tr = (zh, en) => lang === "en" ? en : zh;
   // Only translate controlled vocabulary. Persist stable values in both locales.
   const terms = new Map(Object.entries({
