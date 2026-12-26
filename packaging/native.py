@@ -119,8 +119,8 @@ def _sign(target):
     subprocess.run(["codesign", "--force", "--sign", "-", "--timestamp=none", target], check=True)
 
 
-def package_mac(stage, out):
-    bundle = stage / (PRODUCT + ".app")
+def package_mac(stage, out, product=PRODUCT):
+    bundle = stage / (product + ".app")
     # Local ad-hoc inside-out signature for testing. A public notarized release
     # needs a Developer ID and its own signing pipeline.
     macho_files = []
@@ -148,7 +148,7 @@ def package_mac(stage, out):
     _sign(bundle)
     subprocess.run(["codesign", "--verify", "--strict", "--deep", bundle], check=True)
     (stage / "Applications").symlink_to("/Applications", target_is_directory=True)
-    subprocess.run(["hdiutil", "create", "-ov", "-volname", PRODUCT, "-srcfolder", stage,
+    subprocess.run(["hdiutil", "create", "-ov", "-volname", product, "-srcfolder", stage,
                     "-format", "UDZO", out], check=True)
     subprocess.run(["hdiutil", "verify", out], check=True)
 

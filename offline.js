@@ -52,13 +52,13 @@
     filter(false);
   }
   function persist(next){
-    if(window.DesktopUI){DesktopUI.persist(next);records=next;return;}
+    if(window.DesktopUI){const saved=DesktopUI.persist(next);records=next;return saved;}
     try{localStorage.setItem(key,JSON.stringify(next));records=next;}
     catch{throw Error(tr("保存失败，请检查浏览器存储权限或剩余空间。","Save failed. Check browser storage permissions and free space."));}
   }
   async function save(it,patch){
     const latest=readRecords();
-    persist({...latest,[it.id]:{...latest[it.id],...patch}});
+    await persist({...latest,[it.id]:{...latest[it.id],...patch}});
     Object.assign(it,patch);draw(it);
     if(patch.tags)update();
     else{
@@ -445,7 +445,7 @@
       let prompt=changed?tr("导入 "+changed+" 张图的记录？同名字段会被覆盖。","Import records for "+changed+" figure(s)? Matching fields will be overwritten."):tr("导入个人设置？","Import personal settings?");
       if(visibilityChanges)prompt+=tr("将更新 "+visibilityChanges+" 篇文献的隐藏状态。"," This changes visibility for "+visibilityChanges+" paper(s).");
       if(!confirm(prompt+(hasTopics?tr("当前图库的主题设置将被替换。"," This replaces the library’s topic settings."):"")))return;
-      persist(next);applyRecords();topics.load(next[topicKey()]);localize();
+      await persist(next);applyRecords();topics.load(next[topicKey()]);localize();
       window.DesktopUI?.restored(changed);
     }catch(err){alert(err.message);}
   };

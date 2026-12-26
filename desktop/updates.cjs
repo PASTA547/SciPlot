@@ -2,7 +2,8 @@
 
 // No destination or executable is accepted from the renderer or release notes.
 const REPO = "PASTA547/SciPlot";
-const targets = require("./targets.json");
+const targets =
+  typeof sciHost === "undefined" ? require("./targets.json") : sciTargets;
 function targetFor(platform, arch, portable = false) {
   const id = platform + "-" + arch;
   const spec = targets[id];
@@ -17,13 +18,16 @@ function targetFor(platform, arch, portable = false) {
       "https://pasta547.github.io/SciPlot/desktop-version" + suffix + ".json",
   };
 }
-const target = targetFor(
-  process.platform,
-  process.arch,
-  require("node:fs").existsSync(
-    require("node:path").join(__dirname, "../.portable"),
-  ),
-);
+const target =
+  typeof sciHost !== "undefined"
+    ? targetFor(sciHost.platform, sciHost.arch, sciHost.portable)
+    : targetFor(
+        process.platform,
+        process.arch,
+        require("node:fs").existsSync(
+          require("node:path").join(__dirname, "../.portable"),
+        ),
+      );
 const STATIC_FEED = target?.feed;
 const LIST = "https://api.github.com/repos/" + REPO + "/releases?per_page=100";
 const RELEASES = "https://github.com/" + REPO + "/releases";
@@ -33,9 +37,14 @@ const TAG =
 const HOUR = 3600000,
   DAY = 24 * HOUR;
 function compare(a, b) {
-  const x = a.split(".").map(Number),
-    y = b.split(".").map(Number);
-  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+  const x = a.split("-")[0].split(".").map(Number),
+    y = b.split("-")[0].split(".").map(Number);
+  return (
+    x[0] - y[0] ||
+    x[1] - y[1] ||
+    x[2] - y[2] ||
+    Number(b.includes("-")) - Number(a.includes("-"))
+  );
 }
 function link(tag, download, build = target) {
   if (typeof tag !== "string" || !TAG.test(tag))
@@ -182,9 +191,15 @@ async function fetchJson(fetch, url) {
         controller.abort();
         throw Error("Oversized response");
       }
-      pieces.push(Buffer.from(value));
+      pieces.push(value);
     }
-    return JSON.parse(Buffer.concat(pieces).toString("utf8"));
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of pieces) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return JSON.parse(new TextDecoder().decode(bytes));
   } finally {
     clearTimeout(timer);
   }

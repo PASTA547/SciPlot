@@ -6,11 +6,11 @@
 
 <p align="center">
   <strong>A private, 100% offline personal figure library built from your own research papers.</strong><br>
-  <strong>SciPlot Desktop</strong> imports local papers from Zotero and EndNote, with a multi-page reader, figure editing, offline OCR and translation. Native desktop installers for <strong>Windows, macOS (Apple Silicon &amp; Intel), and Linux (x64 &amp; ARM64)</strong> are directly available on GitHub Releases.
+  <strong>SciPlot</strong> imports local papers from Zotero and EndNote, with a multi-page reader, figure editing, offline OCR and translation. Native desktop installers for <strong>Windows, macOS (Apple Silicon &amp; Intel), and Linux (x64 &amp; ARM64)</strong> are directly available on GitHub Releases.
 </p>
 
 <p align="center">
-  <a href="https://github.com/PASTA547/SciPlot/releases/latest"><img src="https://img.shields.io/badge/Download-Desktop%20v1.0.1%20(Win%20%7C%20Mac%20%7C%20Linux)-1a73e8?style=for-the-badge" alt="Download SciPlot Desktop v1.0.1 for Windows, macOS, and Linux"></a>
+  <a href="https://github.com/PASTA547/SciPlot/releases/latest"><img src="https://img.shields.io/badge/Download-SciPlot%20v1.0.1%20(Win%20%7C%20Mac%20%7C%20Linux)-1a73e8?style=for-the-badge" alt="Download SciPlot v1.0.1 for Windows, macOS, and Linux"></a>
   <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20Online%20%E2%86%97-188038?style=for-the-badge" alt="Try SciPlot Online Demo"></a>
   <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=202124&label=Star%20on%20GitHub" alt="Star SciPlot on GitHub"></a>
 </p>
@@ -32,9 +32,9 @@
   <a href="#license--credits">License</a>
 </p>
 
-![SciPlot Desktop v1.0 English interface showing docked Zotero collections, streamlined Google-inspired toolbar, and figure cards from open-access papers](preview-en.png)
+![SciPlot v1.0 English interface showing docked Zotero collections, streamlined Google-inspired toolbar, and figure cards from open-access papers](preview-en.png)
 
-> Download **SciPlot Desktop v1.0.1** (Windows, macOS & Linux) from [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/latest), or explore the 46-figure interactive demo online at **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)**. If SciPlot helps your research, please **Star ⭐ this repo** so you can easily find it again, and feel free to open an **Issue** anytime!
+> Download **SciPlot v1.0.1** (Windows, macOS & Linux) from [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/latest), or explore the 46-figure interactive demo online at **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)**. If SciPlot helps your research, please **Star ⭐ this repo** so you can easily find it again, and feel free to open an **Issue** anytime!
 
 ---
 
@@ -52,11 +52,11 @@ When preparing figures for a manuscript or presentation, you often remember a gr
 - **Bundled offline OCR & EN→ZH translation** — Built-in Tesseract `tessdata_fast` (`eng` + `chi_sim`) automatically processes scanned PDFs; built-in Argos / OPUS-MT `en-zh` translates paper titles, figure titles, and captions locally on demand (off by default).
 - **Quiet update checks** — Optionally checks static release metadata anonymously (sending zero local data) and notifies you in the top bar when a newer release is available; can be switched off anytime for strict air-gapped use.
 
-![SciPlot Desktop v1.0 built-in two-page PDF reader showing side-by-side pages and figure editing toolbar](preview-reader.png)
+![SciPlot v1.0 built-in two-page PDF reader showing side-by-side pages and figure editing toolbar](preview-reader.png)
 
 ---
 
-## Quick Start: SciPlot Desktop
+## Quick Start: SciPlot
 
 Download the package for your OS and CPU directly from **[GitHub Releases (v1.0.1)](https://github.com/PASTA547/SciPlot/releases/latest)** (each asset ships with a `.sha256` checksum):
 
@@ -98,7 +98,7 @@ Following AGENTS.md in my local SciPlot folder, build (or update) my private Sci
 ```
 
 > [!CAUTION]
-> **Confidential material:** Cloud-hosted agents may send text or page previews they read to their model provider. For sensitive or unpublished manuscripts, use **SciPlot Desktop**, a fully local agent, or the manual CLI below.
+> **Confidential material:** Cloud-hosted agents may send text or page previews they read to their model provider. For sensitive or unpublished manuscripts, use **SciPlot**, a fully local agent, or the manual CLI below.
 
 ### Option B: Manual CLI (Windows / macOS / Linux)
 
@@ -136,7 +136,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r packaging/requirements.txt
 npm ci
 .venv/Scripts/python.exe packaging/models.py --download
-npm start          # Launch SciPlot Desktop in development mode
+npm start          # Launch SciPlot in development mode
 npm run build      # Build standalone PyInstaller engine + Windows NSIS installer
 ```
 

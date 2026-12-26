@@ -6,11 +6,11 @@
 
 <p align="center">
   <strong>把你本地收集的论文 PDF，变成完全属于自己的 100% 离线个人图库。</strong><br>
-  <strong>SciPlot Desktop</strong> 支持从 Zotero 和 EndNote 导入论文，在多页阅读器中校正图框，并在本地完成 OCR 和英译中。现已通过 GitHub Releases 直接提供 <strong>Windows、macOS（Apple 芯片 / Intel）与 Linux（x64 / ARM64）</strong> 原生桌面安装包。
+  <strong>SciPlot</strong> 支持从 Zotero 和 EndNote 导入论文，在多页阅读器中校正图框，并在本地完成 OCR 和英译中。现已通过 GitHub Releases 直接提供 <strong>Windows、macOS（Apple 芯片 / Intel）与 Linux（x64 / ARM64）</strong> 原生桌面安装包。
 </p>
 
 <p align="center">
-  <a href="https://github.com/PASTA547/SciPlot/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%A1%8C%E9%9D%A2%E7%89%88-v1.0.1%20(Win%20%7C%20Mac%20%7C%20Linux)-1a73e8?style=for-the-badge" alt="下载 SciPlot Desktop v1.0.1（Windows / macOS / Linux）"></a>
+  <a href="https://github.com/PASTA547/SciPlot/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%A1%8C%E9%9D%A2%E7%89%88-v1.0.1%20(Win%20%7C%20Mac%20%7C%20Linux)-1a73e8?style=for-the-badge" alt="下载 SciPlot v1.0.1（Windows / macOS / Linux）"></a>
   <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-Live%20Demo%20%E2%86%97-188038?style=for-the-badge" alt="在线体验 SciPlot Demo"></a>
   <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=202124&label=Star%20%E6%94%B6%E8%97%8F" alt="在 GitHub 点 Star 收藏 SciPlot"></a>
 </p>
@@ -32,7 +32,7 @@
   <a href="#开源协议与致谢">开源协议</a>
 </p>
 
-![SciPlot Desktop v1.0 中文界面，展示左侧 Zotero 文献分类树、精简顶栏与论文图件卡片](preview-zh.png)
+![SciPlot v1.0 中文界面，展示左侧 Zotero 文献分类树、精简顶栏与论文图件卡片](preview-zh.png)
 
 > 前往 **[GitHub Releases（v1.0.1）](https://github.com/PASTA547/SciPlot/releases/latest)** 直接下载 Windows、macOS 或 Linux 安装包，或打开 **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)** 无需安装在线体验 46 图示例库。如果项目对你有帮助，欢迎顺手点个 **Star ⭐ 收藏**，也非常欢迎提 **Issue** 反馈交流！
 
@@ -52,11 +52,11 @@
 - **内置离线 OCR 与本地英译中** — 安装包自带 Tesseract 中英文 OCR 数据（自动识别扫描版 PDF）与 Argos / OPUS-MT 本地英译中模型（默认关闭，开启「中文翻译」后自动在本地补全中英双语标题与图注）。
 - **静默更新提醒** — 默认在后台匿名检查静态发布信息（不上传任何本机文件与路径），发现新版本时在顶栏轻提示；如需完全断网使用，可在设置中一键关闭。
 
-![SciPlot Desktop v1.0 内置双页 PDF 阅读器界面，展示双页并排阅读与图件补图/校正工具栏](preview-reader.png)
+![SciPlot v1.0 内置双页 PDF 阅读器界面，展示双页并排阅读与图件补图/校正工具栏](preview-reader.png)
 
 ---
 
-## 快速上手：SciPlot Desktop
+## 快速上手：SciPlot
 
 直接前往 **[GitHub Releases（v1.0.1）](https://github.com/PASTA547/SciPlot/releases/latest)** 按你的系统和处理器下载对应安装包（每个文件旁均附 `.sha256` 校验摘要）：
 
@@ -98,7 +98,7 @@
 ```
 
 > [!CAUTION]
-> **保密资料提醒：** 云端 Coding Agent 可能会将其读取的文本或页面预览发送给模型服务商。处理未发表或涉密材料时，请直接使用完全离线的 **SciPlot Desktop**、本地 Agent 或下方手动 CLI。
+> **保密资料提醒：** 云端 Coding Agent 可能会将其读取的文本或页面预览发送给模型服务商。处理未发表或涉密材料时，请直接使用完全离线的 **SciPlot**、本地 Agent 或下方手动 CLI。
 
 ### 方式二：手动命令行（Windows / macOS / Linux）
 

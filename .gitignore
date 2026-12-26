@@ -20,6 +20,10 @@
 !/package-lock.json
 /node_modules/
 /.build/
+/src-tauri/target/
+/src-tauri/gen/
+!/src-tauri/tauri.conf.json
+!/src-tauri/capabilities/*.json
 /*.spec
 /.pytest_cache/
 /release/

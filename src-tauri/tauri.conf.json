@@ -1,0 +1,35 @@
+{
+  "productName": "SciPlot",
+  "identifier": "com.sciplot.preview",
+  "build": {
+    "frontendDist": "../.build/ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "SciPlot",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 780,
+        "minHeight": 560,
+        "visible": false
+      }
+    ],
+    "security": {
+      "capabilities": [
+        "main"
+      ],
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "../SciPlot.ico",
+      "../.build/icon.png"
+    ]
+  }
+}

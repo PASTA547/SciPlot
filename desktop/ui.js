@@ -339,10 +339,15 @@
                 "上次使用的图库暂时不可用，请重新选择。",
                 "The previous library is unavailable. Choose it again.",
               )
-            : tr(
-                "选择一个空文件夹，或打开已有的 SciPlot Desktop 图库。",
-                "Choose an empty folder or open a SciPlot Desktop library.",
-              ),
+            : window.sciHost
+              ? tr(
+                  "测试版请使用空文件夹或完整的图库副本，避免修改日常图库。",
+                  "Use an empty folder or a full library copy to keep your working library separate.",
+                )
+              : tr(
+                  "选择一个空文件夹，或打开已有的 SciPlot 图库。",
+                  "Choose an empty folder or open a SciPlot library.",
+                ),
         ),
         btn(
           tr("选择图库位置", "Choose library"),
@@ -582,7 +587,7 @@
       if (stale.open) return;
       stale.remove();
     }
-    const d = popup(tr("发现桌面版更新", "Desktop update available"));
+    const d = popup(tr("发现 SciPlot 更新", "SciPlot update available"));
     d.id = "updateDialog";
     const build = tag("div", null, "version-compare");
     build.append(
@@ -620,8 +625,8 @@
               "Download opened in your browser. Quit SciPlot, extract the archive into a new folder and open your existing library.",
             )
           : tr(
-              "已交给浏览器下载。请先保存工作、退出 SciPlot Desktop，再运行下载的安装包。",
-              "Download opened in your browser. Save your work, quit SciPlot Desktop, then run the installer.",
+              "已交给浏览器下载。请先保存工作、退出 SciPlot，再运行下载的安装包。",
+              "Download opened in your browser. Save your work, quit SciPlot, then run the installer.",
             );
         hint.setAttribute("role", "status");
         return;
@@ -643,8 +648,8 @@
     );
     const hint = note(
       tr(
-        "下载会在浏览器中打开。你可以继续使用当前版本，安装前请先保存工作并退出 SciPlot Desktop。",
-        "The download opens in your browser. Keep using this version or save your work and quit SciPlot Desktop before installing.",
+        "下载会在浏览器中打开。你可以继续使用当前版本，安装前请先保存工作并退出 SciPlot。",
+        "The download opens in your browser. Keep using this version or save your work and quit SciPlot before installing.",
       ),
     );
     hint.classList.add("download-hint");
@@ -702,8 +707,8 @@
         tag(
           "strong",
           tr(
-            "SciPlot Desktop " + v + " 可用",
-            "SciPlot Desktop " + v + " is available",
+            "SciPlot " + v + " 可用",
+            "SciPlot " + v + " is available",
           ),
         ),
         btn(tr("查看更新", "View update"), updateDetails, "update-open"),
@@ -747,7 +752,7 @@
     check.disabled = checking || togglingAuto;
     check.id = "checkUpdates";
     const tools = row(
-      tag("strong", "SciPlot Desktop v" + info.current),
+      tag("strong", "SciPlot v" + info.current),
       label,
       check,
     );
@@ -1507,24 +1512,31 @@
         "　" +
         progress;
     });
-    document.addEventListener("dragover", (e) => {
-      if (!e.dataTransfer.types.includes("Files")) return;
-      e.preventDefault();
-      e.dataTransfer.dropEffect = "copy";
-      $("drop").hidden = false;
-    });
-    window.addEventListener("dragleave", (e) => {
-      if (!e.relatedTarget) $("drop").hidden = true;
-    });
-    window.addEventListener("drop", (e) => {
-      e.preventDefault();
-      $("drop").hidden = true;
-      const files = desktop.files(Array.from(e.dataTransfer.files));
+    function drop({ type, files }) {
+      $("drop").hidden = type !== "enter";
+      if (type !== "drop") return;
       if (!files.length)
         return toast(tr("请选择 PDF 文件", "Select PDF files"));
       if (!state.ready) return options();
       pick(files).catch(fail);
-    });
+    }
+    if (desktop.onDrop) desktop.onDrop(drop);
+    else {
+      document.addEventListener("dragover", (e) => {
+        if (!e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "copy";
+        $("drop").hidden = false;
+      });
+      window.addEventListener("dragleave", (e) => {
+        if (!e.relatedTarget) $("drop").hidden = true;
+      });
+      window.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const files = desktop.files(Array.from(e.dataTransfer.files));
+        drop({ type: "drop", files });
+      });
+    }
     document.addEventListener("click", async (e) => {
       const a = e.target.closest("a");
       if (!a || !a.pathname.startsWith("/paper/")) return;
@@ -1564,6 +1576,7 @@
       const saved = desktop.persist(r);
       if (saved.error) throw Error(saved.error);
       state.records = r;
+      return saved;
     },
     exportData(data) {
       call("export", data).catch(fail);

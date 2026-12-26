@@ -1,0 +1,63 @@
+name: SciPlot test packages
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2022, target: win32-x64 }
+          - { os: macos-15, target: darwin-arm64 }
+          - { os: macos-15-intel, target: darwin-x64 }
+          - { os: ubuntu-22.04, target: linux-x64 }
+          - { os: ubuntu-22.04-arm, target: linux-arm64 }
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 70
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare WebKitGTK
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+      - name: Check target and run shared tests
+        run: |
+          node -e "require('node:assert/strict').equal(process.platform+'-'+process.arch, '${{ matrix.target }}')"
+          python -m pip install -r packaging/requirements.txt
+          python -m pytest tests -q
+          npm test
+          cargo --version
+      - name: Build Windows installer and test WebView2
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          npm ci --omit=dev --ignore-scripts
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (!(Test-Path -LiteralPath $nsis)) { choco install nsis -y --no-progress }
+          ./packaging/preview.ps1 -Python (Get-Command python).Source -NSIS $nsis -DownloadModels -NativeTests
+      - name: Build native test packages
+        if: runner.os != 'Windows'
+        run: sh packaging/preview-unix.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SciPlot-${{ matrix.target }}
+          path: dist/SciPlot-*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
