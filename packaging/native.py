@@ -123,18 +123,27 @@ def package_mac(stage, out):
     bundle = stage / (PRODUCT + ".app")
     # Local ad-hoc inside-out signature for testing. A public notarized release
     # needs a Developer ID and its own signing pipeline.
+    macho_files = []
     for sub in ("Contents/Resources/engine", "Contents/Frameworks"):
         base = bundle / sub
         if not base.exists():
             continue
-        for item in sorted(base.rglob("*")):
-            if _is_macho(item):
-                _sign(item)
+        for item in base.rglob("*"):
+            if not _is_macho(item):
+                continue
+            # Bundle main executables are signed when their enclosing .app/.framework is signed.
+            if sub == "Contents/Frameworks" and (
+                item.parent.name == "MacOS" or item.parent.parent.name == "Versions"
+            ):
+                continue
+            macho_files.append(item)
+    for item in sorted(macho_files, key=lambda p: (len(p.parts), str(p)), reverse=True):
+        _sign(item)
     nested = [
         p for p in (bundle / "Contents/Frameworks").rglob("*")
         if not p.is_symlink() and p.is_dir() and p.suffix in (".framework", ".app")
     ]
-    for item in sorted(nested, key=lambda p: len(p.parts), reverse=True):
+    for item in sorted(nested, key=lambda p: (len(p.parts), str(p)), reverse=True):
         _sign(item)
     _sign(bundle)
     subprocess.run(["codesign", "--verify", "--strict", "--deep", bundle], check=True)
