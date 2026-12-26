@@ -1,20 +1,20 @@
-# SciPlot Desktop v1.0（`1.0.0`）· 个人版
+# SciPlot Desktop v1.0.1（`1.0.1`）· 个人版
 
 [English guide](DESKTOP.md)
 
 ## 第一次使用
 
-最初发布的 v1.0 提供 Windows 安装包。macOS 和 Linux 测试包可从成功的 **SciPlot native desktop** 构建任务中获取，也可以在目标系统上用源码构建。安装后无需另装 Python、Node.js 或数据库。
+从 [SciPlot GitHub Releases](https://github.com/PASTA547/SciPlot/releases/latest) 按系统和处理器直接下载对应安装包，也可以在目标系统上用源码构建。安装后无需另装 Python、Node.js 或数据库。
 
 | 系统 | 安装文件 | 操作 |
 | --- | --- | --- |
-| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | 使用当前账户运行，从开始菜单打开。 |
+| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | 使用当前账户运行（首次如遇 SmartScreen 提示，点「更多信息 → 仍要运行」），安装后从桌面或开始菜单打开。 |
 | 苹果芯片 Mac | `SciPlot-Desktop-mac-arm64.dmg` | 打开磁盘映像，将 SciPlot Desktop 拖入「应用程序」。 |
 | Intel Mac | `SciPlot-Desktop-mac-x64.dmg` | 使用 Intel 版磁盘映像，安装步骤相同。 |
 | Ubuntu / Debian | `SciPlot-Desktop-linux-x64.deb` 或 `-arm64.deb` | 在下载目录中运行 `sudo apt install ./SciPlot-Desktop-linux-x64.deb`，文件名按处理器调整。从应用菜单启动。 |
 | 其他兼容的 Linux 桌面 | `SciPlot-Desktop-linux-x64.tar.gz` 或 `-arm64.tar.gz` | 解压到新的可写目录，以普通用户运行 `./sciplot-desktop/sciplot-desktop`。 |
 
-在 Mac 的「关于本机」查看芯片型号。测试包采用本地签名，未经 Apple 公证，系统可能阻止打开。请使用可信来源的安装包，或在本机从已审阅的源码构建。关闭窗口后可从程序坞重新打开。⌘Q 退出，⌘K 搜索，⌘W 关闭当前论文标签。
+在 Mac 的「关于本机」查看芯片型号。macOS 安装包采用本地签名，未经 Apple 公证，首次打开时系统可能拦截；请核对官方发布页的 `.sha256` 摘要，在「系统设置 → 隐私与安全性」中点击「仍要打开」（或在确认来源后运行 `xattr -dr com.apple.quarantine "/Applications/SciPlot Desktop.app"`），也可以在本机从已审阅的源码构建。关闭窗口后可从程序坞重新打开。⌘Q 退出，⌘K 搜索，⌘W 关闭当前论文标签。
 
 Linux 可运行 `uname -m` 确认处理器，`x86_64` 对应 x64，`aarch64` 对应 ARM64。构建面向 Ubuntu 22.04 起的 glibc 和 GTK 3 桌面环境。便携包需要系统支持 Chromium 沙箱，限制用户命名空间的系统建议使用适配的安装包。
 

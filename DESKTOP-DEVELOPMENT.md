@@ -1,4 +1,4 @@
-# SciPlot Desktop v1.0 (`1.0.0`) 开发与复测
+# SciPlot Desktop v1.0.1 (`1.0.1`) 开发与复测
 
 桌面版是独立源码副本，基于 SciPlot v0.4.0 的 7831a264abdb37ad880d8eaa2e8669a3428fdc3b。仓库根目录的 index.html 是原有网页入口。桌面版入口为 desktop/main.cjs 和 desktop.html。桌面版不使用浏览器的旧个人记录，默认只写入选定的新图库及独立的应用配置目录。
 

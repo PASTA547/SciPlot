@@ -6,17 +6,17 @@
 
 <p align="center">
   <strong>A private, 100% offline personal figure library built from your own research papers.</strong><br>
-  <strong>SciPlot Desktop</strong> imports local papers from Zotero and EndNote, with a multi-page reader, figure editing, offline OCR and translation. The v1.0 release ships the Windows installer, alongside native macOS (Apple Silicon &amp; Intel) and Linux (x64 &amp; ARM64) builds verified in GitHub Actions.
+  <strong>SciPlot Desktop</strong> imports local papers from Zotero and EndNote, with a multi-page reader, figure editing, offline OCR and translation. Native desktop installers for <strong>Windows, macOS (Apple Silicon &amp; Intel), and Linux (x64 &amp; ARM64)</strong> are directly available on GitHub Releases.
 </p>
 
 <p align="center">
-  <a href="https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Desktop%20v1.0%20(Windows)-1a73e8?style=for-the-badge" alt="Download SciPlot Desktop v1.0 for Windows"></a>
+  <a href="https://github.com/PASTA547/SciPlot/releases/latest"><img src="https://img.shields.io/badge/Download-Desktop%20v1.0.1%20(Win%20%7C%20Mac%20%7C%20Linux)-1a73e8?style=for-the-badge" alt="Download SciPlot Desktop v1.0.1 for Windows, macOS, and Linux"></a>
   <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/Live%20Demo-Try%20Online%20%E2%86%97-188038?style=for-the-badge" alt="Try SciPlot Online Demo"></a>
   <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=202124&label=Star%20on%20GitHub" alt="Star SciPlot on GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-v1.0-1a73e8?style=flat" alt="Version v1.0">
+  <img src="https://img.shields.io/badge/Release-v1.0.1-1a73e8?style=flat" alt="Version v1.0.1">
   <img src="https://img.shields.io/badge/Offline-100%25%20Local-188038?style=flat" alt="100% Local & Offline">
   <img src="https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-5f6368?style=flat" alt="Bilingual EN / 中文">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GNU%20AGPL--3.0-5f6368?style=flat" alt="GNU AGPL-3.0 License"></a>
@@ -34,7 +34,7 @@
 
 ![SciPlot Desktop v1.0 English interface showing docked Zotero collections, streamlined Google-inspired toolbar, and figure cards from open-access papers](preview-en.png)
 
-> Download **SciPlot Desktop v1.0** from [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0), or explore the 46-figure interactive demo online at **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)**. If SciPlot helps your research, please **Star ⭐ this repo** so you can easily find it again, and feel free to open an **Issue** anytime!
+> Download **SciPlot Desktop v1.0.1** (Windows, macOS & Linux) from [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/latest), or explore the 46-figure interactive demo online at **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)**. If SciPlot helps your research, please **Star ⭐ this repo** so you can easily find it again, and feel free to open an **Issue** anytime!
 
 ---
 
@@ -58,15 +58,15 @@ When preparing figures for a manuscript or presentation, you often remember a gr
 
 ## Quick Start: SciPlot Desktop
 
-The original [v1.0 release](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0) contains only the Windows installer. For macOS or Linux, build from source below or download test packages from a successful [native build](https://github.com/PASTA547/SciPlot/actions/workflows/desktop-native.yml). Test artifacts are separate from the public release.
+Download the package for your OS and CPU directly from **[GitHub Releases (v1.0.1)](https://github.com/PASTA547/SciPlot/releases/latest)** (each asset ships with a `.sha256` checksum):
 
 | System | CPU | Packages |
 | --- | --- | --- |
-| Windows | x64 | `.exe` installer |
-| macOS | Apple silicon / Intel | `mac-arm64.dmg` / `mac-x64.dmg` |
-| Linux | x64 / ARM64 | `.deb` installer and portable `.tar.gz` |
+| Windows | x64 | `SciPlot-Desktop-Setup-x64.exe` |
+| macOS | Apple silicon / Intel | `SciPlot-Desktop-mac-arm64.dmg` / `SciPlot-Desktop-mac-x64.dmg` |
+| Linux | x64 / ARM64 | `.deb` installer (Ubuntu/Debian) and portable `.tar.gz` |
 
-1. Follow the [desktop installation guide](DESKTOP.md) for your OS and CPU. Mac test builds are not notarized.
+1. Follow the [desktop installation guide](DESKTOP.md) for your OS and CPU. Because these open-source builds do not use a paid commercial signing certificate, Windows may show a SmartScreen prompt (**More info → Run anyway**), and macOS builds are ad-hoc signed without Apple notarization (allow via **System Settings → Privacy & Security → Open Anyway**).
 2. **Choose a library folder:** Pick an empty writable folder on your computer. You can maintain multiple independent libraries — each library remembers its own Zotero/EndNote sources and Crossref lookup setting.
 3. **Import or sync papers:**
    - Drag and drop PDFs onto the window or click **Import PDFs** (keep a managed copy or reference originals in place).
@@ -170,4 +170,4 @@ See **[DESKTOP-DEVELOPMENT.md](DESKTOP-DEVELOPMENT.md)** and **[CONTRIBUTING.md]
 
 ---
 
-[Download v1.0](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0) · [Live Demo](https://pasta547.github.io/SciPlot/) · [简体中文](README.zh-CN.md) · [Desktop Guide](DESKTOP.md) · [Dev Guide](DESKTOP-DEVELOPMENT.md) · [Agent Guide](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Changelog](CHANGELOG.md)
+[Download v1.0.1](https://github.com/PASTA547/SciPlot/releases/latest) · [Live Demo](https://pasta547.github.io/SciPlot/) · [简体中文](README.zh-CN.md) · [Desktop Guide](DESKTOP.md) · [Dev Guide](DESKTOP-DEVELOPMENT.md) · [Agent Guide](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Changelog](CHANGELOG.md)

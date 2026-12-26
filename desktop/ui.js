@@ -577,6 +577,11 @@
   function updateDetails() {
     const r = updateInfo?.release;
     if (!r) return;
+    const stale = $("updateDialog");
+    if (stale) {
+      if (stale.open) return;
+      stale.remove();
+    }
     const d = popup(tr("发现桌面版更新", "Desktop update available"));
     d.id = "updateDialog";
     const build = tag("div", null, "version-compare");
@@ -676,7 +681,7 @@
         !result.error &&
         result.release &&
         $("updatePanel")?.closest("dialog")?.open &&
-        !$("updateDialog")
+        !$("updateDialog")?.open
       )
         updateDetails();
     } catch (error) {
@@ -719,6 +724,8 @@
     box.onchange = async () => {
       togglingAuto = true;
       box.disabled = true;
+      const checkBtn = $("checkUpdates");
+      if (checkBtn) checkBtn.disabled = true;
       try {
         const data = await changeUpdate("enable", { enabled: box.checked });
         if (data.enabled) await checkUpdates();

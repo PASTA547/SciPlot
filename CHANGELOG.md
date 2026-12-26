@@ -2,6 +2,36 @@
 
 All notable changes to **SciPlot** are documented in this file.
 
+## v1.0.1
+
+### English
+
+#### Added
+- **Full cross-platform native Desktop installers on GitHub Releases:** Shipped verified standalone installers alongside `.sha256` checksums for **Windows x64** (`.exe`), **macOS Apple Silicon & Intel** (`.dmg`), and **Linux x64 & ARM64** (`.deb` installers and portable `.tar.gz` archives), all built from the same commit with bundled PDF worker, offline EN/ZH OCR, and offline EN→ZH translation.
+- **Per-platform update manifests (`desktop/targets.json`, `desktop/updates.cjs`):** Each OS, CPU architecture, and Linux portable installation checks its matching static GitHub Pages feed and opens the exact compatible installer download link.
+- **macOS EndNote `.enlp` package support & native shortcuts:** Selecting an EndNote `.enlp` library package on macOS resolves its managed `.Data/PDF` directory directly; added macOS menu bindings for `⌘W` (close active PDF tab), `⇧⌘W` (close window), `⌘K` (search), and `⌘Q` (quit).
+
+#### Fixed
+- **macOS packaging & ad-hoc signing (`packaging/native.py`):** Added `CFBundleExecutable` fallback for Electron helper bundles and deepest-first inside-out signing verified with `codesign --verify --strict --deep`.
+- **Linux case-insensitive source detection (`desktop/main.cjs`):** Resolved `storage` and `PDF` child directories case-insensitively when linking Zotero and EndNote folders on case-sensitive filesystems.
+- **Update-toggle race & stale dialog guard (`desktop/ui.js`):** Kept the automatic-check toggle and manual check button synchronized during IPC updates and safely cleared closed update dialogs before reopening.
+
+---
+
+### 简体中文
+
+#### 新增功能
+- **GitHub Releases 全平台原生桌面安装包正式上线：** 同步发布经实测验证的 **Windows x64**（`.exe`）、**macOS（Apple 芯片 / Intel `.dmg`）** 与 **Linux（x64 / ARM64 `.deb` 安装包及 `.tar.gz` 便携包）** 全部 7 个安装包与 `.sha256` 校验文件，内置完整离线 PDF 引擎、中英文 OCR 与本地英译中模型。
+- **分平台自动更新清单（`desktop/targets.json`、`desktop/updates.cjs`）：** 按操作系统、芯片架构与 Linux 便携版分别匹配对应的静态 GitHub Pages 清单与精准安装包下载链接。
+- **macOS EndNote `.enlp` 包识别与原生快捷键：** macOS 支持直接选择 `.enlp` 文献库包并定位其 `.Data/PDF` 目录；完善 `⌘W`（关闭当前论文标签）、`⇧⌘W`（关闭窗口）、`⌘K`（搜索）与 `⌘Q`（退出）原生菜单绑定。
+
+#### 问题修复
+- **macOS 打包与深度签名（`packaging/native.py`）：** 为 Electron 辅助进程包补充 `CFBundleExecutable` 回退解析，并采用由深至浅的内部优先签名并通过 `codesign --verify --strict --deep` 校验。
+- **Linux 大小写敏感目录识别（`desktop/main.cjs`）：** 选择 Zotero / EndNote 文献库目录时按大小写不敏感方式匹配 `storage` 与 `PDF` 子目录。
+- **更新开关并发与弹窗保护（`desktop/ui.js`）：** 切换自动检查开关期间同步锁定手动检查按钮，并在重新打开更新详情前清理已关闭的残留弹窗节点。
+
+---
+
 ## v1.0.0
 
 ### English

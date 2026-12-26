@@ -10,9 +10,9 @@
 
 - **Repository name:** `SciPlot`
 - **About (English):**
-  `100% offline scientific figure library for Windows Desktop (Zotero/EndNote sync, PDF reader, crop editor, OCR & EN→ZH translation) + zero-server Web/CLI edition. AGPL-3.0.`
+  `100% offline scientific figure library — Desktop app for Windows, macOS & Linux (Zotero/EndNote sync, PDF reader, crop editor, OCR & EN→ZH translation) + zero-server Web/CLI edition. AGPL-3.0.`
 - **About (中文参考):**
-  `100% 离线个人科研论文图件库：提供 Windows 桌面端（Zotero/EndNote 同步、多页 PDF 阅读、交互校正、离线 OCR 与英译中）及静态网页/CLI 版。AGPL-3.0 开源。`
+  `100% 离线个人科研论文图件库：提供 Windows / macOS / Linux 桌面端（Zotero/EndNote 同步、多页 PDF 阅读、交互校正、离线 OCR 与英译中）及静态网页/CLI 版。AGPL-3.0 开源。`
 - **Topics:**
   `scientific-visualization` `pdf-extraction` `research-tools` `figure-gallery` `offline` `zotero` `electron` `pymupdf` `bilingual`
 

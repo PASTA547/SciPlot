@@ -1,20 +1,20 @@
-# SciPlot Desktop v1.0 (`1.0.0`)
+# SciPlot Desktop v1.0.1 (`1.0.1`)
 
 [中文说明](DESKTOP.zh-CN.md)
 
 ## Installation
 
-Choose a build for your system and processor. The original v1.0 release includes the Windows installer. For native test builds use the artifacts from a successful **SciPlot native desktop** run or build from source. After installation the app runs locally without Python or Node.js.
+Download the package for your system and processor from [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/latest), or build from source. After installation the app runs locally without Python or Node.js.
 
 | System | Package | Steps |
 | --- | --- | --- |
-| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | Run it as your usual user, then open SciPlot Desktop from Start. |
+| Windows x64 | `SciPlot-Desktop-Setup-x64.exe` | Run it as your usual user (if Windows SmartScreen prompts, choose **More info → Run anyway**), then open SciPlot Desktop from the Desktop or Start menu. |
 | Mac with Apple silicon | `SciPlot-Desktop-mac-arm64.dmg` | Open the disk image and drag SciPlot Desktop to Applications. |
 | Intel Mac | `SciPlot-Desktop-mac-x64.dmg` | Use the same steps with the Intel build. |
 | Ubuntu / Debian | `SciPlot-Desktop-linux-x64.deb` or `-arm64.deb` | From the download folder run `sudo apt install ./SciPlot-Desktop-linux-x64.deb` with the matching file name. Open SciPlot Desktop from the app menu. |
 | Other compatible Linux desktops | `SciPlot-Desktop-linux-x64.tar.gz` or `-arm64.tar.gz` | Extract into a new writable directory and run `./sciplot-desktop/sciplot-desktop` as a regular user. |
 
-On Mac, check **About This Mac** for the chip. Test builds use a local signature and are not notarized. macOS may block them. Use a trusted build or build from reviewed source. Close the window to keep SciPlot in the Dock, or press ⌘Q to quit. Use ⌘K to search and ⌘W to close a paper tab.
+On Mac, check **About This Mac** for the chip. macOS builds use a local ad-hoc signature and are not Apple-notarized, so Gatekeeper may block the first launch; verify the `.sha256` checksum from the official release, then allow it under **System Settings → Privacy & Security → Open Anyway** (or run `xattr -dr com.apple.quarantine "/Applications/SciPlot Desktop.app"` after verifying the source), or build from reviewed source. Close the window to keep SciPlot in the Dock, or press ⌘Q to quit. Use ⌘K to search and ⌘W to close a paper tab.
 
 On Linux, `uname -m` reports `x86_64` for x64 and `aarch64` for ARM64. The target is a modern glibc desktop with GTK 3, starting with Ubuntu 22.04. Portable builds need Chromium sandbox support. If user namespaces are restricted, use the installed package on a supported distribution.
 

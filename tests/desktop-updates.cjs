@@ -83,11 +83,25 @@ app.on("browser-window-created", (_, w) => {
   wc.setBackgroundThrottling(false);
   const js = (s) => wc.executeJavaScript(s, true);
   const wait = async (rule) => {
-    for (let i = 0; i < 80; i++) {
+    for (let i = 0; i < 150; i++) {
       if (await js("!!(" + rule + ")")) return;
       await new Promise((r) => setTimeout(r, 100));
     }
-    throw Error("Timed out " + rule);
+    const diag = await js(
+      "JSON.stringify({status:document.querySelector('#updateStatus')?.textContent,barHidden:document.getElementById('updateBar')?.hidden,autoChecked:document.getElementById('autoUpdates')?.checked,autoDisabled:document.getElementById('autoUpdates')?.disabled,checkDisabled:document.getElementById('checkUpdates')?.disabled,dialogs:Array.from(document.querySelectorAll('dialog'),d=>({id:d.id,open:d.open,title:d.querySelector('h2')?.textContent}))})",
+    ).catch((e) => "diag-err:" + e.message);
+    throw Error(
+      "Timed out " +
+        rule +
+        " | mode=" +
+        mode +
+        " hits=" +
+        hits +
+        " apiHits=" +
+        apiHits +
+        " diag=" +
+        diag,
+    );
   };
   const click = (selector) =>
     js("document.querySelector(" + JSON.stringify(selector) + ").click()");
@@ -169,10 +183,11 @@ app.on("browser-window-created", (_, w) => {
       assert.equal(apiHits, 2);
       assert.deepEqual(opened, [link(tag, true)]);
       await click("#updateDialog .desk-close");
+      await wait("!document.querySelector('#updateDialog')");
       mode = "limited";
       await click("#checkUpdates");
       await wait(
-        "document.querySelector('#updateStatus')?.textContent.includes('Could not reach')",
+        "document.querySelector('#updateStatus')?.textContent.includes('Could not reach') && !document.querySelector('#checkUpdates')?.disabled",
       );
       assert.equal(apiHits, 3);
       mode = "static";

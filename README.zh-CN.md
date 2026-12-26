@@ -6,17 +6,17 @@
 
 <p align="center">
   <strong>把你本地收集的论文 PDF，变成完全属于自己的 100% 离线个人图库。</strong><br>
-  <strong>SciPlot Desktop</strong> 支持从 Zotero 和 EndNote 导入论文，在多页阅读器中校正图框，并在本地完成 OCR 和英译中。v1.0 已发布 Windows 安装包，并已补齐通过 GitHub Actions 原生实测的 macOS（Apple 芯片 / Intel）与 Linux（x64 / ARM64）构建。
+  <strong>SciPlot Desktop</strong> 支持从 Zotero 和 EndNote 导入论文，在多页阅读器中校正图框，并在本地完成 OCR 和英译中。现已通过 GitHub Releases 直接提供 <strong>Windows、macOS（Apple 芯片 / Intel）与 Linux（x64 / ARM64）</strong> 原生桌面安装包。
 </p>
 
 <p align="center">
-  <a href="https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%A1%8C%E9%9D%A2%E7%89%88-v1.0%20(Windows)-1a73e8?style=for-the-badge" alt="下载 SciPlot Desktop v1.0 Windows 安装包"></a>
+  <a href="https://github.com/PASTA547/SciPlot/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%A1%8C%E9%9D%A2%E7%89%88-v1.0.1%20(Win%20%7C%20Mac%20%7C%20Linux)-1a73e8?style=for-the-badge" alt="下载 SciPlot Desktop v1.0.1（Windows / macOS / Linux）"></a>
   <a href="https://pasta547.github.io/SciPlot/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-Live%20Demo%20%E2%86%97-188038?style=for-the-badge" alt="在线体验 SciPlot Demo"></a>
   <a href="https://github.com/PASTA547/SciPlot"><img src="https://img.shields.io/github/stars/PASTA547/SciPlot?style=for-the-badge&color=202124&label=Star%20%E6%94%B6%E8%97%8F" alt="在 GitHub 点 Star 收藏 SciPlot"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.0-1a73e8?style=flat" alt="版本 v1.0">
+  <img src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.0.1-1a73e8?style=flat" alt="版本 v1.0.1">
   <img src="https://img.shields.io/badge/%E7%A6%BB%E7%BA%BF%E8%BF%90%E8%A1%8C-100%25%20%E6%9C%AC%E5%9C%B0-188038?style=flat" alt="100% 本地离线">
   <img src="https://img.shields.io/badge/%E7%95%8C%E9%9D%A2-%E4%B8%AD%E6%96%87%20%2F%20English-5f6368?style=flat" alt="中英文双语">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GNU%20AGPL--3.0-5f6368?style=flat" alt="GNU AGPL-3.0 协议"></a>
@@ -34,7 +34,7 @@
 
 ![SciPlot Desktop v1.0 中文界面，展示左侧 Zotero 文献分类树、精简顶栏与论文图件卡片](preview-zh.png)
 
-> 前往 **[GitHub Releases（v1.0）](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0)** 直接下载 Windows 安装包，或打开 **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)** 无需安装在线体验 46 图示例库。如果项目对你有帮助，欢迎顺手点个 **Star ⭐ 收藏**，也非常欢迎提 **Issue** 反馈交流！
+> 前往 **[GitHub Releases（v1.0.1）](https://github.com/PASTA547/SciPlot/releases/latest)** 直接下载 Windows、macOS 或 Linux 安装包，或打开 **[pasta547.github.io/SciPlot](https://pasta547.github.io/SciPlot/)** 无需安装在线体验 46 图示例库。如果项目对你有帮助，欢迎顺手点个 **Star ⭐ 收藏**，也非常欢迎提 **Issue** 反馈交流！
 
 ---
 
@@ -58,15 +58,15 @@
 
 ## 快速上手：SciPlot Desktop
 
-最初的 [v1.0 发布页](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0) 只提供 Windows 安装包。macOS 和 Linux 的原生构建可从下方源码步骤开始，也可在 [GitHub Actions](https://github.com/PASTA547/SciPlot/actions/workflows/desktop-native.yml) 的成功构建中下载对应测试包。测试包独立于正式版。
+直接前往 **[GitHub Releases（v1.0.1）](https://github.com/PASTA547/SciPlot/releases/latest)** 按你的系统和处理器下载对应安装包（每个文件旁均附 `.sha256` 校验摘要）：
 
-| 平台 | 处理器 | 构建产物 |
+| 平台 | 处理器 | 安装文件 |
 | --- | --- | --- |
-| Windows | x64 | `.exe` 安装程序 |
-| macOS | Apple 芯片 / Intel | `mac-arm64.dmg` / `mac-x64.dmg` |
-| Linux | x64 / ARM64 | `.deb` 安装包和 `.tar.gz` 便携包 |
+| Windows | x64 | `SciPlot-Desktop-Setup-x64.exe` |
+| macOS | Apple 芯片（M1–M4） / Intel | `SciPlot-Desktop-mac-arm64.dmg` / `SciPlot-Desktop-mac-x64.dmg` |
+| Linux | x64 / ARM64 | `.deb` 安装包（Ubuntu/Debian）与 `.tar.gz` 便携包 |
 
-1. 按[桌面版安装说明](DESKTOP.zh-CN.md)安装对应版本。macOS 测试包尚未经过 Apple 公证。
+1. 按[桌面版安装说明](DESKTOP.zh-CN.md)完成安装。因开源版本未购买商业代码签名证书：Windows 首次运行若出现 SmartScreen 提示，点 **「更多信息 → 仍要运行」**；macOS 采用本地签名（未经 Apple 公证），首次启动需在 **「系统设置 → 隐私与安全性」** 中允许打开。
 2. **选择图库目录：** 首次打开时任选一个空文件夹作为图库目录。软件支持维护多个独立图库，每个图库各自记忆 Zotero / EndNote 来源和联网补全设置。
 3. **导入或同步论文：**
    - 直接把 PDF 拖进窗口，或点击 **导入 PDF**（可选复制到库内或仅保留原路径引用）。
@@ -170,4 +170,4 @@ node tests/updates.cjs
 
 ---
 
-[下载 v1.0](https://github.com/PASTA547/SciPlot/releases/tag/v1.0.0) · [在线 Demo](https://pasta547.github.io/SciPlot/) · [English](README.md) · [桌面端手册](DESKTOP.zh-CN.md) · [开发指南](DESKTOP-DEVELOPMENT.md) · [Agent 规范](AGENTS.md) · [参与贡献](CONTRIBUTING.md) · [图件出处](CREDITS.md) · [版本记录](CHANGELOG.md)
+[下载 v1.0.1](https://github.com/PASTA547/SciPlot/releases/latest) · [在线 Demo](https://pasta547.github.io/SciPlot/) · [English](README.md) · [桌面端手册](DESKTOP.zh-CN.md) · [开发指南](DESKTOP-DEVELOPMENT.md) · [Agent 规范](AGENTS.md) · [参与贡献](CONTRIBUTING.md) · [图件出处](CREDITS.md) · [版本记录](CHANGELOG.md)
