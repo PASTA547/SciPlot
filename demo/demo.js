@@ -50,7 +50,7 @@
   function openFilm(fromLink = false) {
     const lang = tr("zh", "en");
     video.poster = "cover-" + lang + ".webp";
-    video.src = "SciPlot-" + lang + ".mp4";
+    video.src = "SciPlot-" + lang + ".mp4?v=acoustic";
     get("movie-error").hidden = true;
     play.style.backgroundImage = 'url("' + video.poster + '")';
     play.hidden = !fromLink;

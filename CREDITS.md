@@ -17,11 +17,11 @@ The built-in SciPlot demo includes **all 46 numbered figures from 8 peer-reviewe
 
 The [interactive gallery](https://pasta547.github.io/SciPlot/demo/?lang=en) includes the original English abstracts of the eight articles below. Line breaks, hyphenation and superscripts were normalized from the published PDFs. The bilingual figure descriptions were written for SciPlot.
 
-The two 56-second videos and accompanying screenshots show SciPlot on Windows with a separate demonstration library. They use papers P01, P02, P03, P05, P07 and P08 below. Library numbers in the app reflect import order. Figures were extracted, resized and sometimes cropped for close views. The collection names, tags and notes were prepared for the demonstration. The soundtrack was generated for SciPlot with OpenAI Sound.
+The two 56-second videos and accompanying screenshots show SciPlot on Windows with a separate demonstration library. They use papers P01, P02, P03, P05, P07 and P08 below. Library numbers in the app reflect import order. Figures were extracted, resized and sometimes cropped for close views. The collection names, tags and notes were prepared for the demonstration. OpenAI Sound generated the original fingerstyle guitar track for SciPlot. We softened the high notes and lowered the mix to keep the focus on the screen.
 
 [在线图库](https://pasta547.github.io/SciPlot/demo/?lang=zh)使用下列 8 篇论文的英文原摘要，整理了 PDF 断行、断词和上标格式。双语图件简介为 SciPlot 另行撰写。
 
-中英文实机演示及截图使用 Windows 上的独立示例库，选用下表 P01、P02、P03、P05、P07、P08 的论文。视频中的编号按实际导入顺序生成。图件经提取、缩放，部分展示局部细节。分类名、标签和备注为演示设置，配乐由 OpenAI Sound 为 SciPlot 生成。
+中英文实机演示及截图使用 Windows 上的独立示例库，选用下表 P01、P02、P03、P05、P07、P08 的论文。视频中的编号按实际导入顺序生成。图件经提取、缩放，部分展示局部细节。分类名、标签和备注为演示设置。木吉他指弹配乐由 OpenAI Sound 为 SciPlot 原创生成，混音时降低了音量，减弱了高频拨弦声。
 
 ## Demo Articles Overview · 示例论文总览
 
