@@ -222,13 +222,13 @@
       sec.id = p.pid;
       Object.assign(sec.dataset, {
         paperKey: "pdf:" + p.sha256,
+        abstract: p.abstract || "",
         keywords: (p.keywords || []).join("; "),
         journal: p.journal || "",
         firstAuthor: p.first_author || "",
         corresponding: (p.corresponding_authors || []).join("; "),
         authors: (p.authors || []).join("; "),
         terms: [
-          p.abstract,
           p.doi,
           p.pid,
           ...(p.duplicates || []),
@@ -1325,6 +1325,22 @@
     d.querySelector(".desk-top .desk-close").before(removePaper);
     d.append(form);
   }
+  // Older libraries may have only the original PDF. Share pending reads across
+  // figures of that paper, but never write inferred text over a saved abstract.
+  const previewAbstracts = new Map();
+  async function readAbstract(item) {
+    const p = byRecord.get(item.id)?.p;
+    if (!p) return "";
+    if (p.abstract?.trim()) return p.abstract.trim();
+    if (previewAbstracts.has(p.sha256)) return previewAbstracts.get(p.sha256);
+    if (!p.available) return "";
+    const pending = call("abstract", p.sha256).catch((err) => {
+      previewAbstracts.delete(p.sha256);
+      throw err;
+    });
+    previewAbstracts.set(p.sha256, pending);
+    return pending;
+  }
   function bindFigure(view, item, link, commit) {
     view.dataset.record = item.id;
     view.saveNote = commit;
@@ -1431,7 +1447,7 @@
         "danger",
       ),
     );
-    view.querySelector(".shelf-caption").after(tools);
+    view.querySelector(".shelf-figure").after(tools);
   }
   function canTranslate() {
     return !!state.tools?.model && state.papers.some((p) => p.figures.length);
@@ -1534,6 +1550,7 @@
     populate,
     localize,
     bindFigure,
+    readAbstract,
     canTranslate,
     detail,
     run,

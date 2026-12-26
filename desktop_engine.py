@@ -96,6 +96,68 @@ def names(s):
     return [clean(x) for x in re.split(r"\s*(?:[;；、]|\band\b)\s*", s or "", flags=re.I) if clean(x)]
 
 
+def extract_abstract(text):
+    """Read a labelled abstract, stopping before keywords or the article body."""
+    sections = re.split(r"(?im)^[^\S\n]*(?:a\s*b\s*s\s*t\s*r\s*a\s*c\s*t\b|摘\s*要)"
+                        r"\s*[:：.—–\-]?\s*", text)
+    if len(sections) < 2:
+        return ""
+    # The graphical abstract can precede the text abstract in reading order.
+    body = sections[-1]
+    if re.match(r"(?i)(?:a\s*r\s*t\s*i\s*c\s*l\s*e\s*i\s*n\s*f\s*o|[•●])", body):
+        return ""
+    end = re.search(r"(?im)^[^\S\n]*(?:k\s*e\s*y\s*w\s*o\s*r\s*d\s*s?\b|index terms\b|"
+                    r"key abbreviations\b|关\s*键\s*词|(?:[1I][.、|\s]+)?(?:introduction\b|引言)|"
+                    r"article history\b|contents lists available|powered by editorial manager|"
+                    r"[*⁎†]?\s*corresponding author|©|https?://|cover letter\b|received[:\s])", body)
+    value = clean(body[:end.start()] if end else body)
+    return value if 20 <= len(value) <= 6000 else ""
+
+
+def unlabelled_summary(page):
+    """Identify a separate lead paragraph only when the page layout delimits it."""
+    flags = pdf.TEXTFLAGS_BLOCKS | pdf.TEXT_DEHYPHENATE
+    blocks = sorted(page.get_text("blocks", flags=flags), key=lambda b:(b[1], b[0]))
+    for i, (x, y, right, bottom, text, *_) in enumerate(blocks):
+        if y > page.rect.height * .55:
+            break
+        value = clean(text)
+        if not 450 <= len(value) <= 3300 or not value.endswith((".", "。")):
+            continue
+        if not value[0].isupper() or re.search(r"(?i)@|https?://|^introduction\b|copyright|^supplement", value):
+            continue
+        below = next((b for b in blocks[i+1:] if b[1] >= bottom - 2 and b[0] < right and b[2] > x
+                      and (len(b[4]) > 180 or re.match(r"(?i)^(?:key\s*words?|(?:1[. ]+)?introduction)\b", b[4]))), None)
+        if below:
+            following = clean(below[4])
+            # Common unlabelled summaries precede keywords or a new section,
+            # or span a wider column above the start of a two-column article.
+            section = re.match(r"(?i)^(?:key\s*words?|(?:1[. ]+)?introduction|background & summary)\b", following)
+            wide = right - x >= .56 * page.rect.width
+            columns = below[2]-below[0] < .80 * (right-x) and len(following) > 400 and below[1]-bottom > 8
+            affiliations = below[1]-bottom > 70 and following[:1].isdigit() and "@" in following
+            if section or (wide and (columns or affiliations)):
+                return value
+        # Avoid picking a later body paragraph as the abstract.
+        break
+    return ""
+
+
+def preview_abstract(path):
+    """Legacy previews read only the first two PDF pages and never edit the library."""
+    with pdf.open(path) as doc:
+        if not doc.is_pdf or doc.needs_pass:
+            return ""
+        flags = pdf.TEXTFLAGS_TEXT | pdf.TEXT_DEHYPHENATE
+        for i in range(min(2, len(doc))):
+            value = extract_abstract(doc[i].get_text(flags=flags)[:18000])
+            if value:
+                return value + ("…" if value[-1].isalpha() or value.endswith((",", "-")) else "")
+        if len(doc):
+            return unlabelled_summary(doc[0])
+    return ""
+
+
 def meta(doc, path, first, hints):
     md = doc.metadata or {}
     title = clean(md.get("title"))
@@ -149,14 +211,13 @@ def meta(doc, path, first, hints):
     citation = re.search(r"(?m)^([A-Za-z][A-Za-z &,.–\-]{3,85}?)[, ]+\d{1,5}\s*(?:\(\d{4}\)|,\s*\d+\s*[-–]\s*\d+)", info)
     journal = clean((journal or citation)[1]) if journal or citation else ""
     yr = re.search(r"\b(?:19|20)\d{2}\b", info) or re.search(r"(?:19|20)\d{2}", (md.get("creationDate") or "")[:6])
-    abstract = re.search(r"(?:^|\n)\s*(?:a\s*b\s*s\s*t\s*r\s*a\s*c\s*t|摘\s*要)\s*[:：.—\-]?\s*(.{20,6000}?)(?=\n\s*(?:key\s*words?|关键词|[1I][.、 ]+\s*(?:introduction|引言)|introduction|引言|©|https?://)|\Z)", first, re.I | re.S)
     cover = re.search(r"(?is)^\s*[^\n]*research portal\s*\n(.+?)\n([^\n]+)\n\s*published in\s*\n([^\n]+)\n(\d{4})",first)
     if cover:
         title,authors,journal=clean(cover[1]), names(cover[2]), clean(cover[3])
         yr = re.match(r"\d{4}",cover[4])
     item = dict(title=title, authors=authors, journal=journal, corresponding_authors=contact,
                 doi=doi, year=yr[0] if yr else "", keywords=paper_keywords(doc),
-                abstract=clean(abstract[1]) if abstract else "")
+                abstract=extract_abstract(first))
     for k in ("title", "authors", "journal", "year", "doi", "keywords"):
         if hints.get(k):
             item[k] = hints[k]
@@ -869,7 +930,10 @@ def execute(root,job):
 if __name__ == "__main__":
     try:
         request = json.load(sys.stdin.buffer)
-        emit(result=execute(Path(request.pop("root")),request))
+        if request["op"] == "abstract":
+            emit(result={"abstract":preview_abstract(request["file"])})
+        else:
+            emit(result=execute(Path(request.pop("root")),request))
     except Exception as error:
         emit(error=str(error))
         sys.exit(1)

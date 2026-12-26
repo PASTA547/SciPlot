@@ -1389,9 +1389,6 @@ details.desk-list {
   background: var(--card);
   border-color: transparent;
 }
-.shelf-view .shelf-close {
-  margin-left: auto;
-}
 .desk-row.figure-edits {
   gap: 5px;
   margin: 10px 0 12px;

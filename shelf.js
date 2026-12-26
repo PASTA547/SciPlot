@@ -208,25 +208,28 @@
     if(document.querySelector(".shelf-view"))return;
     const view=el("dialog","shelf-view");
     view.setAttribute("aria-label",tr("图件预览","Figure preview"));
-    const bar=el("div","shelf-tools shelf-bar"), pos=el("span","shelf-pos");
+    const bar=el("div","shelf-bar"), pos=el("span","shelf-pos");
+    const nav=el("div","shelf-tools shelf-nav"),end=el("div","shelf-tools shelf-end");
+    const paper=el("h2","shelf-paper");
     const prev=button("←",""),next=button("→",""),close=button("×","shelf-close");
-    const zoomOut=button("−",""), zoomIn=button("＋",""),fit=button(tr("适应窗口","Fit to window"),"");
-    for(const [b,t] of [[prev,tr("上一张","Previous")],[next,tr("下一张","Next")],[zoomIn,tr("放大","Zoom in")],[zoomOut,tr("缩小","Zoom out")],[fit,tr("适应窗口","Fit to window")],[close,tr("关闭预览","Close preview")]]){
+    for(const [b,t] of [[prev,tr("上一张","Previous")],[next,tr("下一张","Next")],[close,tr("关闭预览","Close preview")]]){
       b.setAttribute("aria-label",t);b.title=t;
     }
-    fit.autofocus=true; // Navigation buttons are disabled while switching sources.
-    bar.append(prev,pos,next,zoomOut,fit,zoomIn);
-    if(!window.DesktopUI)bar.append(SciTheme.fullscreenButton(tr));
-    bar.append(close);
+    close.autofocus=true;
+    nav.append(prev,pos,next);
+    if(!window.DesktopUI)end.append(SciTheme.fullscreenButton(tr));
+    end.append(close);
+    bar.append(nav,paper,end);
     const stage=el("div","shelf-stage"),img=el("img",""),side=el("aside","shelf-side");
-    const title=el("h2",""),paper=el("div","shelf-caption"),tools=el("div",""),tags=el("div","shelf-current");
+    const figure=el("div","shelf-figure"),title=el("h2",""),journal=el("div","shelf-journal");
+    const tools=el("div",""),tags=el("div","shelf-current");
     const note=el("textarea",""),status=el("span","shelf-caption"),write=button(tr("保存备注","Save notes"),"shelf-done");
-    const line=el("div","shelf-tools"),info=el("details","shelf-info"),caption=el("p","");
+    const line=el("div","shelf-tools"),info=el("details","shelf-info shelf-abstract");
     const link=el("a","shelf-link");
-    info.append(el("summary","",tr("图注","Caption")),caption);
+    figure.append(title,el("div","shelf-figure-caption"),journal);
     note.setAttribute("aria-label",tr("图件备注","Figure notes"));note.placeholder=tr("记录想借鉴的构图、配色或表达方式…","What would you reuse from this figure’s layout, colors or design?");note.rows=4;
     status.setAttribute("role","status");
-    line.append(write,status);side.append(title,paper,tools,tags,el("strong","",tr("备注","Notes")),note,line,info,link);
+    line.append(write,status);side.append(figure,tools,tags,el("strong","",tr("备注","Notes")),note,line,link,info);
     const left=button("","shelf-edge shelf-left"),right=button("","shelf-edge shelf-right");
     for(const [b,name] of [[left,tr("左侧切到上一张","Previous figure")],[right,tr("右侧切到下一张","Next figure")]]){
       b.setAttribute("aria-label",name);
@@ -243,9 +246,7 @@
       dx=bound(x+(dx-x)*ratio,stage.clientWidth);dy=bound(y+(dy-y)*ratio,stage.clientHeight);
       scale=n;
       img.style.transform="translate("+dx+"px,"+dy+"px) scale("+n+")";
-      fit.textContent=n===1?tr("适应窗口","Fit to window"):Math.round(n*100)+"%";
       img.style.cursor=n===1?"zoom-in":"grab";
-      zoomOut.disabled=n===1;zoomIn.disabled=n===10;
     }
     function at(e,n){
       const r=stage.getBoundingClientRect();
@@ -273,33 +274,68 @@
     left.onclick=e=>{if(!e.detail||!dragged)prev.click();};
     right.onclick=e=>{if(!e.detail||!dragged)next.click();};
     stage.onwheel=e=>{e.preventDefault();at(e,scale*(e.deltaY<0?1.25:.8));};
-    zoomIn.onclick=()=>zoom(scale*1.4);zoomOut.onclick=()=>zoom(scale/1.4);fit.onclick=()=>zoom(1);
+    // The full caption can extend well beyond the card's shortened title.
     function paintCaption(){
-      title.textContent=item.title;
-      if(item.originalTitle){
-        const original=el("span","shelf-original",item.originalTitle);
-        original.lang="en";title.append(original);
+      const caption=figure.querySelector(".shelf-figure-caption");
+      const label=item.label||"";
+      const stripLabel=text=>{
+        if(!label||!text.startsWith(label))return text;
+        const rest=text.slice(label.length);
+        return /^[\s|｜.:：—–-]/.test(rest)?rest.replace(/^[\s|｜.:：—–-]+/,""):text;
+      };
+      const zh=item.originalCaption?item.caption:item.figureTitleZh;
+      const original=stripLabel(item.originalCaption||item.caption||"");
+      const primary=zh?stripLabel(zh):original;
+      const lead=primary.match(/^.{1,110}?(?:[。！？]|[.!?](?=\s|$)|$)/)?.[0]||"";
+      title.textContent=[item.pid,label,lead!==label?lead:""].filter(Boolean).join(" · ");
+      if(item.autoZh)title.append(el("span","shelf-machine","机译"));
+      caption.textContent=primary.slice(lead.length).trim();
+      if(zh&&original&&primary!==original){
+        const source=el("span","shelf-original",original);
+        source.lang="en";caption.append(source);
       }
-      caption.textContent=item.caption||"";
-      if(item.originalCaption){
-        const original=el("span","shelf-original",item.originalCaption);
-        original.lang="en";caption.append(original);
+      caption.hidden=!caption.textContent;
+      journal.textContent="";
+      if(item.journal){
+        const [name,...parts]=item.journal.split(" · ");
+        const suffix=parts[0]==="Preprint"?tr("预印本","Preprint"):parts.join(" · ");
+        journal.textContent=name+(suffix?tr("（"+suffix+"）"," ("+suffix+")"):"");
       }
-      info.querySelector("summary").textContent=item.originalCaption?(item.autoZh?"图注 · 中英对照（机译）":"图注 · 中英对照"):tr("图注","Caption");
-      info.open=true;
-      if(item.originalCaption)info.before(link);else info.after(link);
+      journal.hidden=!journal.textContent;
     }
     function paintPaper(){
-      paper.textContent=item.paper||"";
-      if(item.paperZh)paper.prepend(el("span","paper-title-zh",item.paperZh));
-      if(!item.journal)return;
-      const [name,...status]=item.journal.split(" · ");
-      if(item.paper)paper.append(" · ");
-      paper.append(el("span","shelf-journal",name));
-      if(status.length){
-        const note=status[0]==="Preprint"?tr("预印本","Preprint"):status.join(" · ");
-        paper.append(tr("（"+note+"）"," ("+note+")"));
+      paper.replaceChildren(el("span","shelf-paper-title",item.paper));
+      if(SciLanguage.translations()&&item.paperZh&&item.paperZh!==item.paper){
+        const translated=el("span","paper-title-zh",item.paperZh);
+        translated.lang="zh-CN";paper.append(translated);
       }
+      paper.scrollTop=0;
+    }
+    let abstractPaper;
+    async function paintAbstract(entry){
+      if(entry.pid&&entry.pid===abstractPaper)return;
+      abstractPaper=entry.pid;
+      // Replace the content node on each navigation so late PDF reads cannot
+      // overwrite the abstract of a different paper.
+      const body=el("p","",entry.abstract);
+      const summary=el("summary","",tr("摘要","Abstract"));
+      info.replaceChildren(summary,body);
+      info.open=true;
+      info.hidden=!entry.abstract&&!window.DesktopUI;
+      if(info.hidden||entry.abstract)return;
+      body.textContent=tr("正在读取摘要…","Loading abstract…");
+      body.className="shelf-empty";
+      try{
+        // Skip PDFs the reader has already flipped past.
+        await new Promise(resolve=>setTimeout(resolve,180));
+        if(!body.isConnected||!view.open)return;
+        const text=await DesktopUI.readAbstract(entry);
+        if(text){
+          summary.append(el("span","shelf-machine",tr("从 PDF 自动提取","Extracted from PDF")));
+          body.textContent=text;body.className="";return;
+        }
+      }catch{}
+      body.textContent=tr("暂无摘要，可在论文详情中补充。","No abstract available. You can add one in Paper details.");
     }
     function paintTags(){
       tags.replaceChildren(...item.tags.filter(isLabel).map(t=>el("span","shelf-badge",term(t))));
@@ -338,17 +374,16 @@
         idx=target;item=items[idx];ready=false;
         img.alt=item.title;img.src=item.src;zoom(1);palette.load(item,item===first?preset:null);
         pos.textContent=(idx+1)+" / "+items.length;
-        side.scrollTop=0;title.textContent=item.title;paintPaper();
+        side.scrollTop=0;paintPaper();paintCaption();
         tools.replaceChildren();paintTags();status.textContent="";note.value="";
-        info.hidden=true;link.hidden=true;
+        link.hidden=true;
         const data=await load(item);
         Object.assign(item,data);
         ready=true;note.value=item.note||"";
-        paintPaper();paintCaption();
-        info.hidden=!item.caption;link.hidden=!item.link;
+        paintAbstract(item);link.hidden=!item.link;
         link.dataset.pid=item.pid||"";link.dataset.paper=item.paper||"";
-        window.DesktopUI?.bindFigure(view,item,link,commit);
         link.href=item.link||"";link.textContent=item.linkText||tr("完整详情 ↗","Full details ↗");
+        window.DesktopUI?.bindFigure(view,item,link,commit);
         paintTags();
         tools.append(actions(item,suggest,async patch=>{
           editing=true;sync();
@@ -364,8 +399,15 @@
     view.onclick=e=>{if(e.target===view)close.click();};
     view.onkeydown=e=>{
       if(e.target.closest(".pdf-tabs")||e.target.matches("textarea,input,select")||e.ctrlKey||e.metaKey||e.altKey)return;
-      const action={ArrowLeft:prev,ArrowRight:next,"+":zoomIn,"=":zoomIn,"-":zoomOut,"0":fit}[e.key];
-      if(action instanceof HTMLButtonElement){e.preventDefault();action.click();}
+      switch(e.key){
+        case "ArrowLeft":prev.click();break;
+        case "ArrowRight":next.click();break;
+        case "+":case "=":zoom(scale*1.4);break;
+        case "-":zoom(scale/1.4);break;
+        case "0":zoom(1);break;
+        default:return;
+      }
+      e.preventDefault();
     };
     link.target="_blank";
     link.rel="noopener noreferrer";

@@ -93,6 +93,16 @@ app.on("browser-window-created", (_, w) => {
         ["added", "merged"],
       );
       assert.equal(first.results[0].count, 1);
+      const abstract = "Changes in urban land in a local study area.";
+      assert.equal(
+        await js(
+          "desktop.call('abstract'," +
+            JSON.stringify(first.results[0].sha) +
+            ")",
+        ),
+        abstract,
+      );
+      assert.equal(await js("desktop.call('abstract','unknown')"), "");
       const second = await call("sync");
       assert.equal(second.skipped, 2);
       assert.equal(second.results.length, 0);
@@ -152,6 +162,17 @@ app.on("browser-window-created", (_, w) => {
       await wait(
         "document.querySelector('.shelf-view .figure-edits') && document.querySelector('.pal-chip')",
       );
+      assert.equal(
+        await js(
+          "document.querySelector('.shelf-abstract[open] p').textContent",
+        ),
+        abstract,
+      );
+      assert.equal(
+        await js("document.querySelector('.shelf-paper').textContent"),
+        "Sample city study",
+      );
+      log("saved and PDF abstracts / Chinese UI with translation off PASS");
       await js(
         "document.querySelector('.shelf-view textarea').value='Retained';document.querySelector('.shelf-view .shelf-done').click()",
       );

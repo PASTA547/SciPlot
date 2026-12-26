@@ -55,7 +55,11 @@ For files with different hashes, SciPlot checks text, page alignment and figure 
 
 Search by paper title, caption, abstract, author, journal, note, topic or tag. Click the byline or journal for a collection. Use Favorites for figures and palettes. Hidden papers stay collapsed and are excluded from normal searches. Their favorite figures remain available.
 
-Click a figure for the overlay. Edit tags, save notes and palettes, and follow the page link into a PDF tab. Scroll continuously with the mouse wheel, trackpad or up and down arrows. Use the left and right arrows or enter a page number to jump. Each tab keeps its own reading position and zoom. Gallery returns to the same view. Ctrl+W closes the active paper tab. F11 toggles full screen.
+Click a figure to preview it. The paper title appears above the image. In the Chinese interface, enabling translation adds a smaller Chinese title below the original when available. Click the image to magnify or reset, scroll or press + and − to zoom, drag to pan, and press 0 to reset.
+
+The right panel shows the caption and journal above the tag, palette and note tools. **Abstract** opens by default below the PDF link. If the paper has no saved abstract, SciPlot tries to extract one locally from the first two PDF pages and caches it for the session. Some scans or papers without a clear abstract heading may yield incomplete results. You can add or correct the abstract in **Paper details**. Your saved text takes priority.
+
+Follow the page link into a PDF tab. Scroll continuously with the mouse wheel, trackpad or up and down arrows. Use the left and right arrows or enter a page number to jump. Each tab keeps its own reading position and zoom. Gallery returns to the same view. Ctrl+W closes the active paper tab. F11 toggles full screen.
 
 Use **−**, **+** or Ctrl and the mouse wheel to zoom. Zoom out to see more pages side by side or choose **Two pages**. Click a page to select it. Double-click it or choose **Single page** to return to one column. Figure editing temporarily isolates the selected page.
 
