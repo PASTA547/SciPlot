@@ -169,7 +169,7 @@ def crossref(item):
     if not doi:
         return
     url = "https://api.crossref.org/works/" + quote(doi, safe="")
-    with urlopen(Request(url, headers={"User-Agent": "SciPlotDesktop/0.6 (local DOI lookup)"}), timeout=9) as res:
+    with urlopen(Request(url, headers={"User-Agent": "SciPlotDesktop/1.0 (local DOI lookup)"}), timeout=9) as res:
         data = json.loads(res.read(4_000_000))["message"]
     authors = [clean(a.get("given", "") + " " + a.get("family", a.get("name", ""))) for a in data.get("author", [])]
     fields = dict(title=next(iter(data.get("title", [])), ""), journal=next(iter(data.get("container-title", [])), ""),

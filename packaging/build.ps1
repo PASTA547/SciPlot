@@ -19,4 +19,6 @@ if($LASTEXITCODE -ne 0){throw 'Electron runtime preparation failed'}
 if($LASTEXITCODE -ne 0){throw 'Staging failed'}
 & $NSIS /V2 /INPUTCHARSET UTF8 "$PSScriptRoot/desktop.nsi"
 if($LASTEXITCODE -ne 0){throw 'Installer build failed'}
-Get-ChildItem dist -Filter '*.exe' | Select-Object Name,Length
+& $py -c "import sys; from pathlib import Path; sys.path.insert(0,'packaging'); from native import checksum; checksum(Path('dist/SciPlot-Desktop-Setup-x64.exe'))"
+if($LASTEXITCODE -ne 0){throw 'Checksum generation failed'}
+Get-ChildItem dist -Filter '*.exe*' | Select-Object Name,Length

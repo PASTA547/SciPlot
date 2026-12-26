@@ -329,9 +329,11 @@ function chooseSource(dir, kind) {
       .filter((entry) => entry.isDirectory() && /\.data$/i.test(entry.name));
     if (matches.length === 1) dir = path.join(dir, matches[0].name);
   }
-  const options =
-    kind === "Zotero" ? [path.join(dir, "storage")] : [path.join(dir, "PDF")];
-  const folder = options.find((x) => fs.existsSync(x)) || dir;
+  const wanted = kind === "Zotero" ? "storage" : "pdf";
+  const child = fs
+    .readdirSync(dir, { withFileTypes: true })
+    .find((entry) => entry.isDirectory() && entry.name.toLowerCase() === wanted);
+  const folder = child ? path.join(dir, child.name) : dir;
   if (kind === "EndNote" && path.basename(folder).toLowerCase() !== "pdf")
     throw Error("Select .Data/PDF / 请选择 EndNote 的 .Data 或 PDF 目录");
   if (kind === "Zotero" && path.basename(folder).toLowerCase() !== "storage")
@@ -601,8 +603,9 @@ function createWindow() {
       win.setFullScreen(!win.isFullScreen());
     }
     if (
+      !mac &&
       k.type === "keyDown" &&
-      (k.control || k.meta) &&
+      k.control &&
       k.key.toLowerCase() === "w"
     ) {
       e.preventDefault();
@@ -695,7 +698,24 @@ else {
             { role: "appMenu" },
             { role: "editMenu" },
             { role: "viewMenu", submenu: [{ role: "togglefullscreen" }] },
-            { role: "windowMenu" },
+            {
+              label: "Window",
+              submenu: [
+                { role: "minimize" },
+                { role: "zoom" },
+                {
+                  label: "Close Tab",
+                  accelerator: "Cmd+W",
+                  click: () => {
+                    if (win && !win.isDestroyed())
+                      win.webContents.send("close-tab");
+                  },
+                },
+                { role: "close", accelerator: "Shift+Cmd+W" },
+                { type: "separator" },
+                { role: "front" },
+              ],
+            },
           ]),
         );
         app.on("activate", activate);
