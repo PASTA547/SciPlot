@@ -57,6 +57,9 @@ for (const f of [
   "desktop/main.cjs",
   "desktop/updates.cjs",
   "desktop/ui.js",
+  "offline.js",
+  "shelf.js",
+  "shelf.css",
   "desktop.html",
 ]) {
   assert.deepEqual(

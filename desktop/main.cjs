@@ -257,8 +257,13 @@ function execJob(job) {
     online: settings.online === true,
     ...job.options,
   };
-  job = { ...job, root: settings.root, options };
-  busy = true;
+  return runEngine({ ...job, root: settings.root, options });
+}
+// Preview reads have no library writes or progress events. Keep them separate
+// from the foreground import so previewing a paper never locks the gallery.
+function runEngine(job) {
+  const preview = job.op === "abstract";
+  if (!preview) busy = true;
   return new Promise((resolve, reject) => {
     const bin =
       process.platform === "win32" ? "SciPlotEngine.exe" : "SciPlotEngine";
@@ -269,16 +274,18 @@ function execJob(job) {
           ".venv",
           process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
         );
-    const child = (worker = spawn(
+    const child = spawn(
       file,
       app.isPackaged ? [] : [path.join(HOME, "desktop_engine.py")],
       {
         windowsHide: true,
+        timeout: preview ? 15000 : 0,
         cwd: settings.root,
         stdio: ["pipe", "pipe", "pipe"],
         env: { ...process.env, PYTHONUTF8: "1", PYTHONDONTWRITEBYTECODE: "1" },
       },
-    ));
+    );
+    if (!preview) worker = child;
     let error = "",
       result,
       tail = "";
@@ -300,8 +307,10 @@ function execJob(job) {
       } catch {}
     });
     child.on("close", (code) => {
-      busy = false;
-      worker = null;
+      if (!preview) {
+        busy = false;
+        worker = null;
+      }
       if (code || !result)
         reject(Error(error || tail || "Process stopped / 任务已中断"));
       else resolve(result);
@@ -414,6 +423,11 @@ ipcMain.handle("call", async (e, key, p = {}) => {
       return updates.dispatch(p);
     case "snapshot":
       return snapshot();
+    case "abstract": {
+      const file = resolvePdf(lookup(p));
+      if (!file) return "";
+      return (await runEngine({ op: "abstract", file })).abstract;
+    }
     case "settings":
       return configure(p);
     case "theme":

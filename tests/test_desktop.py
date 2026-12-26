@@ -37,6 +37,29 @@ def docs(root):
     return [d.load(x) for x in (root/"papers").glob("*/paper.json")]
 
 
+def test_preview_abstract_is_read_only_and_skips_cover(tmp_path):
+    original = sample(tmp_path/"source.pdf")
+    covered = tmp_path/"cover.pdf"
+    with pdf.open() as doc, pdf.open(original) as src:
+        doc.new_page().insert_text((20, 30), "Research portal")
+        doc.insert_pdf(src)
+        doc.save(covered)
+    before = covered.read_bytes()
+    assert d.preview_abstract(covered) == "Changes in urban land in a local study area."
+    assert covered.read_bytes() == before
+    assert set(tmp_path.iterdir()) == {original, covered}
+
+
+def test_preview_abstract_boundaries():
+    body = "Land change in the study region between 1990 and 2010."
+    for marker, end in (("A B S T R A C T", "K E Y W O R D S"), ("Abstract.", "1. Introduction"),
+                        ("Abstract—", "Index Terms"), ("摘 要：", "关键词")):
+        assert d.extract_abstract(f"Heading\n{marker} {body}\n{end}\nmore") == body
+    assert d.extract_abstract("GRAPHICAL\nABSTRACT\n• highlights\nAbstract\n"+body) == body
+    assert not d.extract_abstract("Title\n1. Introduction\n"+body)
+    assert not d.extract_abstract("Title\nAbstract\nKeywords: land use")
+
+
 def delete_paper(root, sha):
     return d.execute(root, dict(op="edit", edit=dict(sha=sha, action="delete_paper")))
 

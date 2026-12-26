@@ -230,6 +230,7 @@
       for(const a of section.querySelectorAll("article")){
         const id=a.dataset.id,link=a.querySelector("a"),pdf=a.querySelector(".row a");
         const it={id,a,pid:section.id,style:a.dataset.style,src:link.href,link:pdf?.href||a.dataset.source,
+          abstract:section.dataset.abstract?.trim()||"",
           footer:a.querySelector("footer"),tags:JSON.parse(a.dataset.tags),note:"",favorite:false,palettes:[]};
         const details=a.querySelector("details"),summary=a.querySelector("summary,.example-title");
         const originalTitle=a.dataset.titleEn||summary?.textContent||"";
@@ -237,6 +238,7 @@
         const zhCaption=a.dataset.captionZh||"";
         const zhTitle=a.dataset.titleZh||zhCaption.match(/^[^。！？\n]+/)?.[0]||"";
         const label=a.querySelector("strong").textContent;
+        it.label=label;
         const page=pdf?.href.match(/#page=(\d+)/)?.[1];
         const dims=link.title.match(/\d+ × \d+/)?.[0]||"";
         it.localize=()=>{
@@ -248,14 +250,7 @@
           it.journal=section.dataset.journal||"";
           it.title=[it.pid,label,title].filter(Boolean).join(" · ");
           it.originalTitle=title!==originalTitle?originalTitle:"";
-          // A card may end mid-word. Use the complete original sentence in the preview.
-          if(it.originalTitle&&originalTitle.length>=100){
-            const start=originalCaption.indexOf(originalTitle);
-            if(start!==-1){
-              const sentence=originalCaption.slice(start).split(/(?<=[.?!])\s+(?=[A-Z])/)[0];
-              it.originalTitle=sentence.length<=320?sentence:originalTitle.replace(/\s+\S*$/,"")+"…";
-            }
-          }
+          it.figureTitleZh=show?zhTitle:"";
           it.autoZh=translated&&a.dataset.autoZh==="1";
           it.caption=translated?zhCaption:originalCaption;
           it.originalCaption=translated&&zhCaption!==originalCaption?originalCaption:"";
@@ -268,7 +263,7 @@
           link.title=(tr("查看原图 ","View figure ")+dims).trim();
           if(a.dataset.source)it.linkText=tr("查看论文 ↗","View paper ↗");
           if(pdf&&page)it.linkText=pdf.textContent=tr("PDF 第 "+page+" 页 ↗","PDF p. "+page+" ↗");
-          it.base=[it.paper,it.paperZh,section.querySelector("header small")?.textContent,it.title,it.caption,it.originalTitle,it.originalCaption,a.dataset.source||"",section.dataset.terms||""].join(" ").toLowerCase();
+          it.base=[it.paper,it.paperZh,it.abstract,section.querySelector("header small")?.textContent,it.title,it.caption,it.originalTitle,it.originalCaption,a.dataset.source||"",section.dataset.terms||""].join(" ").toLowerCase();
           draw(it);
         };
         it.actions=FigureShelf.actions(it,suggest,patch=>save(it,patch));

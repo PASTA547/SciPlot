@@ -79,10 +79,25 @@ html:has(.shelf-view[open]) {overflow:hidden;scrollbar-gutter:stable}
   background:var(--bg);color:var(--text);border:1px solid var(--line2);border-radius:16px;
   box-shadow:var(--shadow-lg);font:14px/1.55 var(--font);
 }
-.shelf-view[open] {display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,25vw,415px);grid-template-rows:auto minmax(0,1fr)}
+.shelf-view[open] {--shelf-side-width:clamp(310px,25vw,415px);display:grid;grid-template-columns:minmax(0,1fr) var(--shelf-side-width);grid-template-rows:auto minmax(0,1fr)}
 .shelf-view::backdrop {background:rgba(15,17,21,.76);backdrop-filter:blur(4px)}
 .shelf-view * {box-sizing:border-box}
-.shelf-bar {padding:10px 14px;background:var(--page);grid-column:1/-1;border-bottom:1px solid var(--line);gap:6px}
+.shelf-bar {
+  grid-column:1/-1;display:grid;align-items:center;gap:10px;min-width:0;
+  --nav-width:174px;
+  grid-template-columns:var(--nav-width) minmax(0,1fr) calc(var(--nav-width) + var(--shelf-side-width));
+  padding:9px 14px;background:var(--page);border-bottom:1px solid var(--line);
+}
+.shelf-nav,.shelf-end {flex-wrap:nowrap;gap:6px}
+.shelf-end {justify-content:flex-end}
+.shelf-paper {
+  margin:0;min-width:0;max-height:20dvh;overflow:auto;overscroll-behavior:contain;
+  text-align:center;text-wrap:balance;overflow-wrap:anywhere;
+  font-size:clamp(16px,1.15vw,19px);line-height:1.35;font-weight:600;color:var(--text);
+}
+.shelf-paper .paper-title-zh {
+  display:block;margin-top:3px;font-size:14px;line-height:1.45;font-weight:400;color:var(--dim);
+}
 .shelf-view button {font:inherit;cursor:pointer;border-radius:8px;padding:6px 12px;border:1px solid var(--line2);background:var(--bg);color:var(--text-2);font-weight:500}
 .shelf-view button:disabled {opacity:.4;cursor:default}
 .shelf-view button:not(:disabled):hover {color:var(--accent-ink);border-color:var(--accent-ring);background:var(--accent-soft)}
@@ -90,8 +105,14 @@ html:has(.shelf-view[open]) {overflow:hidden;scrollbar-gutter:stable}
 .shelf-view button.shelf-done {background:var(--accent);border-color:var(--accent);color:#fff}
 .shelf-view button.shelf-done:not(:disabled):hover {background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
 .shelf-pos {text-align:center;min-width:78px;font-size:13px;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums}
-.shelf-bar button:nth-child(4),.shelf-close {margin-left:auto}
-.shelf-bar button:nth-child(5) {min-width:92px}
+@media(min-width:761px) and (max-width:1230px){
+  .shelf-bar {--nav-width:118px;gap:6px;padding:7px 10px}
+  .shelf-nav {gap:3px}
+  .shelf-view .shelf-nav button {padding:5px}
+  .shelf-pos {min-width:0;white-space:nowrap;font-size:12px}
+  .shelf-paper {font-size:15px;max-height:24dvh}
+  .shelf-paper .paper-title-zh {font-size:13px}
+}
 .shelf-stage {background:#ffffff;overflow:hidden;min-height:0;position:relative}
 .shelf-stage img {display:block;width:100%;height:100%;object-fit:contain;user-select:none;touch-action:none;transform-origin:center;max-height:none;max-width:none}
 .shelf-view .shelf-stage .shelf-edge,.shelf-view .shelf-stage .shelf-edge:not(:disabled):hover {
@@ -112,8 +133,11 @@ html:has(.shelf-view[open]) {overflow:hidden;scrollbar-gutter:stable}
 .shelf-right .shelf-chevron::before {transform:translateX(-12%) rotate(-45deg)}
 .shelf-edge:not(:disabled):is(:hover,:focus-visible) .shelf-chevron {opacity:1}
 @media(prefers-reduced-motion:reduce){.shelf-chevron{transition:none}}
-.shelf-side {padding:20px 22px;overflow:auto;min-width:0;min-height:0;overscroll-behavior:contain;border-left:1px solid var(--line);overflow-wrap:anywhere;background:var(--bg)}
+.shelf-side {padding:20px clamp(14px,1.25vw,22px);overflow:auto;min-width:0;min-height:0;overscroll-behavior:contain;border-left:1px solid var(--line);overflow-wrap:anywhere;background:var(--bg)}
 .shelf-side h2 {margin:0 0 8px;line-height:1.4;font-size:17px;color:var(--text)}
+.shelf-figure-caption {line-height:1.65;color:var(--text-2);white-space:pre-line}
+.shelf-figure .shelf-journal {margin-top:9px;font-size:13px}
+.shelf-machine {margin-left:8px;color:var(--dim);font:400 12px/1.5 var(--font)}
 .shelf-side .shelf-actions {padding:14px 0 0;border:0}
 .shelf-side .shelf-current {margin:12px 0 16px;gap:6px}
 .shelf-badge {font-size:12.5px;font-weight:500;color:var(--accent-ink);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
@@ -124,12 +148,16 @@ html:has(.shelf-view[open]) {overflow:hidden;scrollbar-gutter:stable}
 .shelf-side textarea:focus {background:var(--bg);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
 .shelf-side [role=status] {color:var(--green-ink);font-weight:500}
 .shelf-info {margin:18px 0 10px;border-top:1px solid var(--line);padding-top:13px}
-.shelf-info summary {cursor:pointer;font-weight:500;color:var(--text-2)}
+.shelf-info summary {cursor:pointer;font-weight:600;color:var(--text)}
+.shelf-abstract p {margin:9px 0 0;line-height:1.7;white-space:pre-line;color:var(--text-2)}
+.shelf-abstract .shelf-empty {color:var(--dim)}
 .shelf-link {color:var(--accent-ink);font-size:13.5px;font-weight:500}
 .shelf-view [hidden] {display:none}
 @media(max-width:760px){
   .shelf-view[open]{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) 38dvh}
-  .shelf-bar{padding:7px;gap:4px}.shelf-bar button{padding:5px 8px}.shelf-bar button:nth-child(5){min-width:70px}
+  .shelf-bar{padding:7px;gap:4px;grid-template-columns:1fr auto}.shelf-bar button{padding:5px 8px}
+  .shelf-paper{grid-column:1/-1;grid-row:2;padding-inline:4px;font-size:15px;max-height:15dvh}
+  .shelf-paper .paper-title-zh{font-size:13px}
   .shelf-pos{min-width:55px;font-size:12px}.shelf-side{padding:14px;border-left:0;border-top:1px solid var(--line)}
 }
 .local-reading .shelf-actions {padding:0 0 12px;border:0;justify-content:start}
@@ -332,9 +360,7 @@ nav>.pdf-tabs {background:transparent;margin-bottom:8px;padding:0 0 8px}
 .byline-back {border:1px solid var(--line2);background:var(--bg);color:var(--accent-ink);padding:5px 12px;font-size:13px;font-weight:500;border-radius:999px}
 .byline-back:hover {background:var(--accent-soft);border-color:var(--accent-ring)}
 .shelf-original {display:block;margin-top:7px;color:var(--dim);font-size:13px;line-height:1.55;font-weight:400;white-space:pre-line}
-.shelf-info p {line-height:1.7;white-space:pre-line;color:var(--text-2)}
-.shelf-info .shelf-original {margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
-.shelf-side .shelf-link:has(+.shelf-info[open]) {margin-top:12px;display:inline-block}
+.shelf-side .shelf-link:not([hidden]) {margin-top:12px;display:inline-block}
 
 /* Bilingual paper headings & Google Green translation toggle */
 #library header h2 .paper-title-en {
@@ -342,7 +368,6 @@ nav>.pdf-tabs {background:transparent;margin-bottom:8px;padding:0 0 8px}
   font-size:13.5px;font-weight:400;line-height:1.45;overflow-wrap:anywhere;
 }
 #library h2 a:hover .paper-title-en {color:var(--accent-ink)}
-.shelf-caption .paper-title-zh {display:block;color:var(--text);font-weight:600;margin-bottom:3px}
 .head #tools #translateText {
   border:1px solid var(--line2);border-radius:9px;line-height:1;height:34px;
   background:var(--bg);color:var(--text-2);padding:0 11px;font:inherit;font-size:13px;font-weight:500;

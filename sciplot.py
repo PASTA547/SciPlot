@@ -339,6 +339,8 @@ def build(source, out, dpi=240, review=False):
             if not isinstance(first, str) or not isinstance(contacts, list) or not all(isinstance(n, str) for n in contacts):
                 raise ValueError("Invalid author fields / 作者信息格式错误")
             heading_attrs = title_attributes(paper, titles)
+            if paper.get("abstract"):
+                heading_attrs += f' data-abstract="{escape(paper["abstract"].strip())}"'
             cards = render(paper, out, dpi, review, translations)
         except Exception as error:
             failures.append([paper["pdf"], str(error)])

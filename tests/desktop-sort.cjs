@@ -45,14 +45,17 @@ for (let i = 1; i <= 178; i++) {
     title,
     title_zh,
     year,
-    abstract: examples[i] ? "TestSubset" : "",
+    abstract: examples[i] ? "TestSubset " + i : "",
     sources: [],
     figures: [
       {
         id: "fig",
         label: "Fig. 1",
         page: 1,
-        caption: "Sample",
+        caption:
+          i === 20
+            ? "Fig. 1. Sample. " + "Long caption. ".repeat(14) + "End."
+            : "Sample",
         caption_zh: "示例",
         image,
         thumb: image,
@@ -165,8 +168,51 @@ app.on("browser-window-created", (_, w) => {
       await choose("title-asc");
       await js("document.getElementById('translateText').click()");
       await ready(visible + "==='P20,P01,P02,P10'");
+      await js("document.querySelector('#P20 article a').click()");
+      await ready("document.querySelector('.shelf-view .figure-edits')");
+      assert(
+        await js(String.raw`(() => {
+        const get = s => document.querySelector('.shelf-view ' + s);
+        const main = get('.shelf-paper-title'), zh = get('.paper-title-zh');
+        const box = get('.shelf-paper').getBoundingClientRect(), stage = get('.shelf-stage').getBoundingClientRect();
+        return main.textContent === 'City' && zh.textContent === '安庆' &&
+          parseFloat(getComputedStyle(main).fontSize) > parseFloat(getComputedStyle(zh).fontSize) &&
+          Math.abs(box.x + box.width/2 - stage.x - stage.width/2) < 1 && box.bottom <= stage.top &&
+          !get('.shelf-side').textContent.includes('City') &&
+          get('.shelf-figure').textContent.includes('示例') && get('.shelf-figure').textContent.includes('End.') &&
+          get('.shelf-abstract[open] p').textContent === 'TestSubset 20' &&
+          document.querySelectorAll('.shelf-bar button').length === 3;
+      })()`),
+      );
+      await js("document.querySelector('.shelf-right').click()");
+      await ready(
+        "document.querySelector('.shelf-abstract p').textContent==='TestSubset 2'",
+      );
+      assert.equal(
+        await js("document.querySelector('.shelf-paper-title').textContent"),
+        "Beta",
+      );
+      await js("document.querySelector('.shelf-close').click()");
+      await ready("!document.querySelector('.shelf-view')");
       await js("document.querySelector('button[lang=en]').click()");
       await ready(visible + "==='P10,P02,P20,P01'");
+      await js("document.querySelector('#P10 article a').click()");
+      await ready("document.querySelector('.shelf-view .figure-edits')");
+      assert.equal(
+        await js("document.querySelector('.shelf-paper').textContent"),
+        "Alpha",
+      );
+      assert.equal(
+        await js(
+          "document.querySelector('.shelf-abstract summary').textContent",
+        ),
+        "Abstract",
+      );
+      await js("document.querySelector('.shelf-close').click()");
+      await ready("!document.querySelector('.shelf-view')");
+      console.log(
+        "Preview titles, long bilingual caption, per-paper abstracts and navigation PASS",
+      );
       await reload();
       await ready(
         "document.querySelector('.folder-sort')?.value==='title-asc'",
