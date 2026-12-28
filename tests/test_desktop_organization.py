@@ -79,6 +79,10 @@ def test_legacy_reconciliation_preserves_data(tmp_path):
     files={f:f.read_bytes() for f in (r/"papers").rglob("*") if f.is_file()}
     dup=pp[1]["sha256"];primary=pp[0]["sha256"]
     personal=r/"records/personal.json"
+    d.write(personal,{"@paperFavorite:pdf:"+dup:{"favorite":True,"reason":"color and layout"}})
+    (r/"duplicates.json").unlink()
+    job(r,a)
+    assert d.load(r/"duplicates.json")=={}
     d.write(personal,{"pdf:"+dup+":"+pp[1]["figures"][0]["id"]:{"favorite":True}})
     (r/"duplicates.json").unlink()
     job(r,a)

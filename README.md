@@ -15,7 +15,7 @@ Reference managers organize papers. Finding a particular figure can still mean o
 ## Compare how researchers present results
 
 - **Search across papers.** Filter by chart type, subject or custom tag. Select several types at once and step through matching figures with the arrow keys. Click an author or journal to see related papers in your library.
-- **Keep a visual reference collection.** Star individual figures and note how a layout handles scale, uncertainty or comparisons. Save a single panel separately or adjust the crop without losing your notes.
+- **Save a whole paper or a single figure.** Choose **Save paper** to keep all its figures together. Add a searchable reason, such as “consistent colors across maps”, and revisit it under **Favorites → Papers**. You can still star individual figures, annotate them and save panels separately.
 - **Collect palettes independently.** Sample the whole figure or select a region, copy HEX or RGB values and revisit saved palettes from **Favorites → Palettes**. Each palette links back to its figure.
 
 [![Browse figures by paper, collection and chart type](https://pasta547.github.io/SciPlot/preview-en.png)](https://pasta547.github.io/SciPlot/demo/?lang=en)
@@ -48,17 +48,17 @@ Sync is one-way and runs on demand. SciPlot links external PDFs in place, merges
 
 ## Download
 
-**[SciPlot v1.1.1](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1)** · [Latest release](https://github.com/PASTA547/SciPlot/releases/latest)
+**[SciPlot v1.1.2](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2)** · [Latest release](https://github.com/PASTA547/SciPlot/releases/latest)
 
 | System | CPU | Download |
 | --- | --- | --- |
-| Windows | x64 | [EXE](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-Setup-x64.exe) |
-| macOS | Apple silicon | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-mac-arm64.dmg) |
-| macOS | Intel | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-mac-x64.dmg) |
-| Linux | x64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-x64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-x64.tar.gz) |
-| Linux | ARM64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-arm64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-arm64.tar.gz) |
+| Windows | x64 | [EXE](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-Setup-x64.exe) |
+| macOS | Apple silicon | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-mac-arm64.dmg) |
+| macOS | Intel | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-mac-x64.dmg) |
+| Linux | x64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-x64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-x64.tar.gz) |
+| Linux | ARM64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-arm64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-arm64.tar.gz) |
 
-Windows setup installs WebView2 if missing. Mac builds require macOS 14+, are ad-hoc signed and have no Apple notarization. Windows setup is unsigned. Linux requires GTK 3 and WebKitGTK 4.1, including for the portable archive. [Installation and migration](DESKTOP.md) · [Checksums and release notes](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1)
+Windows setup installs WebView2 if missing. Mac builds require macOS 14+, are ad-hoc signed and have no Apple notarization. Windows setup is unsigned. Linux requires GTK 3 and WebKitGTK 4.1, including for the portable archive. [Installation and migration](DESKTOP.md) · [Checksums and release notes](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2)
 
 **Missing a figure?** Open **Details → Rescan figures** for that paper. SciPlot checks the original PDF for captions beside the figure or on a neighboring page and can restore missing panels without reimporting the paper.
 

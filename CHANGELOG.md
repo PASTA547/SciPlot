@@ -2,6 +2,20 @@
 
 All notable changes to **SciPlot** are documented in this file.
 
+## v1.1.2
+
+### English
+
+- Use Save paper next to a title to save the full set of figures in one click. Saved figures and palettes keep their own lists.
+- Add a reason below the title. Search Favorites → Papers for words like “blue and orange” to find the whole set again.
+- Personal backups include saved papers and reasons. If you unsave a paper and save it again, the reason comes back.
+
+### 中文
+
+- 点击论文标题右侧的「收藏文献」，整篇只计一次，原有的图片和色系收藏保持独立。
+- 在标题下写下收藏理由。以后在「收藏 → 文献」搜索「蓝橙配色」等关键词，就能找回整组图。
+- 文献收藏和理由随个人记录一起导出和导入。取消收藏后，重新收藏可恢复原理由。
+
 ## v1.1.1
 
 ### English

@@ -118,6 +118,7 @@ class Duplicates:
             key = "pdf:" + p["sha256"]
             return (any(k.startswith(key + ":") for k in records)
                     or records.get("@hidden:" + key)
+                    or records.get("@paperFavorite:" + key)
                     or key in records.get("@topics:pdf", {}).get("papers", {})
                     or p.get("removed") or p.get("checked") or p.get("edited")
                     or (not p.get("legacy") and any(f.get("reviewed") for f in p["figures"])))

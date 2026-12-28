@@ -15,7 +15,7 @@
 ## 跨论文找图，积累自己的绘图参考
 
 - **比较同类图表。** 按图型、主题和自定义标签筛选，支持同时选中多种图型。用方向键连续翻看不同论文的图，比较作者如何安排子图、标注差异、表达不确定性。点击作者或期刊名，还可以查看对应的论文合集。
-- **把好图和设计思路一起留下。** 单独收藏某张图，写下值得借鉴的细节。多面板图可以另存子图，整图裁切不准时也能回到原页校正，保留原有收藏和备注。
+- **收藏整篇文献或单张图。** 喜欢一篇论文整套图的风格，点「收藏文献」即可。写下「多幅地图统一配色」等理由，以后在「收藏 → 文献」中搜索就能找回整组图。也可以单独收藏某张图、写备注或另存子图。
 - **配色可以单独收藏。** 从整图或框选区域提取色系，复制 HEX 或 RGB 色值。在「收藏 → 色系」中集中查看，随时回到来源图。
 
 [![按论文、文献分类和图型浏览图库](https://pasta547.github.io/SciPlot/preview-zh.png)](https://pasta547.github.io/SciPlot/demo/?lang=zh)
@@ -48,17 +48,17 @@
 
 ## 下载安装
 
-**[SciPlot v1.1.1](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1)**　[查看最新版本](https://github.com/PASTA547/SciPlot/releases/latest)
+**[SciPlot v1.1.2](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2)**　[查看最新版本](https://github.com/PASTA547/SciPlot/releases/latest)
 
 | 系统 | 处理器 | 下载 |
 | --- | --- | --- |
-| Windows | x64 | [EXE](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-Setup-x64.exe) |
-| macOS | 苹果芯片 | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-mac-arm64.dmg) |
-| macOS | Intel | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-mac-x64.dmg) |
-| Linux | x64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-x64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-x64.tar.gz) |
-| Linux | ARM64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-arm64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-arm64.tar.gz) |
+| Windows | x64 | [EXE](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-Setup-x64.exe) |
+| macOS | 苹果芯片 | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-mac-arm64.dmg) |
+| macOS | Intel | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-mac-x64.dmg) |
+| Linux | x64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-x64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-x64.tar.gz) |
+| Linux | ARM64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-arm64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-arm64.tar.gz) |
 
-Windows 如缺少 WebView2，安装时会联网补装。macOS 需要 14 或更高版本。Windows 安装包未签名，macOS 安装包采用本地签名，未经 Apple 公证。Linux 需要 GTK 3 和 WebKitGTK 4.1，便携包也依赖这些组件。[安装与迁移指南](DESKTOP.zh-CN.md) · [版本说明与校验文件](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1)
+Windows 如缺少 WebView2，安装时会联网补装。macOS 需要 14 或更高版本。Windows 安装包未签名，macOS 安装包采用本地签名，未经 Apple 公证。Linux 需要 GTK 3 和 WebKitGTK 4.1，便携包也依赖这些组件。[安装与迁移指南](DESKTOP.zh-CN.md) · [版本说明与校验文件](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2)
 
 **漏图或只截到半张图？** 打开该论文的「详情 → 重新识别图件」。SciPlot 会检查原 PDF 里的侧边图注和跨页图注，尝试补回漏图和缺失的分图，无需重新导入论文。
 

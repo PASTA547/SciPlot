@@ -1,4 +1,4 @@
-.pal-menu .shelf-panel{width:180px;grid-template-rows:repeat(3,auto);gap:4px;padding:6px}
+.pal-menu .shelf-panel{width:180px;grid-template-rows:repeat(4,auto);gap:4px;padding:6px}
 .pal-menu .shelf-panel button{border-color:transparent;text-align:left;border-radius:7px;padding:6px 10px}
 .pal-menu .shelf-panel button:hover{background:var(--card);color:var(--text)}
 .pal-menu .shelf-panel button[aria-pressed=true]{background:var(--gold-soft);color:var(--gold-ink);border-color:transparent}

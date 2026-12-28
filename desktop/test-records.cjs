@@ -57,3 +57,19 @@ test("ambiguous matches never overwrite", () => {
   assert.equal(v.count, 1);
   assert.equal(v.output.records["pdf:a:n1"].note, "b");
 });
+test("paper favorites use the document key, independent of figure IDs", () => {
+  const known = { favorite: true, reason: "蓝橙配色" };
+  const missing = { favorite: false, reason: "Panel spacing" };
+  const input = {
+    version: 1,
+    records: {},
+    paperFavorites: { "pdf:a": known, "pdf:old": missing },
+  };
+  const v = migrate(papers, input);
+  assert.deepEqual(v.output.paperFavorites, { "pdf:a": known });
+  assert.deepEqual(v.unmatched.paperFavorites, { "pdf:old": missing });
+  assert.deepEqual(v.output.records, {});
+  assert.equal(v.count, 1);
+  const legacy = migrate(papers, { version: 1, records: {} });
+  assert.equal(legacy.output.paperFavorites, undefined);
+});
