@@ -52,15 +52,15 @@ CI runs [tests/verify-native-package.py](tests/verify-native-package.py) after W
 ## 发布 / Release
 
 1. Update Cargo and npm versions and lockfiles, both HTML version markers, the web `version.json`, changelog and bilingual guides. Keep [desktop/targets.json](desktop/targets.json) filenames compatible with earlier updaters.
-2. Push a `release/...` branch. Wait for all five native targets. Inspect their logs and artifacts. Tag the tested commit with a stable version such as `v1.1.0` and create a draft for this exact tag.
+2. Push a `release/...` branch. Wait for all five native targets. Inspect their logs and artifacts. Tag the tested commit with a stable version such as `v1.1.1` and create a draft for this exact tag.
 3. Run `desktop-release.yml` on the **same commit**, supplying the tag and verified run ID. The workflow checks the run identity and all seven checksums. It uploads to a draft only.
 4. Confirm all seven binaries and seven checksums on the draft. Publish the release. Generate the desktop feeds from published asset sizes. Keep the Windows feed compatible with older versions by omitting `asset` there. Check GitHub Pages against each installer and archive.
 
 Use the GitHub CLI to generate the seven manifests after publication, then repeat without `--write` to compare them with GitHub.
 
 ```sh
-gh api repos/PASTA547/SciPlot/releases/tags/v1.1.0 | node packaging/release-feeds.cjs --write
-gh api repos/PASTA547/SciPlot/releases/tags/v1.1.0 | node packaging/release-feeds.cjs
+gh api repos/PASTA547/SciPlot/releases/tags/v1.1.1 | node packaging/release-feeds.cjs --write
+gh api repos/PASTA547/SciPlot/releases/tags/v1.1.1 | node packaging/release-feeds.cjs
 ```
 
 先在发布分支确认 Windows、Mac 两种芯片、Linux 两种架构的五个任务均成功。为同一个提交打标签，建立草稿，再运行上传工作流。核对七个安装文件及其校验值后发布，随后按实际大小更新各平台清单。发布时不包含个人资料、测试目录或本地记录。

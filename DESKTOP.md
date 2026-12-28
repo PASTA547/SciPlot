@@ -1,10 +1,10 @@
-# SciPlot 1.1.0 · User guide
+# SciPlot 1.1.1 · User guide
 
 [中文说明](DESKTOP.zh-CN.md)
 
 ## Installation and upgrades
 
-Choose your OS and CPU on [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.0). Every package has a matching `.sha256` file. Download names retain Desktop for compatibility with older update checkers. The app is called SciPlot.
+Choose your OS and CPU on [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1). Every package has a matching `.sha256` file. Download names retain Desktop for compatibility with older update checkers. The app is called SciPlot.
 
 | Platform | Package | Installation |
 | --- | --- | --- |
@@ -84,6 +84,8 @@ SciPlot checks the desktop manifest on GitHub Pages first. If it is unavailable 
 ## Built-in tools
 
 Online metadata is off by default. When enabled, missing fields can be requested from Crossref using only the DOI. Explicit DOI links open in your system browser.
+
+For missing or incomplete figures, open **Details → Rescan figures**. SciPlot checks the local PDF for captions above, below, beside or on an adjacent page. It adds missing figures and can expand incomplete automatic crops. The PDF link opens the page with the figure. Favorites, notes, manual edits and saved panels are preserved, and removed figures stay removed. Check the result against the source and use the manual tools if needed.
 
 English and Simplified Chinese OCR is built in. It runs automatically for scanned pages with little text. Disable automatic OCR in Settings or retry from Details. Existing figures are retained.
 

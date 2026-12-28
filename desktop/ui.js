@@ -450,7 +450,10 @@
     $("progress").textContent = tr("正在准备…", "Preparing…");
     for (const k of ["import", "sync"]) $(k).disabled = true;
     try {
-      if (["sync", "resume", "import"].includes(key))
+      if (
+        ["sync", "resume", "import"].includes(key) ||
+        params?.action === "rescan"
+      )
         params = { ...params, translate: SciLanguage.translations() };
       const result = await call(key, params);
       if (!result) return;
@@ -482,6 +485,14 @@
           tr(
             "已补全 " + result.results.length + " 篇论文的译文",
             "Translated " + result.results.length + " papers",
+          ),
+        );
+      } else if (params?.action === "rescan") {
+        const { added, repaired } = result.results[0];
+        toast(
+          tr(
+            `新增 ${added} 张，修复 ${repaired} 张。已保留手动修改。`,
+            `${added} added, ${repaired} repaired. Manual edits kept.`,
           ),
         );
       } else if (show) results();
@@ -1177,6 +1188,7 @@
     if (p.available) {
       links.append(
         btn(tr("阅读原文", "Read PDF"), () => open(), "primary"),
+        btn(tr("重新识别图件", "Rescan figures"), () => edit("rescan")),
         btn(tr("手动补图", "Add missing figure"), () => open("new")),
       );
       if (state.tools?.ocr)

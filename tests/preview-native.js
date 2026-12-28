@@ -103,6 +103,26 @@
         await step(
           "native import, OCR tools, translation, abstract, asset policy",
         );
+        q(".desk-meta").click();
+        await wait(() => q(".detail-actions button"), "paper details");
+        const rescan = all(".detail-actions button").find((b) =>
+          /重新识别图件|Rescan figures/.test(b.textContent),
+        );
+        check(rescan, "rescan in paper details");
+        rescan.click();
+        await wait(
+          () =>
+            /新增 0 张，修复 0 张|0 added, 0 repaired/.test(
+              q("#notice").textContent,
+            ),
+          "rescan figures",
+        );
+        const rescanned = (await call("snapshot")).papers[0].figures;
+        check(
+          rescanned.length === 1 && rescanned[0].id === p.figures[0].id,
+          "no duplicate on rescan",
+        );
+        await step("rescan from details");
         const second = await call("import", { files, copy: false });
         check(
           second.results.some((r) => r.state === "failed"),

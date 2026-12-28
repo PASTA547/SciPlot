@@ -48,17 +48,19 @@
 
 ## 下载安装
 
-**[SciPlot v1.1.0](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.0)**　[查看最新版本](https://github.com/PASTA547/SciPlot/releases/latest)
+**[SciPlot v1.1.1](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1)**　[查看最新版本](https://github.com/PASTA547/SciPlot/releases/latest)
 
 | 系统 | 处理器 | 下载 |
 | --- | --- | --- |
-| Windows | x64 | [EXE](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-Setup-x64.exe) |
-| macOS | 苹果芯片 | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-mac-arm64.dmg) |
-| macOS | Intel | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-mac-x64.dmg) |
-| Linux | x64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-linux-x64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-linux-x64.tar.gz) |
-| Linux | ARM64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-linux-arm64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.0/SciPlot-Desktop-linux-arm64.tar.gz) |
+| Windows | x64 | [EXE](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-Setup-x64.exe) |
+| macOS | 苹果芯片 | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-mac-arm64.dmg) |
+| macOS | Intel | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-mac-x64.dmg) |
+| Linux | x64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-x64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-x64.tar.gz) |
+| Linux | ARM64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-arm64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-arm64.tar.gz) |
 
-Windows 如缺少 WebView2，安装时会联网补装。macOS 需要 14 或更高版本。Windows 安装包未签名，macOS 安装包采用本地签名，未经 Apple 公证。Linux 需要 GTK 3 和 WebKitGTK 4.1，便携包也依赖这些组件。[安装与迁移指南](DESKTOP.zh-CN.md) · [版本说明与校验文件](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.0)
+Windows 如缺少 WebView2，安装时会联网补装。macOS 需要 14 或更高版本。Windows 安装包未签名，macOS 安装包采用本地签名，未经 Apple 公证。Linux 需要 GTK 3 和 WebKitGTK 4.1，便携包也依赖这些组件。[安装与迁移指南](DESKTOP.zh-CN.md) · [版本说明与校验文件](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1)
+
+**漏图或只截到半张图？** 打开该论文的「详情 → 重新识别图件」。SciPlot 会检查原 PDF 里的侧边图注和跨页图注，尝试补回漏图和缺失的分图，无需重新导入论文。
 
 **从 1.0.x 升级** 请先退出旧版，备份图库及外部原文，再打开含 `library.json` 的原图库目录并重新连接文献来源。自动提取可能漏图或截掉图例，可从「导入结果」核查复杂版面和扫描页。
 

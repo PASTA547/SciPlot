@@ -2,6 +2,20 @@
 
 All notable changes to **SciPlot** are documented in this file.
 
+## v1.1.1
+
+### English
+
+- Find figures with captions beside them, above them or on an adjacent page. Better support for two-column layouts keeps more panels and legends together.
+- Use Details → Rescan figures on an existing paper to recover missing figures. Favorites, notes, manual crops, saved panels and removals are preserved.
+- When the caption is on another page, the PDF link opens the page that contains the figure.
+
+### 中文
+
+- 改进图件提取，支持侧边、上方和相邻页的图注，减少双栏论文中多分图被裁掉的问题。
+- 已入库的论文可在「详情 → 重新识别图件」补图。已有收藏、备注、手动校正、子图和移除记录会保留。
+- 图与图注分开时，点击 PDF 页码会跳到图片所在页。
+
 ## v1.1.0
 
 ### English

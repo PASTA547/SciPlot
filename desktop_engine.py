@@ -22,7 +22,7 @@ from urllib.request import (Request, HTTPRedirectHandler, ProxyHandler,
 import pymupdf as pdf
 from desktop_collections import api_snapshot, attachment_key, paged, storage_snapshot
 from desktop_duplicates import Duplicates
-from sciplot import candidates, digest, find_doi, paper_doi, paper_keywords
+from sciplot import candidates, digest, find_doi, paper_doi, paper_keywords, resolve_candidates
 
 FORMAT = "SciPlotDesktop/1"
 SHA = re.compile("[0-9a-f]{64}")
@@ -276,6 +276,7 @@ def scan_file(path, hints, options):
                 ] if re.search(rx, row["caption"], re.I)]
             pages.append(list(page.rect)[2:])
             figures.extend(rows)
+        figures = resolve_candidates(figures)
         item = meta(doc, path, first, hints)
     if options.get("online") and item["doi"]:
         try:
@@ -294,6 +295,37 @@ def diagnostics(item):
     if ids and len(set(ids)) < max(ids):
         warnings.append("gap")
     return warnings
+
+
+def figure_key(label):
+    # Same printed number even when an OCR pass changed spacing/punctuation.
+    return re.sub(r"^(?:figure|fig|图|圖)\.?", "", re.sub(r"\s+", "", label.lower()))
+
+
+def repair_automatic(row, proposal):
+    """Only expand a previous automatic hit or replace an incomplete caption."""
+    if row.get("reviewed") or row.get("parent") or row["id"].startswith("manual-"):
+        return False
+    old, new = pdf.Rect(row["box"]), pdf.Rect(proposal["box"])
+    moved = row["page"] != proposal["page"]
+    expanded = (new.get_area() > old.get_area()*1.08
+                and (old & new).get_area() >= old.get_area()*.70)
+    if moved and row["page"] != proposal.get("caption_page"):
+        return False
+    changed = moved or expanded
+    if changed:
+        row.update(page=proposal["page"], box=proposal["box"])
+    if proposal.get("caption_page") and row.get("caption_page") != proposal["caption_page"]:
+        row["caption_page"] = proposal["caption_page"]
+        changed = True
+    caption = proposal["caption"]
+    if (caption != row["caption"] and caption.startswith(row["caption"])
+            and (not row.get("caption_zh") or row.get("machine"))):
+        row["caption"] = caption
+        for key in ("caption_zh", "title_zh", "machine"):
+            row.pop(key, None)
+        changed = True
+    return changed
 
 
 def render(doc, f, folder):
@@ -720,6 +752,79 @@ class Library:
             write(self.alias_file, aliases)
         self.report("deleted", title, sha)
 
+    def rescan(self, paper):
+        """Reconcile against the original PDF, retaining all personal record keys."""
+        path, offset = resolve_source(self.root, self.duplicates.expanded(paper), True)
+        if not path:
+            raise ValueError("Relink the original PDF / 请重新定位原 PDF")
+        sha = paper["sha256"]
+        folder = within(self.root, "papers", sha)
+        scanned = scan_file(path, {}, self.options | {"online": False})
+        rows = paper["figures"]
+        removed = paper.get("removed", [])
+        # Numbering can start over in another chapter. Only match the same
+        # page, or the caption page where a previous crop was anchored.
+        known = {(figure_key(r["label"]), r["page"]): r for r in rows if not r.get("parent")}
+        excluded = {(figure_key(r["label"]), r["page"]) for r in removed if not r.get("parent")}
+        ids = {r["id"] for r in rows+removed}
+        added, repaired = 0, 0
+        changed = []
+        with tempfile.TemporaryDirectory(dir=self.root/"jobs") as temp:
+            stage = Path(temp)
+            with pdf.open(path) as doc:
+                for candidate in scanned["figures"]:
+                    key = figure_key(candidate["label"])
+                    source_page = candidate["page"]
+                    candidate["page"] -= offset
+                    if "caption_page" in candidate:
+                        candidate["caption_page"] -= offset
+                    keys = [(key, candidate["page"])]
+                    if "caption_page" in candidate:
+                        keys.append((key, candidate["caption_page"]))
+                    if candidate["page"] < 1 or not excluded.isdisjoint(keys):
+                        continue
+                    row = next((known[k] for k in keys if k in known), None)
+                    if row is not None:
+                        if not repair_automatic(row, candidate):
+                            continue
+                        repaired += 1
+                    else:
+                        # Renaming a caption must not bring the old label back.
+                        area = pdf.Rect(candidate["box"])
+                        if any(r.get("reviewed") and not r.get("parent") and r["page"] == candidate["page"]
+                               and (pdf.Rect(r["box"]) & area).get_area()
+                               >= .8*min(pdf.Rect(r["box"]).get_area(), area.get_area()) for r in rows+removed):
+                            continue
+                        row = candidate
+                        if row["id"] in ids or offset:
+                            row["id"] = "auto-"+uuid.uuid4().hex
+                        ids.add(row["id"])
+                        rows.append(row)
+                        known[keys[0]] = row
+                        added += 1
+                    rendered = dict(row, page=source_page)
+                    render(doc, rendered, stage)
+                    row.update({k: rendered[k] for k in ("image", "thumb", "width", "height", "box")})
+                    changed.append(row)
+            if changed:
+                try:
+                    translate_missing({"title": "", "figures": changed}, self.options.get("model"))
+                except Exception:
+                    scanned["issues"].append("translation")
+                if resolve_source(self.root, self.duplicates.expanded(paper), True) != (path, offset):
+                    raise ValueError("PDF changed during rescan / 重新识别期间 PDF 已改变")
+                for row in changed:
+                    for field in ("image", "thumb"):
+                        target = within(folder, row[field])
+                        target.parent.mkdir(exist_ok=True)
+                        (stage/row[field]).replace(target)
+                rows.sort(key=lambda f: f["page"])
+                paper.update(checked=False, edited=True)
+                keep = set(paper.get("issues", [])) - {"scan", "ocr-failed"}
+                paper["issues"] = sorted(keep.union(scanned["issues"]))
+                self.save(paper)
+        self.report("updated", paper["title"], sha, len(changed), added=added, repaired=repaired)
+
     def edit(self, data):
         sha = data.get("sha")
         if not isinstance(sha, str) or not SHA.fullmatch(sha) or sha not in self.papers:
@@ -728,6 +833,8 @@ class Library:
         if op == "delete_paper":
             return self.delete_paper(sha)
         p = self.papers[sha]
+        if op == "rescan":
+            return self.rescan(p)
         if op in ("metadata", "crop", "panel", "new", "remove", "undo", "caption", "ocr"):
             p["edited"] = True
         if op == "metadata":
@@ -787,6 +894,8 @@ class Library:
                                 f["id"] = "ocr-"+uuid.uuid4().hex
                                 render(doc,f,folder)
                                 f["page"] -= offset
+                                if "caption_page" in f:
+                                    f["caption_page"] -= offset
                                 rows.append(f)
                             p["issues"] = scanned["issues"]
                             if not p.get("abstract"):

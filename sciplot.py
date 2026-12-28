@@ -13,18 +13,18 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
 import pymupdf as pdf
 
+from figure_layout import CAPTION, Layout
+
 ROOT = Path(__file__).resolve().parent
 ASSETS = ("gallery.css", "topics.js", "SciPlot.ico", "SciPlot.svg", "collection.js", "offline.js", "updates.js",
           "language.js", "shelf.css", "shelf.js", "pdf-tabs.js", "palette.js", "palette.css", "theme.js", "theme.css", "LICENSE")
-CAPTION = re.compile(
-    r"^((?:(?:Extended Data|Supplementary)\s+)?(?:Fig(?:ure)?\.?|F\s*I\s*G\s*U\s*R\s*E|图|圖)"
-    r"\s*[A-Z]?\s*\.?\s*\d+(?:[.-]\d+)*[a-z]?)(?=[\s.:。：|｜,，—–-]|[\u4e00-\u9fff]|$)", re.I)
 TYPES = [
     ("热图", r"heat\s*map|热图"),
     ("散点图", r"scatter\s*(plot|diagram)|散点"),
@@ -87,72 +87,40 @@ def digest(path):
 
 
 def candidates(page, textpage=None):
-    """Caption-first proposals, in displayed page coordinates (PDF points)."""
-    width, height = page.rect.width, page.rect.height
-    matrix = page.rotation_matrix
-    blocks = []
-    raw = page.get_text("dict", textpage=textpage, flags=pdf.TEXTFLAGS_DICT & ~pdf.TEXT_PRESERVE_IMAGES)
-    for block in raw["blocks"]:
-        lines = block.get("lines")
-        if not lines:
-            continue
-        text = " ".join("".join(s["text"] for s in ln["spans"]) for ln in lines)
-        blocks.append((pdf.Rect(block["bbox"]) * matrix, " ".join(text.split()), lines[0]["spans"][0]))
-    images = [pdf.Rect(info["bbox"]) * matrix for info in page.get_image_info()]
-    images = [r for r in images if min(r.width, r.height) > 25 and r.get_area() > 2600
-              and r.get_area() < page.rect.get_area() * .93]
+    """Match this page's captions. The artwork can be on an adjacent page."""
+    layout = Layout(page, textpage)
     found = []
-    for rect, text, span in sorted(blocks, key=lambda b: (b[0].y0, b[0].x0)):
-        match = CAPTION.match(text)
-        if not match:
+    for caption in sorted(layout.captions, key=lambda c: (c.rect.y0, c.rect.x0)):
+        number = page.number+1
+        box = layout.locate(caption)
+        if box is None:
+            at_top = caption.rect.y0 < layout.h*.26
+            at_bottom = caption.rect.y1 > layout.h*.74
+            other = page.number + (-1 if at_top else 1)
+            if ((at_top != at_bottom) and 0 <= other < len(page.parent)
+                    and len(layout.captions) == 1):
+                box = Layout(page.parent[other]).adjacent(previous=at_top)
+                if box is not None:
+                    number = other+1
+        if box is None and layout.page_scan:
+            box = layout.above_text_only(caption)
+        if box is None:
             continue
-        tail = text[match.end():].lstrip()
-        if (re.match(r"^(shows?|illustrates?|depicts?|presents?|is|gives?|displays?)\b", tail, re.I)
-                or (not span["flags"] & 16 and re.match(r"^(?:中|所示|可见)", tail))):
-            continue
-        bottom = rect.y0 - 1
-        nearby = [r for r in images if -3 <= bottom-r.y1 < 45 and r.x1 > rect.x0 and r.x0 < rect.x1]
-        column = rect.width < width*.53 and (rect.x0 > width*.45 or rect.x1 < width*.55)
-        left, right = (0, width)
-        if column and not any(r.width > width*.52 for r in nearby):
-            left, right = (width*.5, width) if rect.x0 > width*.45 else (0, width*.5)
-        top = height*.06
-        for r, line, _ in blocks:
-            if (r.y1 < bottom and r.x1 > left+10 and r.x0 < right-10
-                    and (len(line) > 95 or CAPTION.match(line))):
-                top = max(top, r.y1+1)
-        if nearby:
-            top = min(top, min(r.y0 for r in nearby))
-        if bottom - top < 42:
-            continue
-        # Trim whitespace while retaining tick labels and vector panels.
-        clip = pdf.Rect(left, top, right, bottom) & page.rect
-        if clip.is_empty:
-            continue
-        if clip.height > 150 and not nearby:
-            clip.y0 += 3
-        if clip.get_area() > 6_000_000:
-            continue
-        gray = page.get_pixmap(clip=clip, colorspace=pdf.csGRAY, annots=False)
-        dark = re.compile(rb"[\x00-\xd1]+")
-        pixels = gray.samples
-        bounds = []
-        for y in range(gray.height):
-            line = pixels[y*gray.width:(y+1)*gray.width]
-            runs = list(dark.finditer(line))
-            if runs:
-                bounds.append((runs[0].start(), y, runs[-1].end()))
-        if len(bounds) < 12:
-            continue
-        box = pdf.Rect(gray.x+min(r[0] for r in bounds)-3, gray.y+bounds[0][1]-3,
-                       gray.x+max(r[2] for r in bounds)+3, gray.y+bounds[-1][1]+4) & clip
-        if box.height < 35 or box.width < 50:
-            continue
+        text = caption.text
         kind = next((k for k, rx in TYPES if re.search(rx, text, re.I)), "其他")
-        found.append(dict(id=f"p{page.number+1}-{len(found)+1}", page=page.number+1,
-                          box=[round(x, 2) for x in box], label=match[1], caption=text,
-                          type=kind, tags=[], reviewed=False))
-    return found, bool(images), bool(blocks)
+        row = dict(id=f"p{number}-{len(found)+1}", page=number,
+                   box=[round(x, 2) for x in box], label=caption.label, caption=text,
+                   type=kind, tags=[], reviewed=False)
+        if number != page.number+1:
+            row["caption_page"] = page.number+1
+        found.append(row)
+    return found, layout.bitmap, bool(layout.blocks)
+
+
+def resolve_candidates(rows):
+    """Drop ambiguous cross-page matches, retaining all local captions."""
+    counts = Counter(r["page"] for r in rows)
+    return [r for r in rows if "caption_page" not in r or counts[r["page"]] == 1]
 
 
 DOI = re.compile(r"(?<![\w.])10\.\d{4,9}/[-._;()/:A-Za-z0-9+]+", re.I)
@@ -206,7 +174,10 @@ def scan(path, sha):
             rows, bitmap, text = candidates(page)
             figures.extend(rows)
             pages.append(dict(page=page.number+1, size=list(page.rect)[2:],
-                              candidates=len(rows), image=bitmap, text=text))
+                              candidates=0, image=bitmap, text=text))
+        figures = resolve_candidates(figures)
+        for figure in figures:
+            pages[figure["page"]-1]["candidates"] += 1
         keywords = paper_keywords(doc)
         doi = paper_doi(doc)
         title = (doc.metadata.get("title") or "").strip() or path.stem
