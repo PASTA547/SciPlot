@@ -48,17 +48,17 @@ Sync is one-way and runs on demand. SciPlot links external PDFs in place, merges
 
 ## Download
 
-**[SciPlot v1.1.1](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1)** · [Latest release](https://github.com/PASTA547/SciPlot/releases/latest)
+**[SciPlot v1.1.2](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2)** · [Latest release](https://github.com/PASTA547/SciPlot/releases/latest)
 
 | System | CPU | Download |
 | --- | --- | --- |
-| Windows | x64 | [EXE](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-Setup-x64.exe) |
-| macOS | Apple silicon | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-mac-arm64.dmg) |
-| macOS | Intel | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-mac-x64.dmg) |
-| Linux | x64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-x64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-x64.tar.gz) |
-| Linux | ARM64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-arm64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.1/SciPlot-Desktop-linux-arm64.tar.gz) |
+| Windows | x64 | [EXE](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-Setup-x64.exe) |
+| macOS | Apple silicon | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-mac-arm64.dmg) |
+| macOS | Intel | [DMG](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-mac-x64.dmg) |
+| Linux | x64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-x64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-x64.tar.gz) |
+| Linux | ARM64 | [DEB](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-arm64.deb) · [tar.gz](https://github.com/PASTA547/SciPlot/releases/download/v1.1.2/SciPlot-Desktop-linux-arm64.tar.gz) |
 
-Windows setup installs WebView2 if missing. Mac builds require macOS 14+, are ad-hoc signed and have no Apple notarization. Windows setup is unsigned. Linux requires GTK 3 and WebKitGTK 4.1, including for the portable archive. [Installation and migration](DESKTOP.md) · [Checksums and release notes](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1)
+Windows setup installs WebView2 if missing. Mac builds require macOS 14+, are ad-hoc signed and have no Apple notarization. Windows setup is unsigned. Linux requires GTK 3 and WebKitGTK 4.1, including for the portable archive. [Installation and migration](DESKTOP.md) · [Checksums and release notes](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2)
 
 **Missing a figure?** Open **Details → Rescan figures** for that paper. SciPlot checks the original PDF for captions beside the figure or on a neighboring page and can restore missing panels without reimporting the paper.
 

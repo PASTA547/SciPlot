@@ -1,10 +1,10 @@
-# SciPlot 1.1.1 · User guide
+# SciPlot 1.1.2 · User guide
 
 [中文说明](DESKTOP.zh-CN.md)
 
 ## Installation and upgrades
 
-Choose your OS and CPU on [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1). Every package has a matching `.sha256` file. Download names retain Desktop for compatibility with older update checkers. The app is called SciPlot.
+Choose your OS and CPU on [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2). Every package has a matching `.sha256` file. Download names retain Desktop for compatibility with older update checkers. The app is called SciPlot.
 
 | Platform | Package | Installation |
 | --- | --- | --- |

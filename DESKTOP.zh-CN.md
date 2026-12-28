@@ -1,10 +1,10 @@
-# SciPlot 1.1.1 · 使用手册
+# SciPlot 1.1.2 · 使用手册
 
 [English guide](DESKTOP.md)
 
 ## 安装与升级
 
-在 [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.1) 下载与系统和芯片匹配的文件。每个安装包都附有同名 `.sha256` 文件。安装包文件名中的 Desktop 用于兼容旧版更新检查。应用名称是 SciPlot。
+在 [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2) 下载与系统和芯片匹配的文件。每个安装包都附有同名 `.sha256` 文件。安装包文件名中的 Desktop 用于兼容旧版更新检查。应用名称是 SciPlot。
 
 | 平台 | 安装文件 | 安装步骤 |
 | --- | --- | --- |
