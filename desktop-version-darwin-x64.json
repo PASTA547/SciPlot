@@ -1,18 +1,18 @@
 {
-  "tag": "v1.1.0",
-  "version": "1.1.0",
-  "date": "2026-12-26",
-  "size": 148922944,
+  "tag": "v1.1.1",
+  "version": "1.1.1",
+  "date": "2026-12-28",
+  "size": 149253850,
   "notes": {
     "zh": [
-      "SciPlot 1.1 改用 Tauri 和系统网页组件，继续内置 PDF 阅读器、中英文 OCR 和离线英译中模型。",
-      "Windows x64、macOS 苹果芯片与 Intel、Linux x64 与 ARM64 同步更新。Linux 提供 DEB 和便携包。",
-      "从 1.0.x 升级时，退出旧版并备份图库，选择含 library.json 的原目录即可保留图件、收藏和备注。请重新连接 Zotero 或 EndNote。"
+      "改进图件提取，支持侧边、上方和相邻页的图注，减少双栏论文中多分图被裁掉的问题。",
+      "已入库的论文可在「详情 → 重新识别图件」补图。已有收藏、备注、手动校正、子图和移除记录会保留。",
+      "图与图注分开时，点击 PDF 页码会跳到图片所在页。"
     ],
     "en": [
-      "SciPlot 1.1 uses Tauri and the system WebView. The PDF reader, English and Chinese OCR and offline English-to-Chinese translation remain bundled.",
-      "Available for Windows x64, macOS on Apple silicon and Intel, and Linux x64 and ARM64. Both DEB and portable builds are included.",
-      "Upgrading from 1.0.x? Quit the old app, back up the library and select the folder containing library.json. Figures, favorites and notes stay with it. Reconnect Zotero or EndNote in Settings."
+      "Find figures with captions beside them, above them or on an adjacent page. Better support for two-column layouts keeps more panels and legends together.",
+      "Use Details → Rescan figures on an existing paper to recover missing figures. Favorites, notes, manual crops, saved panels and removals are preserved.",
+      "When the caption is on another page, the PDF link opens the page that contains the figure."
     ]
   },
   "asset": "SciPlot-Desktop-mac-x64.dmg"
