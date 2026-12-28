@@ -20,7 +20,7 @@ jobs:
       matrix:
         include:
           - { os: windows-2022, target: win32-x64 }
-          - { os: macos-15, target: darwin-arm64 }
+          - { os: macos-26, target: darwin-arm64 }
           - { os: macos-15-intel, target: darwin-x64 }
           - { os: ubuntu-22.04, target: linux-x64 }
           - { os: ubuntu-22.04-arm, target: linux-arm64 }
@@ -45,6 +45,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Keep the Apple silicon build compatible with macOS 14
+        if: matrix.target == 'darwin-arm64'
+        run: echo 'MACOSX_DEPLOYMENT_TARGET=14.0' >> "$GITHUB_ENV"
       - name: Prepare WebKitGTK
         if: runner.os == 'Linux'
         run: |
