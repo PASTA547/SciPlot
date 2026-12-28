@@ -15,7 +15,7 @@ Reference managers organize papers. Finding a particular figure can still mean o
 ## Compare how researchers present results
 
 - **Search across papers.** Filter by chart type, subject or custom tag. Select several types at once and step through matching figures with the arrow keys. Click an author or journal to see related papers in your library.
-- **Keep a visual reference collection.** Star individual figures and note how a layout handles scale, uncertainty or comparisons. Save a single panel separately or adjust the crop without losing your notes.
+- **Save a whole paper or a single figure.** Choose **Save paper** to keep all its figures together. Add a searchable reason, such as “consistent colors across maps”, and revisit it under **Favorites → Papers**. You can still star individual figures, annotate them and save panels separately.
 - **Collect palettes independently.** Sample the whole figure or select a region, copy HEX or RGB values and revisit saved palettes from **Favorites → Palettes**. Each palette links back to its figure.
 
 [![Browse figures by paper, collection and chart type](https://pasta547.github.io/SciPlot/preview-en.png)](https://pasta547.github.io/SciPlot/demo/?lang=en)

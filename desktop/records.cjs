@@ -28,9 +28,14 @@ function migrate(papers, input) {
     if (id && !Object.hasOwn(output.records, id)) output.records[id] = value;
     else if (key !== "__proto__") unmatched.records[key] = value;
   }
-  for (const [key, value] of Object.entries(input.hiddenPapers || {})) {
-    if (known.has(key)) output.hiddenPapers[key] = value;
-    else if (key !== "__proto__") unmatched.hiddenPapers[key] = value;
+  for (const field of ["hiddenPapers", "paperFavorites"]) {
+    if (!Object.hasOwn(input, field)) continue;
+    output[field] = {};
+    unmatched[field] = {};
+    for (const [key, value] of Object.entries(input[field] || {})) {
+      if (known.has(key)) output[field][key] = value;
+      else if (key !== "__proto__") unmatched[field][key] = value;
+    }
   }
   if (input.topics) {
     output.topics = {
@@ -54,6 +59,7 @@ function migrate(papers, input) {
     count:
       Object.keys(unmatched.records).length +
       Object.keys(unmatched.hiddenPapers).length +
+      Object.keys(unmatched.paperFavorites || {}).length +
       Object.keys(unmatched.topics?.papers || {}).length,
   };
 }

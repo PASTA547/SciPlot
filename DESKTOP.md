@@ -57,7 +57,11 @@ For files with different hashes, SciPlot checks text, page alignment and figure 
 
 ## View, correct and organize
 
-Search by paper title, caption, abstract, author, journal, note, topic or tag. Click the byline or journal for a collection. Use Favorites for figures and palettes. Hidden papers stay collapsed and are excluded from normal searches. Their favorite figures remain available.
+Search by paper title, caption, abstract, author, journal, note, topic, tag or reason for saving a paper. Click the byline or journal for a collection. Hidden papers stay collapsed and are excluded from normal searches. They remain accessible through Favorites.
+
+**Save a whole paper** with **☆ Save paper** next to the title. Select **Add a reason** below the title, enter a detail such as “blue and orange maps with aligned line charts” and choose **Save reason**. Click an existing reason to edit it. Clear the text and save to remove the reason.
+
+Open **Favorites → Papers** and search for “orange maps” to find all the figures in matching papers. Combine this with folder, chart type and tag filters. Each paper counts once, independently of saved figures or palettes. Click **★ Saved** to remove the paper from Favorites. Saving it again restores the reason. Paper favorites and reasons are included when you export personal records.
 
 Click a figure to preview it. The paper title appears above the image. In the Chinese interface, enabling translation adds a smaller Chinese title below the original when available. Click the image to magnify or reset, scroll or press + and − to zoom, drag to pan, and press 0 to reset.
 

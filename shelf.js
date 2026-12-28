@@ -100,19 +100,20 @@
   }
   function favorites(host,onChange) {
     const root=el("details","shelf-picker pal-menu"),head=el("summary","shelf-summary");
-    const list=el("div","shelf-panel"),modes=["all","figures","palettes"];
-    let mode="all",counts=[0,0,0];
+    const list=el("div","shelf-panel"),modes=["all","papers","figures","palettes"];
+    let mode="all",counts=[0,0,0,0];
     const options=modes.map(m=>{
       const entry=button("","");
+      entry.dataset.mode=m;
       entry.onclick=()=>{mode=m;root.open=false;paint();head.focus({preventScroll:true});onChange();};
       list.append(entry);
       return entry;
     });
     root.append(head,list);host.append(root);
     function paint(){
-      const names=[tr("全部图片","All figures"),tr("图片","Figures"),tr("色系","Palettes")];
+      const names=[tr("全部图片","All figures"),tr("文献","Papers"),tr("图片","Figures"),tr("色系","Palettes")];
       const i=modes.indexOf(mode);
-      head.textContent=i?"★ "+tr("收藏 · ","Saved · ")+names[i]+" "+counts[i]:"☆ "+tr("收藏","Favorites")+" · "+(counts[1]+counts[2]);
+      head.textContent=i?"★ "+tr("收藏 · ","Saved · ")+names[i]+" "+counts[i]:"☆ "+tr("收藏","Favorites")+" · "+counts.reduce((n,c)=>n+c,0);
       root.classList.toggle("has-choice",!!i);
       options.forEach((entry,k)=>{
         entry.textContent=names[k]+(k?" · "+counts[k]:"");
@@ -129,7 +130,41 @@
     document.addEventListener("click",e=>{if(!root.contains(e.target))root.open=false;});
     paint();
     return {mode:()=>mode,reset(value="all"){mode=value;root.open=false;paint();},
-      setCounts(items){counts=[0,items.filter(it=>it.favorite).length,items.reduce((n,it)=>n+it.palettes.length,0)];paint();}};
+      setCounts(items,papers){counts=[0,papers,items.filter(it=>it.favorite).length,items.reduce((n,it)=>n+it.palettes.length,0)];paint();}};
+  }
+  function editPaperReason(paper,save){
+    const title=tr("收藏理由","Why you saved this paper");
+    const dialog=el("dialog","shelf-edit paper-reason-dialog"), form=el("form","");
+    dialog.setAttribute("aria-label",title);
+    const source=el("div","shelf-caption",paper.section.id+" · "+(paper.chinese||paper.source));
+    const input=el("textarea","paper-reason-input");
+    input.setAttribute("aria-label",title);
+    input.placeholder=tr("例如，地图的蓝橙配色、分图布局。之后可以搜索这些关键词。",
+      "Try “blue and orange maps” or “panel layout”. You can search for these words later.");
+    input.value=paper.reason;
+    const cancel=button(tr("取消","Cancel"),""), submit=button(tr("保存理由","Save reason"),"shelf-done");
+    submit.type="submit";
+    const error=el("div","shelf-error");
+    error.setAttribute("role","alert");
+    const actions=el("div","shelf-tools");
+    actions.append(cancel,submit);
+    form.append(el("h2","",title),source,input,error,actions);
+    dialog.append(form);
+    cancel.onclick=()=>dialog.close();
+    input.onkeydown=e=>{
+      if(!e.isComposing && e.key==="Enter" && (e.ctrlKey||e.metaKey)){
+        e.preventDefault();form.requestSubmit();
+      }
+    };
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      if(submit.disabled)return;
+      submit.disabled=true;
+      try{await save(input.value.trim());dialog.close();}
+      catch(err){error.textContent=err.message;submit.disabled=false;}
+    };
+    dialog.onclose=()=>dialog.remove();
+    document.body.append(dialog);dialog.showModal();input.focus();
   }
   function edit(item,suggestions,save) {
     if(document.querySelector("dialog.shelf-edit"))return;
@@ -417,5 +452,5 @@
     view.onclose=()=>{window.removeEventListener("pagehide",flush);clearTimeout(timer);view.remove();window.SciPDF?.sync();};
     move(idx);
   }
-  window.FigureShelf={picker,favorites,actions,open,isLabel};
+  window.FigureShelf={picker,favorites,editPaperReason,actions,open,isLabel};
 })();

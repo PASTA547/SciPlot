@@ -20,6 +20,91 @@
     report.steps.push([label, Math.round(performance.now())]);
     await publish();
   };
+  const reason = "蓝橙配色 · Panel spacing";
+  const chooseFavorites = (mode) => {
+    q(".pal-menu summary").click();
+    q('.pal-menu [data-mode="' + mode + '"]').click();
+  };
+  const search = (query) => {
+    q("#query").value = query;
+    q("#query").dispatchEvent(new Event("input"));
+  };
+  const shown = () => all("#library section:not([hidden]) article:not([hidden])").length;
+  async function testPaperFavorites(p) {
+    const section = document.getElementById(p.pid);
+    const star = section.querySelector(".paper-star");
+    const toggle = async (saved) => {
+      star.click();
+      await wait(() => !star.disabled && star.getAttribute("aria-pressed") === String(saved),
+        "toggle paper favorite");
+    };
+    await toggle(true);
+    const note = section.querySelector(".paper-reason");
+    check(note && !note.hidden, "optional reason");
+    const writeReason = async (text) => {
+      note.click();
+      q(".paper-reason-input").value = text;
+      q(".paper-reason-dialog .shelf-done").click();
+      await wait(() => !q(".paper-reason-dialog"), "save paper reason");
+    };
+    await writeReason("previous reason");
+    await writeReason(reason);
+    check(note.textContent === reason, "edit saved reason");
+    search("蓝橙配色");
+    check(shown() === 2, "reason matches the whole paper");
+    search("previous reason");
+    check(shown() === 0, "old reason removed from search");
+    search("");
+    chooseFavorites("figures");
+    check(shown() === 1, "paper favorite does not star the other panel");
+    chooseFavorites("papers");
+    check(shown() === 2 && all("#library section:not([hidden])").length === 1,
+      "two figures in one favorite paper");
+    search("蓝橙配色 SPACING");
+    check(shown() === 2, "search favorite reasons");
+    search("");
+    await toggle(false);
+    check(shown() === 0 && !q("#empty").hidden, "remove from paper favorites");
+    chooseFavorites("all");
+    await toggle(true);
+    check(note.textContent === reason, "restore reason on re-save");
+    const hide = section.querySelector(".paper-hide");
+    hide.click();
+    search("蓝橙配色");
+    check(shown() === 0, "respect hidden papers");
+    chooseFavorites("papers");
+    check(shown() === 2 && !section.querySelector(".grid").hidden,
+      "show hidden saved papers only in favorites");
+    hide.click();
+    q("#reset").click();
+    let backup;
+    const originalExport = DesktopUI.exportData;
+    try {
+      DesktopUI.exportData = (data) => { backup = data; };
+      q("#backup").click();
+    } finally {
+      DesktopUI.exportData = originalExport;
+    }
+    const restored = await DesktopUI.remap(backup);
+    check(restored.paperFavorites["pdf:" + p.sha256].reason === reason, "paper favorite export");
+    await writeReason("");
+    await toggle(false);
+    check(!Object.hasOwn(DesktopUI.records, "@paperFavorite:pdf:" + p.sha256),
+      "clear reason and remove paper favorite");
+    const file = new File([JSON.stringify(backup)], "records.json", { type: "application/json" });
+    const originalConfirm = window.confirm, originalAlert = window.alert;
+    try {
+      window.confirm = () => true;
+      window.alert = (message) => { throw Error(message); };
+      await q("#recordFile").onchange({ target: { files: [file], value: "" } });
+    } finally {
+      window.confirm = originalConfirm;
+      window.alert = originalAlert;
+    }
+    check(star.getAttribute("aria-pressed") === "true" && !note.hidden && note.textContent === reason,
+      "import saved paper and reason");
+    await step("paper favorites, search, visibility, reason edits and backup round trip");
+  }
   window.addEventListener("error", (e) =>
     report.errors.push(e.message + " @ " + e.filename + ":" + e.lineno),
   );
@@ -48,6 +133,14 @@
           () => q('article .shelf-star[aria-pressed="true"]'),
           "favorite after restart",
         );
+        chooseFavorites("papers");
+        check(
+          shown() === 2 &&
+            q('.paper-star[aria-pressed="true"]').textContent.includes("Saved") &&
+            q(".paper-reason:not([hidden])").textContent === reason,
+          "paper favorite and reason after restart",
+        );
+        chooseFavorites("all");
         check(
           document.documentElement.lang === "en" &&
             document.documentElement.dataset.theme === "dark",
@@ -243,6 +336,8 @@
         await edit("undo");
         check((await figures()).length === 2, "restore panel");
         await step("crop, subfigure, remove and undo");
+        await DesktopUI.refresh();
+        await testPaperFavorites(p);
         const saves = [];
         for (let i = 1; i <= 20; i++)
           saves.push(
