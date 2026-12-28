@@ -1,18 +1,18 @@
 {
-  "tag": "v1.1.1",
-  "version": "1.1.1",
+  "tag": "v1.1.2",
+  "version": "1.1.2",
   "date": "2026-12-28",
-  "size": 151055979,
+  "size": 151063859,
   "notes": {
     "zh": [
-      "改进图件提取，支持侧边、上方和相邻页的图注，减少双栏论文中多分图被裁掉的问题。",
-      "已入库的论文可在「详情 → 重新识别图件」补图。已有收藏、备注、手动校正、子图和移除记录会保留。",
-      "图与图注分开时，点击 PDF 页码会跳到图片所在页。"
+      "点击论文标题右侧的「收藏文献」，整篇只计一次，原有的图片和色系收藏保持独立。",
+      "在标题下写下收藏理由。以后在「收藏 → 文献」搜索「蓝橙配色」等关键词，就能找回整组图。",
+      "文献收藏和理由随个人记录一起导出和导入。取消收藏后，重新收藏可恢复原理由。"
     ],
     "en": [
-      "Find figures with captions beside them, above them or on an adjacent page. Better support for two-column layouts keeps more panels and legends together.",
-      "Use Details → Rescan figures on an existing paper to recover missing figures. Favorites, notes, manual crops, saved panels and removals are preserved.",
-      "When the caption is on another page, the PDF link opens the page that contains the figure."
+      "Use Save paper next to a title to save the full set of figures in one click. Saved figures and palettes keep their own lists.",
+      "Add a reason below the title. Search Favorites → Papers for words like “blue and orange” to find the whole set again.",
+      "Personal backups include saved papers and reasons. If you unsave a paper and save it again, the reason comes back."
     ]
   },
   "asset": "SciPlot-Desktop-linux-arm64.tar.gz"
