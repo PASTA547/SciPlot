@@ -376,6 +376,8 @@
     FigureShelf.open(visible,it,{load:async()=>({}),save,suggest,preset});
   }
   function filter(jump){
+    // The desktop shell mounts before its first asynchronous library snapshot.
+    if(window.DesktopUI && !DesktopUI.hasSnapshot)return;
     const palettes=stars.mode()==="palettes",papers=stars.mode()==="papers",cards=[];
     $("library").hidden=palettes;
     $("paletteGrid").hidden=!palettes;

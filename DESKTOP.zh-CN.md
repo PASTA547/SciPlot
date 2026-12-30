@@ -1,10 +1,10 @@
-# SciPlot 1.1.2 · 使用手册
+# SciPlot 1.1.3 · 使用手册
 
 [English guide](DESKTOP.md)
 
 ## 安装与升级
 
-在 [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2) 下载与系统和芯片匹配的文件。每个安装包都附有同名 `.sha256` 文件。安装包文件名中的 Desktop 用于兼容旧版更新检查。应用名称是 SciPlot。
+在 [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.3) 下载与系统和芯片匹配的文件。每个安装包都附有同名 `.sha256` 文件。安装包文件名中的 Desktop 用于兼容旧版更新检查。应用名称是 SciPlot。
 
 | 平台 | 安装文件 | 安装步骤 |
 | --- | --- | --- |
@@ -19,6 +19,8 @@ Windows 安装程序没有代码签名。macOS 需要 14 或更高版本，应�
 Linux 运行 `uname -m`，`x86_64` 对应 x64，`aarch64` 对应 ARM64。面向 Ubuntu 22.04 及兼容的 glibc 桌面系统。便携包也需要 WebKitGTK 4.1、GTK 3、OpenSSL 3、libxdo 和桌面文件选择服务。建议先更新系统并优先使用 DEB 包。三端均随包提供 PDF 引擎、OCR 与翻译模型，无需安装 Python、Node.js 或数据库。
 
 ## 选择图库
+
+启动时会显示「正在加载图库…」。如果读取失败，请关闭错误提示，确认图库文件夹可以访问后点击「重试」。空图库会直接显示 PDF 导入页。
 
 首次启动时选择空文件夹，或者打开含有 library.json 的桌面版图库。建议选在安装目录、文献库和旧图库之外。选择「设置 → 选择图库」可切换。切换不会搬移文件。每个图库可以从设置中打开其目录。
 

@@ -6,6 +6,13 @@
   const publish = () => invoke("qa_report", report);
   const q = (selector) => document.querySelector(selector);
   const all = (selector) => [...document.querySelectorAll(selector)];
+  // Observe from document creation. By the load event a fast snapshot may have arrived.
+  let flashedNoMatches = false, sawLoading = false;
+  const startup = new MutationObserver(() => {
+    if (q("#empty:not([hidden])")) flashedNoMatches = true;
+    if (q("#libraryStatus.is-loading:not([hidden])")?.textContent) sawLoading = true;
+  });
+  startup.observe(document, { subtree: true, attributeFilter: ["hidden", "class"] });
   const check = (ok, label) => {
     if (!ok) throw Error(label);
   };
@@ -116,6 +123,11 @@
       await step("load");
       const call = desktop.call;
       const before = await call("snapshot");
+      await wait(() => q("#library article, #welcome:not([hidden])"), "initial gallery");
+      startup.disconnect();
+      check(!flashedNoMatches && q("#empty").hidden, "no empty results during startup");
+      check(sawLoading && q("#libraryStatus").hidden, "loading status ends after the snapshot");
+      await step("startup without false empty results");
       check(
         before.ready &&
           !before.settings.online &&
@@ -124,6 +136,10 @@
         "isolated offline library",
       );
       if (before.papers.length) {
+        search("sciplot-impossible-match-8d47e");
+        check(!q("#empty").hidden && !shown(), "show genuine empty search results");
+        search("");
+        check(q("#empty").hidden && shown(), "clear empty search results");
         check(before.records["qa-sequence"] === 20, "records on restart");
         check(
           all("#library article").length || before.papers.length >= 2,

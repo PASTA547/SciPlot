@@ -23,6 +23,7 @@
     return r;
   }
   let state = { settings: { sources: {} }, papers: [], records: {} },
+    startup = "loading",
     lookup = new Map(),
     byRecord = new Map(),
     busy = false,
@@ -378,7 +379,22 @@
       pills.append(tag("span", tr(zh, en)));
     host.append(pills);
   }
+  function paintStartup() {
+    const status = $("libraryStatus");
+    status.hidden = startup === "ready";
+    if (status.hidden) return;
+    status.classList.toggle("is-loading", startup === "loading");
+    if (startup === "loading") {
+      status.textContent = tr("正在加载图库…", "Loading library…");
+    } else {
+      status.replaceChildren(
+        tr("无法加载图库。", "Could not load the library."),
+        btn(tr("重试", "Retry"), openLibrary),
+      );
+    }
+  }
   function localize() {
+    paintStartup();
     paintUpdates();
     mountChromeHelpers();
     const ready = !!state.ready;
@@ -440,7 +456,19 @@
   }
   async function refresh() {
     state = await call("snapshot");
+    startup = "ready";
     window.gallery.refresh();
+  }
+  async function openLibrary() {
+    startup = "loading";
+    paintStartup();
+    try {
+      await refresh();
+    } catch (error) {
+      startup = "failed";
+      paintStartup();
+      fail(error);
+    }
   }
   async function run(key, params, show = true) {
     if (busy)
@@ -1564,7 +1592,7 @@
         fail(err);
       }
     });
-    refresh().catch(fail);
+    openLibrary();
   }
   window.DesktopUI = {
     start,
@@ -1578,6 +1606,9 @@
     fail,
     refresh,
     results,
+    get hasSnapshot() {
+      return startup === "ready";
+    },
     get records() {
       return state.records;
     },

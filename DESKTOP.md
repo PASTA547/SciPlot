@@ -1,10 +1,10 @@
-# SciPlot 1.1.2 · User guide
+# SciPlot 1.1.3 · User guide
 
 [中文说明](DESKTOP.zh-CN.md)
 
 ## Installation and upgrades
 
-Choose your OS and CPU on [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.2). Every package has a matching `.sha256` file. Download names retain Desktop for compatibility with older update checkers. The app is called SciPlot.
+Choose your OS and CPU on [GitHub Releases](https://github.com/PASTA547/SciPlot/releases/tag/v1.1.3). Every package has a matching `.sha256` file. Download names retain Desktop for compatibility with older update checkers. The app is called SciPlot.
 
 | Platform | Package | Installation |
 | --- | --- | --- |
@@ -19,6 +19,8 @@ Windows setup is unsigned. macOS requires version 14 or newer. Mac builds use an
 On Linux, `uname -m` returns `x86_64` for x64 or `aarch64` for ARM64. Builds target Ubuntu 22.04 and compatible glibc desktops. Portable archives still need WebKitGTK 4.1, GTK 3, OpenSSL 3, libxdo and a desktop file portal. Keep system libraries current and prefer the DEB where available. The PDF engine, OCR data and translation model ship with every package. You do not need to install Python, Node.js or a database.
 
 ## Choose a library
+
+On startup, wait for “Loading library…” to disappear. If a read error appears, close the message, check that the library folder is accessible and choose **Retry**. An empty library shows the PDF import screen.
 
 Choose an empty writable folder outside the application, your reference manager and the old gallery. To reopen a library, select the folder containing library.json in Settings. Switching libraries leaves the files in place.
 

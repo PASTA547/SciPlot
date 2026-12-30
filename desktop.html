@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN" data-sciplot-version="1.1.2"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPlot · 论文图件灵感库</title>
+<!doctype html><html lang="zh-CN" data-sciplot-version="1.1.3"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPlot · 论文图件灵感库</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' blob: data:; script-src 'self'; worker-src 'self' blob:; font-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/x-icon" href="SciPlot.ico">
 <meta name="theme-color" content="#f8f9fa"><meta name="color-scheme" content="light dark">
@@ -126,8 +126,8 @@ section:has(.grid[hidden]){margin-bottom:14px}
 <link rel="stylesheet" href="desktop/desktop.css">
 <div class="head">
   <h1><img src="SciPlot.svg" alt="">SciPlot<span id="subtitle"></span></h1>
-  <output id="count"></output>
-  <div class="desk-tools"><button id="import" class="primary"></button><button id="sync"></button><button id="results"></button><button id="settings"></button></div>
+  <output id="count" hidden></output>
+  <div class="desk-tools"><button id="import" class="primary" hidden></button><button id="sync" hidden></button><button id="results" hidden></button><button id="settings"></button></div>
   <small id="tools">
     <button id="buildGuide" hidden></button>
     <button id="openFolder" hidden></button><input id="folder" type="file" webkitdirectory multiple hidden>
@@ -137,7 +137,7 @@ section:has(.grid[hidden]){margin-bottom:14px}
 </div>
 <div id="updateBar" role="status" hidden></div>
 <div id="progress" role="status" hidden></div>
-<nav><div>
+<nav class="desk-start"><div>
   <button type="button" id="folderToggle" aria-controls="folders" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span></span></button>
   <input id="query" type="search">
   <div class="shelf-controls" id="controls"></div>
@@ -145,6 +145,7 @@ section:has(.grid[hidden]){margin-bottom:14px}
   <select id="paperFilter"><option value=""></option><!--papers--></select>
   <button id="reset"></button>
 </div></nav>
+<div id="libraryStatus" role="status"></div>
 <div id="deskLayout"><aside id="folders" hidden></aside>
 <main><div id="welcome" hidden></div><div id="paletteGrid" class="grid" hidden></div><div id="empty" hidden></div><div id="library" data-record-key="desktop"></div></main></div>
 <div id="drop" hidden></div><div id="notice" hidden role="status"></div>

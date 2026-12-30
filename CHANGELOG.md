@@ -2,6 +2,18 @@
 
 All notable changes to **SciPlot** are documented in this file.
 
+## v1.1.3
+
+### English
+
+- SciPlot now shows “Loading library…” during startup. “No matching figures” appears only when a search or filter returns no results.
+- If the library fails to load, review the error and choose Retry without restarting SciPlot.
+
+### 中文
+
+- 启动时显示「正在加载图库…」，不再短暂出现「没有匹配图片」。图库加载完成后，搜索和筛选结果为空时仍会提示。
+- 如果图库读取失败，查看错误信息后可点击「重试」，无需重新启动 SciPlot。
+
 ## v1.1.2
 
 ### English

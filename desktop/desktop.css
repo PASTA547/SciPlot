@@ -883,6 +883,33 @@ header .paper-toggle[aria-expanded="false"] i {
   color: #fff;
 }
 
+#libraryStatus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12vh 1rem;
+  color: var(--dim);
+}
+#libraryStatus.is-loading::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent-ring);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #libraryStatus.is-loading::before {
+    animation: library-spin 0.85s linear infinite;
+  }
+}
+@keyframes library-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 #welcome {
   position: relative;
   overflow: hidden;
